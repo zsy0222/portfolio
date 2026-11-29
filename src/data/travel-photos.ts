@@ -1,6 +1,6 @@
 /**
  * Documentary photographs from the personal travel archive.
- * 228 photographs across 9 trips, resized to 1800px WebP for the web.
+ * 237 photographs across 10 trips, resized to 1800px WebP for the web.
  * Generated from the travel-tools build pipeline (build_photos.py + generate_data.py);
  */
 
@@ -317,6 +317,24 @@ export const travelPhotoAlbums: TravelPhotoAlbum[] = [
       { src: "/images/travel/photos/malaysia/30.webp", width: 1800, height: 1350 },
       { src: "/images/travel/photos/malaysia/31.webp", width: 1800, height: 1350 },
       { src: "/images/travel/photos/malaysia/32.webp", width: 1800, height: 1350 },
+    ],
+  },
+
+  {
+    id: "maanshan",
+    place: "马鞍山",
+    city: "Ma'anshan",
+    region: "Anhui",
+    photos: [
+      { src: "/images/travel/photos/maanshan/01.webp", width: 1800, height: 1350 },
+      { src: "/images/travel/photos/maanshan/02.webp", width: 1800, height: 1350 },
+      { src: "/images/travel/photos/maanshan/03.webp", width: 1800, height: 1350 },
+      { src: "/images/travel/photos/maanshan/04.webp", width: 1800, height: 1350 },
+      { src: "/images/travel/photos/maanshan/05.webp", width: 1800, height: 1350 },
+      { src: "/images/travel/photos/maanshan/06.webp", width: 1800, height: 1350 },
+      { src: "/images/travel/photos/maanshan/07.webp", width: 1800, height: 1350 },
+      { src: "/images/travel/photos/maanshan/08.webp", width: 1800, height: 1350 },
+      { src: "/images/travel/photos/maanshan/09.webp", width: 1800, height: 1350 },
     ],
   },
 ];
