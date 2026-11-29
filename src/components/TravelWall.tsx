@@ -3,11 +3,14 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { travelPhotoAlbums, travelPhotoTotal } from "@/data/travel-photos";
 import { travelPlacesV2 } from "@/data/travel-places-v2";
 import { travelPostersV2 } from "@/data/travel-posters-v2";
+import TravelPhotos from "./TravelPhotos";
 import styles from "./TravelWall.module.css";
 
-type Collection = "posters" | "tickets";
+type ArtworkCollection = "posters" | "tickets";
+type Collection = ArtworkCollection | "photos";
 type Artwork = {
   id: string;
   city: string;
@@ -16,7 +19,7 @@ type Artwork = {
   counterpart?: string;
   story?: string;
 };
-type Selection = { collection: Collection; index: number };
+type Selection = { collection: ArtworkCollection; index: number };
 
 const cityNames: Record<string, string> = {
   Wenzhou: "温州", Hulunbuir: "呼伦贝尔", "Ma'anshan": "马鞍山",
@@ -25,7 +28,8 @@ const cityNames: Record<string, string> = {
   "Kuala Lumpur": "吉隆坡",
 };
 const hulunbuirStory = "/blog/experience-recording-and-replay";
-const collections: Record<Collection, Artwork[]> = {
+const pad = (value: number) => String(value).padStart(2, "0");
+const collections: Record<ArtworkCollection, Artwork[]> = {
   posters: travelPostersV2.map((poster) => ({
     id: poster.id, city: poster.city, region: poster.region, image: poster.image,
     counterpart: travelPlacesV2.find((place) => place.id === poster.ticketId)?.image,
@@ -52,11 +56,13 @@ export default function TravelWall() {
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
-    const initialCollection: Collection = params.get("collection") === "tickets" ? "tickets" : "posters";
+    const requested = params.get("collection");
+    const initialCollection: Collection = requested === "photos" ? "photos" : requested === "tickets" ? "tickets" : "posters";
     const placeId = params.get("place") ?? params.get("poster");
-    const index = collections[initialCollection].findIndex((item) => item.id === placeId);
     const frame = requestAnimationFrame(() => {
       setCollection(initialCollection);
+      if (initialCollection === "photos") return;
+      const index = collections[initialCollection].findIndex((item) => item.id === placeId);
       if (index >= 0) setSelection({ collection: initialCollection, index });
     });
     return () => cancelAnimationFrame(frame);
@@ -87,11 +93,42 @@ export default function TravelWall() {
     dialogRef.current?.scrollTo({ top: 0 });
   };
 
+  const switchCollection = (next: Collection) => {
+    setSelection(null);
+    setCollection(next);
+  };
+  const renderArtworkWall = (kind: ArtworkCollection) => (
+    <section className={`${styles.wall} ${kind === "tickets" ? styles.ticketWall : ""}`} aria-label={kind === "posters" ? "旅行海报墙" : "旅行纪念票根墙"} key={kind}>
+      {collections[kind].map((place, index) => (
+        <button key={place.id} type="button" className={styles.card}
+          style={{ "--card-rotation": rotations[index % rotations.length], "--arrival": `${Math.min(index, 5) * 45}ms` } as CSSProperties}
+          aria-label={`查看${cityNames[place.city] ?? place.city}旅行${kind === "posters" ? "海报" : "票根"}`} aria-haspopup="dialog"
+          onClick={(event) => { openedFromRef.current = event.currentTarget; setShowCounterpart(false); setSelection({ collection: kind, index }); }}>
+          <span className={styles.paperFrame}>
+            <span className={styles.paperTape} aria-hidden="true" />
+            <span className={styles.imageFrame}>
+              <Image src={place.image} alt={`${cityNames[place.city] ?? place.city} · ${kind === "posters" ? "旅行海报插画" : "纪念票根插画"}`}
+                fill sizes={kind === "posters" ? "(max-width: 600px) 85vw, (max-width: 1000px) 42vw, 27vw" : "(max-width: 700px) 85vw, 43vw"}
+                className={styles.cardImage} loading={index < 3 ? "eager" : "lazy"} />
+              <span className={styles.openCue} aria-hidden="true">OPEN ARTWORK <span>↗</span></span>
+            </span>
+            <span className={styles.paperFooter} aria-hidden="true"><span>CHENMU / TRAVEL COLLECTION</span><span>{pad(index + 1)}</span></span>
+          </span>
+          <span className={styles.cardCaption}>
+            <span className={styles.cardIndex}>{pad(index + 1)}</span>
+            <span className={styles.cardPlace}><span className={styles.cardRegion}>{place.region}</span><span className={styles.cardCity}>{cityNames[place.city] ?? place.city}<span>{place.city}</span></span></span>
+            <span className={styles.cardArrow} aria-hidden="true">↗</span>
+          </span>
+        </button>
+      ))}
+    </section>
+  );
+
   return (
     <div className={styles.page}>
       <div className={styles.topline}>
         <Link href="/blog" ref={backLinkRef} className={styles.backLink}><span aria-hidden="true">←</span> BACK TO BLOG</Link>
-        <span>THE TRAVEL ARCHIVE <span className={styles.toplineDivider}>/</span> {collections.posters.length + collections.tickets.length} ARTWORKS</span>
+        <span>THE TRAVEL ARCHIVE <span className={styles.toplineDivider}>/</span> {collections.posters.length + collections.tickets.length} ARTWORKS <span className={styles.toplineDivider}>·</span> {travelPhotoTotal} PHOTOGRAPHS</span>
       </div>
 
       <header className={styles.intro}>
@@ -102,46 +139,30 @@ export default function TravelWall() {
         <div className={styles.introAside}>
           <div className={styles.archiveSeal} aria-hidden="true"><span>KEEP THE</span><i>✳</i><span>LITTLE THINGS</span></div>
           <p className={styles.chineseIntro}>把走过的风景，<br />留在这里。</p>
-          <p className={styles.introNote}>旅行主题插画，收集成海报与纪念票根。<br />点开一张，停留片刻。</p>
+          <p className={styles.introNote}>海报、票根，与旅途中真实拍下的照片。<br />点开一张，停留片刻。</p>
         </div>
       </header>
 
       <div className={styles.collectionBar}>
         <div className={styles.collectionSwitch} role="group" aria-label="旅行作品形式">
-          <button type="button" aria-pressed={collection === "posters"} onClick={() => setCollection("posters")}>
-            <span>海报</span> POSTERS <sup>{collections.posters.length}</sup>
+          <button type="button" aria-pressed={collection === "posters"} onClick={() => switchCollection("posters")}>
+            <span>海报</span> <i className={styles.tabEnglish}>POSTERS</i> <sup>{collections.posters.length}</sup>
           </button>
-          <button type="button" aria-pressed={collection === "tickets"} onClick={() => setCollection("tickets")}>
-            <span>票根</span> TICKETS <sup>{collections.tickets.length}</sup>
+          <button type="button" aria-pressed={collection === "tickets"} onClick={() => switchCollection("tickets")}>
+            <span>票根</span> <i className={styles.tabEnglish}>TICKETS</i> <sup>{collections.tickets.length}</sup>
+          </button>
+          <button type="button" aria-pressed={collection === "photos"} onClick={() => switchCollection("photos")}>
+            <span>照片</span> <i className={styles.tabEnglish}>PHOTOS</i> <sup>{travelPhotoAlbums.length}</sup>
           </button>
         </div>
-        <span className={styles.collectionHint} aria-live="polite">{String(collections[collection].length).padStart(2, "0")} PIECES <span aria-hidden="true">·</span> {collection === "posters" ? "PORTRAIT EDITION" : "TICKET EDITION"}</span>
+        <span className={styles.collectionHint} aria-live="polite">
+          {collection === "photos"
+            ? <>{pad(travelPhotoAlbums.length)} TRIPS <span aria-hidden="true">·</span> {travelPhotoTotal} PHOTOGRAPHS</>
+            : <>{pad(collections[collection].length)} PIECES <span aria-hidden="true">·</span> {collection === "posters" ? "PORTRAIT EDITION" : "TICKET EDITION"}</>}
+        </span>
       </div>
 
-      <section className={`${styles.wall} ${collection === "tickets" ? styles.ticketWall : ""}`} aria-label={collection === "posters" ? "旅行海报墙" : "旅行纪念票根墙"} key={collection}>
-        {collections[collection].map((place, index) => (
-          <button key={place.id} type="button" className={styles.card}
-            style={{ "--card-rotation": rotations[index % rotations.length], "--arrival": `${Math.min(index, 5) * 45}ms` } as CSSProperties}
-            aria-label={`查看${cityNames[place.city] ?? place.city}旅行${collection === "posters" ? "海报" : "票根"}`} aria-haspopup="dialog"
-            onClick={(event) => { openedFromRef.current = event.currentTarget; setShowCounterpart(false); setSelection({ collection, index }); }}>
-            <span className={styles.paperFrame}>
-              <span className={styles.paperTape} aria-hidden="true" />
-              <span className={styles.imageFrame}>
-                <Image src={place.image} alt={`${cityNames[place.city] ?? place.city} · ${collection === "posters" ? "旅行海报插画" : "纪念票根插画"}`}
-                  fill sizes={collection === "posters" ? "(max-width: 600px) 85vw, (max-width: 1000px) 42vw, 27vw" : "(max-width: 700px) 85vw, 43vw"}
-                  className={styles.cardImage} loading={index < 3 ? "eager" : "lazy"} />
-                <span className={styles.openCue} aria-hidden="true">OPEN ARTWORK <span>↗</span></span>
-              </span>
-              <span className={styles.paperFooter} aria-hidden="true"><span>CHENMU / TRAVEL COLLECTION</span><span>{String(index + 1).padStart(2, "0")}</span></span>
-            </span>
-            <span className={styles.cardCaption}>
-              <span className={styles.cardIndex}>{String(index + 1).padStart(2, "0")}</span>
-              <span className={styles.cardPlace}><span className={styles.cardRegion}>{place.region}</span><span className={styles.cardCity}>{cityNames[place.city] ?? place.city}<span>{place.city}</span></span></span>
-              <span className={styles.cardArrow} aria-hidden="true">↗</span>
-            </span>
-          </button>
-        ))}
-      </section>
+      {collection === "photos" ? <TravelPhotos /> : renderArtworkWall(collection)}
 
       <div className={styles.closingNote}>
         <span className={styles.eyebrow}>THE JOURNEY CONTINUES</span>

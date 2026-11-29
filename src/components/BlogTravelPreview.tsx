@@ -3,6 +3,7 @@ import Link from "next/link";
 import Icon from "./Icon";
 import { travelPostersV2 } from "@/data/travel-posters-v2";
 import { travelPlacesV2 } from "@/data/travel-places-v2";
+import { travelPhotoTotal } from "@/data/travel-photos";
 import styles from "./BlogTravelPreview.module.css";
 
 const featuredIds = ["poster-01-wenzhou", "poster-02-hulunbuir", "poster-07-chongqing"];
@@ -13,16 +14,16 @@ export default function BlogTravelPreview() {
     <section id="travel-wall" className={styles.section} aria-labelledby="travel-preview-title">
       <div className={styles.heading}>
         <span>THE TRAVEL ARCHIVE</span>
-        <span>{String(travelPostersV2.length + travelPlacesV2.length).padStart(2, "0")} ARTWORKS / AN OPEN COLLECTION</span>
+        <span>{String(travelPostersV2.length + travelPlacesV2.length).padStart(2, "0")} ARTWORKS · {travelPhotoTotal} PHOTOGRAPHS</span>
       </div>
       <div className={styles.spread}>
         <div className={styles.copy}>
           <span className={styles.kicker}>旅行墙 · POSTCARDS FROM ELSEWHERE</span>
           <h2 id="travel-preview-title">Places<br /><em>I carry.</em></h2>
           <p>把走过的风景，<br />留在文字之外。</p>
-          <span className={styles.note}>海报、票根，和关于远方的记忆。</span>
+          <span className={styles.note}>海报、票根、照片，和关于远方的记忆。</span>
           <Link href="/blog/travel" className={styles.open}>打开旅行墙 <Icon name="arrow-up-right" /></Link>
-          <div className={styles.inventory}><span>{travelPostersV2.length} POSTERS</span><i aria-hidden="true" /><span>{travelPlacesV2.length} TRAVEL TICKETS</span></div>
+          <div className={styles.inventory}><span>{travelPostersV2.length} POSTERS</span><i aria-hidden="true" /><span>{travelPlacesV2.length} TRAVEL TICKETS</span><i aria-hidden="true" /><span>{travelPhotoTotal} PHOTOGRAPHS</span></div>
         </div>
         <div className={styles.board} aria-label="Featured travel artworks">
           <div className={styles.registration} aria-hidden="true">TRAVEL / PERSONAL COLLECTION</div>

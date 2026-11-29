@@ -29,6 +29,7 @@
 .collectionSwitch button { display: flex; align-items: center; gap: 8px; color: var(--theme-body); background: transparent; padding: 12px 16px; font-size: 10px; letter-spacing: .08em; border: 1px solid transparent; cursor: pointer; transition: color .2s, background .2s; }
 .collectionSwitch button > span { font-size: 16px; letter-spacing: .04em; }
 .collectionSwitch button > sup { font-family: var(--font-mono); font-size: 9px; margin-left: 6px; }
+.tabEnglish { font-style: normal; }
 .collectionSwitch button[aria-pressed="true"] { background: var(--theme-button); color: var(--theme-button-text); border-color: var(--theme-button); }
 .collectionSwitch button:hover:not([aria-pressed="true"]) { color: var(--theme-accent); border-color: var(--theme-line); }
 .collectionHint { color: var(--theme-muted); font-family: var(--font-mono); font-size: 10px; letter-spacing: .08em; }
@@ -129,8 +130,10 @@
   .chineseIntro { font-size: 21px; }
   .introNote { font-size: 12px; margin-top: 13px; }
   .collectionBar { align-items: start; flex-direction: column; gap: 14px; padding-block: 16px; }
-  .collectionSwitch { width: 100%; }
-  .collectionSwitch button { flex: 1; justify-content: center; padding-inline: 9px; }
+  .collectionSwitch { width: 100%; gap: 4px; }
+  .collectionSwitch button { flex: 1; justify-content: center; padding-inline: 5px; gap: 4px; font-size: 8px; white-space: nowrap; }
+  .collectionSwitch button > span { font-size: 13px; white-space: nowrap; }
+  .collectionSwitch button > sup { margin-left: 3px; }
   .collectionHint { font-size: 9px; }
   .ticketWall { grid-template-columns: 1fr; gap: 38px; }
   .ticketWall .card:nth-child(n) { margin-top: 0; }
