@@ -110,13 +110,13 @@ export default function TravelJournalBook({ chapters, photoTotal }: Props) {
   if (!chapter) return null;
 
   return (
-    <div className={styles.page}>
+    <div className={styles.page + " travel-journal-page"}>
       <div className={styles.pageMeta}>
         <Link href="/blog" className={styles.backLink}><span aria-hidden="true">←</span> BLOG / JOURNAL</Link>
         <span>{pad(chapters.length)} JOURNEYS <i /> {photoTotal} PHOTOGRAPHS</span>
       </div>
 
-      <main className={styles.mainLayout} onKeyDown={handleKeyDown}>
+      <div className={styles.mainLayout} onKeyDown={handleKeyDown}>
         <section className={styles.bookColumn} aria-label="旅行手册阅读区">
           <div className={styles.bookFrame}>
             <div className={styles.bookSpread} onTouchStart={handleTouchStart} onTouchEnd={handleTouchEnd} aria-label="旅行手册跨页">
