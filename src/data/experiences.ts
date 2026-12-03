@@ -42,7 +42,6 @@ export const experiences: Experience[] = [
     description:
       "Developed an execution-aware quantitative research workflow covering intraday liquidity, factor construction, asynchronous holding, transaction-cost control, and backtesting. Extended the analysis with an LSTM model and independently verified the results.",
     tags: ["#quantitative-finance", "#factor-research", "#backtesting", "#lstm"],
-    link: "https://github.com/zsy0222/quantitative-investment",
   },
   {
     date: "2026.06",
