@@ -79,7 +79,7 @@ export default function AboutPage() {
         </section>
 
         <section className="about-archive-section about-timeline-section">
-          <div className="about-section-heading"><span aria-hidden="true">04</span><div><h2 className="section-label">Timeline</h2><small>Newest first</small></div></div>
+          <div className="about-section-heading"><span aria-hidden="true">04</span><div><h2 className="section-label">Timeline</h2><small>By stage · Newest first</small></div></div>
           <div className="about-section-body"><Timeline /></div>
         </section>
       </div>
