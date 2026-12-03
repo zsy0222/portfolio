@@ -17,6 +17,10 @@ const skills = [
 ];
 
 const awards = [
+  { date: "2026.11", title: "1st Place — Team Sack Race, Group A, 67th NJU Sports Meet" },
+  { date: "2026.11", title: "3rd Place — Men’s Division A Long Jump, 67th NJU Sports Meet" },
+  { date: "2026.11", title: "6th Place — Men’s Division A Standing Triple Jump, 67th NJU Sports Meet" },
+  { date: "2026.11", title: "Excellent Award — 3rd NJU Industry Research Competition" },
   { date: "2026.09", title: "National Scholarship" },
   { date: "2026.06", title: "Hengyang Logistics Scholarship" },
   { date: "2026.05", title: "Outstanding Student, NJU Freshman College" },
