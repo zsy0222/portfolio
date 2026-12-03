@@ -1,4 +1,11 @@
+export type ExperiencePhase =
+  | "Foundation"
+  | "Exploration"
+  | "Engineering"
+  | "Research & Practice";
+
 export interface Experience {
+  phase: ExperiencePhase;
   date: string;
   title: string;
   description: string;
@@ -8,6 +15,7 @@ export interface Experience {
 
 export const experiences: Experience[] = [
   {
+    phase: "Research & Practice",
     date: "2026.08 - 12",
     title: "Brain-Computer Interface Industry Mapping",
     description:
@@ -15,6 +23,15 @@ export const experiences: Experience[] = [
     tags: ["#bci", "#frontier-technology", "#industry-research"],
   },
   {
+    phase: "Research & Practice",
+    date: "2026.08 - 09",
+    title: "Wuxi Home-Based Elderly Care & Smart Equipment Research",
+    description:
+      "Contributed to research on home-based elderly care in Wuxi and smart elderly-care equipment. Organized and analyzed more than 460 product records, examining product functions, pricing, age-friendly design, and user feedback on installation, reliability, maintenance, and usability.",
+    tags: ["#elderly-care", "#age-tech", "#product-research", "#fieldwork"],
+  },
+  {
+    phase: "Research & Practice",
     date: "2026.07 - 08",
     title: "International Field Research: Digital Technology in Malaysia",
     description:
@@ -23,30 +40,23 @@ export const experiences: Experience[] = [
     link: "https://github.com/zsy0222/malaysia-digital-technology-expansion",
   },
   {
+    phase: "Research & Practice",
     date: "2026.07 - 08",
     title: "Cost-Aware Quantitative Investment Strategy",
     description:
       "Developed an execution-aware quantitative research workflow covering intraday liquidity, factor construction, asynchronous holding, transaction-cost control, and backtesting. Extended the analysis with an LSTM model and independently verified the results.",
     tags: ["#quantitative-finance", "#factor-research", "#backtesting", "#lstm"],
   },
-
   {
-    date: "2026 · Summer",
-    title: "Age-Tech & Home-Based Elderly-Care Research",
-    description:
-      "Took part in research on community-based elderly care in Wuxi and smart elderly-care equipment. Structured more than 460 product records and analyzed user feedback on installation, reliability, maintenance, false alarms, and usability.",
-    tags: ["#elderly-care", "#age-tech", "#product-research", "#fieldwork"],
-  },
-  {
+    phase: "Research & Practice",
     date: "2026.07",
     title: "Personal Portfolio & Digital Archive",
     description:
       "Designed and built a personal website with Next.js and React, bringing together selected projects, research, writing, and travel records. The site continues to evolve as a public archive of work and learning.",
     tags: ["#nextjs", "#react", "#web-design", "#personal-brand"],
   },
-
-
   {
+    phase: "Engineering",
     date: "2026.06",
     title: "Campus Recycling Tracker",
     description:
@@ -55,6 +65,7 @@ export const experiences: Experience[] = [
     link: "https://github.com/zsy0222/LC_project",
   },
   {
+    phase: "Exploration",
     date: "2026.03",
     title: "Research: LLM-Assisted Program Analysis",
     description:
@@ -62,6 +73,7 @@ export const experiences: Experience[] = [
     tags: ["#research", "#llm", "#program-slicing", "#fault-localization"],
   },
   {
+    phase: "Exploration",
     date: "2026.01 - 02",
     title: "Nanxing Dream Plan — Wenzhou Team Captain",
     description:
@@ -69,6 +81,7 @@ export const experiences: Experience[] = [
     tags: ["#social-practice", "#team-lead", "#education"],
   },
   {
+    phase: "Foundation",
     date: "2025.09 - 2026.02",
     title: "Online Teaching Volunteer",
     description:
@@ -76,6 +89,7 @@ export const experiences: Experience[] = [
     tags: ["#volunteer", "#teaching", "#programming-enlightenment"],
   },
   {
+    phase: "Foundation",
     date: "2025.10",
     title: "Student Career Development Association",
     description:
@@ -83,6 +97,7 @@ export const experiences: Experience[] = [
     tags: ["#student-organization", "#industry-research", "#business-analysis"],
   },
   {
+    phase: "Foundation",
     date: "2025.09",
     title: "Enrolled at Nanjing University",
     description:
