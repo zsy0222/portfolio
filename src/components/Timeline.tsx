@@ -4,10 +4,10 @@ import Icon from "./Icon";
 import "./editorial-pages.css";
 
 const phases: { name: ExperiencePhase; period: string }[] = [
-  { name: "Foundation", period: "2025.09 - 2025.12" },
-  { name: "Exploration", period: "2026.01 - 2026.03" },
-  { name: "Engineering", period: "2026.04 - 2026.06" },
-  { name: "Research & Practice", period: "2026.07 - 2026.12" },
+  { name: "Research & Practice", period: "2026.07–2026.12" },
+  { name: "Engineering", period: "2026.04–2026.06" },
+  { name: "Exploration", period: "2026.01–2026.03" },
+  { name: "Foundation", period: "2025.09–2025.12" },
 ];
 
 export default function Timeline() {
@@ -23,23 +23,18 @@ export default function Timeline() {
               <span className="archive-timeline-phase-index">
                 {String(index + 1).padStart(2, "0")}
               </span>
-              <div>
-                <h3>{phase.name}</h3>
-                <time>{phase.period}</time>
-              </div>
+              <h3>{phase.name}</h3>
+              <time>{phase.period}</time>
             </header>
 
-            <ol className="archive-timeline">
+            <ol className="archive-timeline-entries">
               {entries.map((exp) => (
                 <li
                   key={`${exp.date}-${exp.title}`}
                   data-motion="timeline"
                   className="archive-timeline-entry motion-timeline-row"
                 >
-                  <div className="archive-timeline-date">
-                    <span aria-hidden="true" />
-                    <time>{exp.date}</time>
-                  </div>
+                  <time className="archive-timeline-date">{exp.date}</time>
                   <div className="archive-timeline-copy">
                     {exp.link ? (
                       <Link
@@ -48,11 +43,11 @@ export default function Timeline() {
                         rel="noopener noreferrer"
                         className="archive-timeline-link"
                       >
-                        <h3>{exp.title}</h3>
+                        <h4>{exp.title}</h4>
                         <Icon name="arrow-up-right" />
                       </Link>
                     ) : (
-                      <h3>{exp.title}</h3>
+                      <h4>{exp.title}</h4>
                     )}
                     <p>{exp.description}</p>
                     {exp.tags && (
