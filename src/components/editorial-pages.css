@@ -70,22 +70,64 @@
 .award-register li:first-child { padding-top: 0; }
 .award-register li:last-child { border-bottom: 0; padding-bottom: 0; }
 .award-register li > span { color: var(--color-ink); font-size: clamp(1.05rem, 1.4vw, 1.2rem); line-height: 1.65; }
-.archive-timeline-phases { display: grid; gap: clamp(2.75rem, 5vw, 4.5rem); }
-.archive-timeline-phase { display: grid; grid-template-columns: minmax(9rem, .34fr) minmax(0, 1fr); gap: clamp(1.5rem, 3vw, 3rem); }
-.archive-timeline-phase-heading { display: grid; align-content: start; justify-items: start; gap: .55rem; padding-top: .2rem; }
-.archive-timeline-phase-index { color: var(--color-accent); font: .7rem/1.4 ui-monospace, monospace; letter-spacing: .12em; }
-.archive-timeline-phase-heading h3 { margin: .2rem 0 0; color: var(--color-ink); font: italic clamp(1.5rem, 2.3vw, 2rem)/1.2 Georgia, serif; letter-spacing: -.03em; }
-.archive-timeline-phase-heading time { color: var(--color-muted); font: .75rem/1.6 ui-monospace, monospace; }
-.archive-timeline { list-style: none; padding: 0; margin: 0; }
-.archive-timeline-entry { position: relative; padding: 0 0 3.25rem 1.65rem; border-left: 1px solid var(--color-line); }
+.about-archive-section.about-timeline-section { display: block; }
+.about-timeline-section > .about-section-heading { align-items: baseline; margin-bottom: 2.2rem; }
+.about-timeline-section .about-section-heading > div { display: grid; gap: .45rem; }
+.about-timeline-section .about-section-heading small { margin-top: 0; }
+
+.archive-timeline-phases { position: relative; padding-left: 1.65rem; }
+.archive-timeline-phases::before {
+  content: ""; position: absolute; top: .35rem; bottom: .35rem; left: 3px;
+  width: 1px; background: var(--color-line);
+}
+.archive-timeline-phase { position: relative; padding-bottom: 3rem; }
+.archive-timeline-phase:last-child { padding-bottom: 0; }
+.archive-timeline-phase-heading {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: .55rem 1rem;
+  margin: 0 0 1.65rem;
+}
+.archive-timeline-phase-index {
+  color: var(--color-accent); font: .7rem/1.4 ui-monospace, monospace; letter-spacing: .12em;
+}
+.archive-timeline-phase-heading h3 {
+  margin: 0; color: var(--color-ink);
+  font: italic clamp(1.4rem, 2.2vw, 1.85rem)/1.25 Georgia, serif; letter-spacing: -.03em;
+}
+.archive-timeline-phase-heading time {
+  margin-left: auto; color: var(--color-muted); font: .75rem/1.6 ui-monospace, monospace;
+}
+.archive-timeline-entries { list-style: none; padding: 0; margin: 0; }
+.archive-timeline-entry {
+  position: relative; display: grid;
+  grid-template-columns: minmax(8.8rem, .24fr) minmax(0, 1fr);
+  gap: clamp(1.2rem, 3vw, 2.5rem); padding: 0 0 2.65rem 1.65rem;
+}
 .archive-timeline-entry:last-child { padding-bottom: 0; }
-.archive-timeline-date { display: flex; gap: .65rem; align-items: center; color: var(--color-muted); font: .85rem/1.6 ui-monospace, monospace; }
-.archive-timeline-date > span { position: absolute; top: .3rem; left: -4px; width: 7px; height: 7px; background: var(--color-accent); border-radius: 50%; }
-.archive-timeline-copy h3 { margin: .8rem 0 .75rem; color: var(--color-ink); font-size: clamp(1.35rem, 2.1vw, 1.8rem); font-weight: 500; line-height: 1.4; letter-spacing: -.02em; }
-.archive-timeline-copy p { max-width: 42rem; color: var(--color-body); font-size: clamp(1.1rem, 1.35vw, 1.2rem); line-height: 1.85; margin-bottom: 1rem; }
-.archive-timeline-link { display: inline-flex; align-items: baseline; gap: .7rem; color: var(--color-accent); text-decoration: none; }
-.archive-timeline-link h3 { transition: color .2s ease; }
-.archive-timeline-link:hover h3 { color: var(--color-accent); }
+.archive-timeline-entry::before {
+  content: ""; position: absolute; left: -1.65rem; top: .42rem;
+  width: 7px; height: 7px; border-radius: 50%; background: var(--color-accent);
+}
+.archive-timeline-date {
+  display: block; padding-top: .12rem; color: var(--color-muted);
+  font: .78rem/1.6 ui-monospace, monospace; white-space: nowrap;
+}
+.archive-timeline-copy { min-width: 0; }
+.archive-timeline-copy h4 {
+  margin: 0 0 .65rem; color: var(--color-ink);
+  font-size: clamp(1.2rem, 1.8vw, 1.55rem); font-weight: 500;
+  line-height: 1.45; letter-spacing: -.02em;
+}
+.archive-timeline-copy p {
+  max-width: 42rem; color: var(--color-body);
+  font-size: clamp(1rem, 1.25vw, 1.1rem); line-height: 1.8; margin: 0 0 .9rem;
+}
+.archive-timeline-copy .journal-tags { margin-top: .8rem; }
+.archive-timeline-link {
+  display: inline-flex; align-items: baseline; gap: .7rem;
+  color: var(--color-accent); text-decoration: none;
+}
+.archive-timeline-link h4 { transition: color .2s ease; }
+.archive-timeline-link:hover h4 { color: var(--color-accent); }
 
 /* Reading keeps one comfortable measure independent of the wide site shell. */
 .journal-article { padding: clamp(2.5rem, 6vw, 6rem) var(--page-gutter, 24px) 0; }
@@ -148,12 +190,28 @@
   .about-archive-section { grid-template-columns: 1fr; gap: 1.75rem; padding: 2.5rem 0; }
   .about-section-heading { gap: 1.1rem; }
   .about-section-heading small { display: inline; margin-left: 1rem; }
+  .about-timeline-section > .about-section-heading { margin-bottom: 1.7rem; }
+  .archive-timeline-phases { padding-left: 1.25rem; }
+  .archive-timeline-phase { padding-bottom: 2.4rem; }
+  .archive-timeline-phase-heading { gap: .45rem .7rem; margin-bottom: 1.2rem; }
+  .archive-timeline-phase-heading h3 { font-size: 1.35rem; }
+  .archive-timeline-phase-heading time { flex-basis: 100%; margin-left: 1.65rem; }
+  .archive-timeline-entry {
+    grid-template-columns: 1fr; gap: .35rem; padding: 0 0 2rem 1.25rem;
+  }
+  .archive-timeline-entry::before { left: -1.25rem; }
+  .archive-timeline-date { font-size: .72rem; }
+  .archive-timeline-copy h4 { font-size: 1.2rem; }
+  .archive-timeline-copy p { font-size: .95rem; line-height: 1.75; }
   .about-section-heading .section-label { display: inline; }
   .archive-timeline-phase { grid-template-columns: 1fr; gap: 1.35rem; }
   .archive-timeline-phase-heading { grid-template-columns: auto minmax(0, 1fr); align-items: baseline; column-gap: .85rem; row-gap: .25rem; }
   .archive-timeline-phase-index { grid-row: 1 / span 2; }
   .archive-timeline-phase-heading h3 { margin: 0; }
   .archive-timeline-phase-heading time { grid-column: 2; }
+  .archive-timeline-phase-heading { gap: .5rem .8rem; }
+  .archive-timeline-phase-heading time { margin-left: auto; }
+  .archive-timeline-entry { grid-template-columns: minmax(7.8rem, .3fr) minmax(0, 1fr); gap: 1rem; }
   .award-register li { grid-template-columns: 4.5rem minmax(0, 1fr); gap: .8rem; }
   .award-register li > span { font-size: 1.05rem; }
   .journal-prose { font-size: 1rem; line-height: 1.95; }
