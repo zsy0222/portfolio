@@ -8,6 +8,13 @@ export interface Experience {
 
 export const experiences: Experience[] = [
   {
+    date: "2026.08 - 12",
+    title: "Brain-Computer Interface Industry Mapping",
+    description:
+      "Visited the Jiangsu Institute of Brain-Computer Interface and contributed to an industry study comparing eight leading companies. Examined technology routes, clinical progress, commercialization, and career pathways in this emerging field.",
+    tags: ["#bci", "#frontier-technology", "#industry-research"],
+  },
+  {
     date: "2026.07 - 08",
     title: "International Field Research: Digital Technology in Malaysia",
     description:
@@ -15,13 +22,7 @@ export const experiences: Experience[] = [
     tags: ["#malaysia", "#field-research", "#digitalization", "#international-business"],
     link: "https://github.com/zsy0222/malaysia-digital-technology-expansion",
   },
-  {
-    date: "2026 · Summer",
-    title: "Brain-Computer Interface Industry Mapping",
-    description:
-      "Visited the Jiangsu Institute of Brain-Computer Interface and contributed to an industry study comparing eight leading companies. Examined technology routes, clinical progress, commercialization, and career pathways in this emerging field.",
-    tags: ["#bci", "#frontier-technology", "#industry-research"],
-  },
+
   {
     date: "2026 · Summer",
     title: "Age-Tech & Home-Based Elderly-Care Research",
@@ -37,7 +38,7 @@ export const experiences: Experience[] = [
     tags: ["#nextjs", "#react", "#web-design", "#personal-brand"],
   },
   {
-    date: "2026",
+    date: "2026.07 - 08",
     title: "Cost-Aware Quantitative Investment Strategy",
     description:
       "Developed an execution-aware quantitative research workflow covering intraday liquidity, factor construction, asynchronous holding, transaction-cost control, and backtesting. Extended the analysis with an LSTM model and independently verified the results.",
