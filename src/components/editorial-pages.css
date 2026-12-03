@@ -70,6 +70,12 @@
 .award-register li:first-child { padding-top: 0; }
 .award-register li:last-child { border-bottom: 0; padding-bottom: 0; }
 .award-register li > span { color: var(--color-ink); font-size: clamp(1.05rem, 1.4vw, 1.2rem); line-height: 1.65; }
+.archive-timeline-phases { display: grid; gap: clamp(2.75rem, 5vw, 4.5rem); }
+.archive-timeline-phase { display: grid; grid-template-columns: minmax(9rem, .34fr) minmax(0, 1fr); gap: clamp(1.5rem, 3vw, 3rem); }
+.archive-timeline-phase-heading { display: grid; align-content: start; justify-items: start; gap: .55rem; padding-top: .2rem; }
+.archive-timeline-phase-index { color: var(--color-accent); font: .7rem/1.4 ui-monospace, monospace; letter-spacing: .12em; }
+.archive-timeline-phase-heading h3 { margin: .2rem 0 0; color: var(--color-ink); font: italic clamp(1.5rem, 2.3vw, 2rem)/1.2 Georgia, serif; letter-spacing: -.03em; }
+.archive-timeline-phase-heading time { color: var(--color-muted); font: .75rem/1.6 ui-monospace, monospace; }
 .archive-timeline { list-style: none; padding: 0; margin: 0; }
 .archive-timeline-entry { position: relative; padding: 0 0 3.25rem 1.65rem; border-left: 1px solid var(--color-line); }
 .archive-timeline-entry:last-child { padding-bottom: 0; }
@@ -143,6 +149,11 @@
   .about-section-heading { gap: 1.1rem; }
   .about-section-heading small { display: inline; margin-left: 1rem; }
   .about-section-heading .section-label { display: inline; }
+  .archive-timeline-phase { grid-template-columns: 1fr; gap: 1.35rem; }
+  .archive-timeline-phase-heading { grid-template-columns: auto minmax(0, 1fr); align-items: baseline; column-gap: .85rem; row-gap: .25rem; }
+  .archive-timeline-phase-index { grid-row: 1 / span 2; }
+  .archive-timeline-phase-heading h3 { margin: 0; }
+  .archive-timeline-phase-heading time { grid-column: 2; }
   .award-register li { grid-template-columns: 4.5rem minmax(0, 1fr); gap: .8rem; }
   .award-register li > span { font-size: 1.05rem; }
   .journal-prose { font-size: 1rem; line-height: 1.95; }
