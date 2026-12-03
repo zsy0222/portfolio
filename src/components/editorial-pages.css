@@ -70,7 +70,10 @@
 .award-register li:first-child { padding-top: 0; }
 .award-register li:last-child { border-bottom: 0; padding-bottom: 0; }
 .award-register li > span { color: var(--color-ink); font-size: clamp(1.05rem, 1.4vw, 1.2rem); line-height: 1.65; }
-.about-archive-section.about-timeline-section { display: block; }
+.about-archive-section.about-timeline-section {
+  display: block;
+  padding-left: clamp(.75rem, 1.5vw, 1.25rem);
+}
 .about-timeline-section > .about-section-heading { align-items: baseline; margin-bottom: 2.2rem; }
 .about-timeline-section .about-section-heading > div { display: grid; gap: .45rem; }
 .about-timeline-section .about-section-heading small { margin-top: 0; }
@@ -191,6 +194,7 @@
   .about-section-heading { gap: 1.1rem; }
   .about-section-heading small { display: inline; margin-left: 1rem; }
   .about-section-heading .section-label { display: inline; }
+  .about-archive-section.about-timeline-section { padding-left: .65rem; }
   .about-timeline-section > .about-section-heading { margin-bottom: 1.7rem; }
 
   .archive-timeline-phases { padding-left: 1.25rem; }
