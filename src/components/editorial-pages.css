@@ -190,7 +190,9 @@
   .about-archive-section { grid-template-columns: 1fr; gap: 1.75rem; padding: 2.5rem 0; }
   .about-section-heading { gap: 1.1rem; }
   .about-section-heading small { display: inline; margin-left: 1rem; }
+  .about-section-heading .section-label { display: inline; }
   .about-timeline-section > .about-section-heading { margin-bottom: 1.7rem; }
+
   .archive-timeline-phases { padding-left: 1.25rem; }
   .archive-timeline-phase { padding-bottom: 2.4rem; }
   .archive-timeline-phase-heading { gap: .45rem .7rem; margin-bottom: 1.2rem; }
@@ -203,15 +205,7 @@
   .archive-timeline-date { font-size: .72rem; }
   .archive-timeline-copy h4 { font-size: 1.2rem; }
   .archive-timeline-copy p { font-size: .95rem; line-height: 1.75; }
-  .about-section-heading .section-label { display: inline; }
-  .archive-timeline-phase { grid-template-columns: 1fr; gap: 1.35rem; }
-  .archive-timeline-phase-heading { grid-template-columns: auto minmax(0, 1fr); align-items: baseline; column-gap: .85rem; row-gap: .25rem; }
-  .archive-timeline-phase-index { grid-row: 1 / span 2; }
-  .archive-timeline-phase-heading h3 { margin: 0; }
-  .archive-timeline-phase-heading time { grid-column: 2; }
-  .archive-timeline-phase-heading { gap: .5rem .8rem; }
-  .archive-timeline-phase-heading time { margin-left: auto; }
-  .archive-timeline-entry { grid-template-columns: minmax(7.8rem, .3fr) minmax(0, 1fr); gap: 1rem; }
+
   .award-register li { grid-template-columns: 4.5rem minmax(0, 1fr); gap: .8rem; }
   .award-register li > span { font-size: 1.05rem; }
   .journal-prose { font-size: 1rem; line-height: 1.95; }
