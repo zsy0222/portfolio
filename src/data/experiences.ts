@@ -8,13 +8,6 @@ export interface Experience {
 
 export const experiences: Experience[] = [
   {
-    date: "2026.07",
-    title: "Personal Portfolio & Digital Archive",
-    description:
-      "Designed and built a personal website with Next.js and React, bringing together selected projects, research, writing, and travel records. The site continues to evolve as a public archive of work and learning.",
-    tags: ["#nextjs", "#react", "#web-design", "#personal-brand"],
-  },
-  {
     date: "2026.07 - 08",
     title: "International Field Research: Digital Technology in Malaysia",
     description:
@@ -37,12 +30,20 @@ export const experiences: Experience[] = [
     tags: ["#elderly-care", "#age-tech", "#product-research", "#fieldwork"],
   },
   {
+    date: "2026.07",
+    title: "Personal Portfolio & Digital Archive",
+    description:
+      "Designed and built a personal website with Next.js and React, bringing together selected projects, research, writing, and travel records. The site continues to evolve as a public archive of work and learning.",
+    tags: ["#nextjs", "#react", "#web-design", "#personal-brand"],
+  },
+  {
     date: "2026",
     title: "Cost-Aware Quantitative Investment Strategy",
     description:
       "Developed an execution-aware quantitative research workflow covering intraday liquidity, factor construction, asynchronous holding, transaction-cost control, and backtesting. Extended the analysis with an LSTM model and independently verified the results.",
     tags: ["#quantitative-finance", "#factor-research", "#backtesting", "#lstm"],
   },
+
   {
     date: "2026.06",
     title: "Campus Recycling Tracker",
