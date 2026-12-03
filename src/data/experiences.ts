@@ -16,7 +16,7 @@ export interface Experience {
 export const experiences: Experience[] = [
   {
     phase: "Research & Practice",
-    date: "2026.08 - 12",
+    date: "2026.08–2026.12",
     title: "Brain-Computer Interface Industry Mapping",
     description:
       "Visited the Jiangsu Institute of Brain-Computer Interface and contributed to an industry study comparing eight leading companies. Examined technology routes, clinical progress, commercialization, and career pathways in this emerging field.",
@@ -24,7 +24,7 @@ export const experiences: Experience[] = [
   },
   {
     phase: "Research & Practice",
-    date: "2026.08 - 09",
+    date: "2026.08–2026.09",
     title: "Wuxi Home-Based Elderly Care & Smart Equipment Research",
     description:
       "Contributed to research on home-based elderly care in Wuxi and smart elderly-care equipment. Organized and analyzed more than 460 product records, examining product functions, pricing, age-friendly design, and user feedback on installation, reliability, maintenance, and usability.",
@@ -32,7 +32,7 @@ export const experiences: Experience[] = [
   },
   {
     phase: "Research & Practice",
-    date: "2026.07 - 08",
+    date: "2026.07–2026.08",
     title: "International Field Research: Digital Technology in Malaysia",
     description:
       "Joined a multi-case field study of Chinese enterprises operating in Malaysia. Contributed to field-research synthesis, case-evidence organization, analytical-framework development, and report writing on operational efficiency and digital value chains.",
@@ -41,7 +41,7 @@ export const experiences: Experience[] = [
   },
   {
     phase: "Research & Practice",
-    date: "2026.07 - 08",
+    date: "2026.07–2026.08",
     title: "Cost-Aware Quantitative Investment Strategy",
     description:
       "Developed an execution-aware quantitative research workflow covering intraday liquidity, factor construction, asynchronous holding, transaction-cost control, and backtesting. Extended the analysis with an LSTM model and independently verified the results.",
@@ -74,19 +74,11 @@ export const experiences: Experience[] = [
   },
   {
     phase: "Exploration",
-    date: "2026.01 - 02",
+    date: "2026.01–2026.02",
     title: "Nanxing Dream Plan — Wenzhou Team Captain",
     description:
       "Led a winter social-practice team to visit Wenzhou High School for university outreach. Coordinated preparation, presentation content, and on-site teamwork while sharing university study and campus life with prospective students.",
     tags: ["#social-practice", "#team-lead", "#education"],
-  },
-  {
-    phase: "Foundation",
-    date: "2025.09 - 2026.02",
-    title: "Online Teaching Volunteer",
-    description:
-      "Served in rural-education programs including Shanyu Weilai and Nanyue Xuetang. Designed and taught lessons in mathematical thinking and introductory programming for children.",
-    tags: ["#volunteer", "#teaching", "#programming-enlightenment"],
   },
   {
     phase: "Foundation",
@@ -95,6 +87,14 @@ export const experiences: Experience[] = [
     description:
       "Joined the Industry Research Department, contributing to industry reports, enterprise research, and the translation of business observations into structured analysis.",
     tags: ["#student-organization", "#industry-research", "#business-analysis"],
+  },
+  {
+    phase: "Foundation",
+    date: "2025.09–2026.02",
+    title: "Online Teaching Volunteer",
+    description:
+      "Served in rural-education programs including Shanyu Weilai and Nanyue Xuetang. Designed and taught lessons in mathematical thinking and introductory programming for children.",
+    tags: ["#volunteer", "#teaching", "#programming-enlightenment"],
   },
   {
     phase: "Foundation",
