@@ -575,37 +575,25 @@ export default function WikiPage() {
                               <div key={section.slug}>
                                 {renderSection(section)}
                                 {authed && insertAfter?.slug === section.slug && (
-                                  <div className="mt-3 mb-6 rounded-xl border border-line bg-card/40 p-4">
-                                    <div className="text-[14px] font-semibold tracking-[0.12em] uppercase text-muted mb-1">
-                                      Listening Transcripts
-                                    </div>
-                                    <div className="text-[20px] font-medium text-ink mb-3">
-                                      英语听力原文
-                                    </div>
-                                    <div className="flex flex-col">
+                                  <div className="flex flex-col mt-2">
+                                    <div className="py-2.5 border-b border-line">
                                       <a
-                                        href="/files/eng-listening/index.html#session-2"
+                                        href="/files/eng-listening/B1%E8%8B%B1%E8%AF%AD%E5%90%AC%E8%AF%B4%E5%AD%A6%E4%B9%A0%E8%B5%84%E6%96%99_Session1.1_2.4.pdf"
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        className="flex items-center justify-between gap-4 py-3 border-b border-line text-lead hover:text-accent transition-colors"
+                                        className="text-[20px] font-medium text-lead hover:text-accent transition-colors"
                                       >
-                                        <span>
-                                          <span className="block text-[18px] font-medium">B2 · Session 2.1–2.4</span>
-                                          <span className="block text-[14px] text-muted">24页 · Activity 1–14</span>
-                                        </span>
-                                        <Icon name="arrow-up-right" />
+                                        B1 英语听说学习资料 · Session 1.1–2.4
                                       </a>
+                                    </div>
+                                    <div className="py-2.5">
                                       <a
-                                        href="/files/eng-listening/index.html#session-3"
+                                        href="/files/eng-listening/B2%E8%8B%B1%E8%AF%AD%E5%90%AC%E8%AF%B4%E5%AD%A6%E4%B9%A0%E8%B5%84%E6%96%99_Session2.1-3.4.pdf"
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        className="flex items-center justify-between gap-4 py-3 text-lead hover:text-accent transition-colors"
+                                        className="text-[20px] font-medium text-lead hover:text-accent transition-colors"
                                       >
-                                        <span>
-                                          <span className="block text-[18px] font-medium">B2 · Session 3.1–3.4</span>
-                                          <span className="block text-[14px] text-muted">32页 · Activity 1–14</span>
-                                        </span>
-                                        <Icon name="arrow-up-right" />
+                                        B2 英语听说学习资料 · Session 2.1–3.4
                                       </a>
                                     </div>
                                   </div>
