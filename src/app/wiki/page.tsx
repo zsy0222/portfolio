@@ -575,8 +575,8 @@ export default function WikiPage() {
                               <div key={section.slug}>
                                 {renderSection(section)}
                                 {authed && insertAfter?.slug === section.slug && (
-                                  <div className="flex flex-col mt-2">
-                                    <div className="py-2.5 border-b border-line">
+                                  <div className="flex flex-col gap-3 mt-2">
+                                    <div>
                                       <a
                                         href="/files/eng-listening/B1%E8%8B%B1%E8%AF%AD%E5%90%AC%E8%AF%B4%E5%AD%A6%E4%B9%A0%E8%B5%84%E6%96%99_Session1.1_2.4.pdf"
                                         target="_blank"
@@ -586,7 +586,7 @@ export default function WikiPage() {
                                         B1 英语听说学习资料 · Session 1.1–2.4
                                       </a>
                                     </div>
-                                    <div className="py-2.5">
+                                    <div>
                                       <a
                                         href="/files/eng-listening/B2%E8%8B%B1%E8%AF%AD%E5%90%AC%E8%AF%B4%E5%AD%A6%E4%B9%A0%E8%B5%84%E6%96%99_Session2.1-3.4.pdf"
                                         target="_blank"
