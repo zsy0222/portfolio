@@ -560,7 +560,59 @@ export default function WikiPage() {
                             }
                             return null;
                           })()}
-                          {engSections.filter((s) => s.slug !== "eng-readme").map(renderSection)}
+                          {(() => {
+                            const contentSections = engSections.filter((s) => s.slug !== "eng-readme");
+                            const vocabSection = contentSections.find((section) =>
+                              section.slug === "eng-vocab" ||
+                              section.name.includes("AB级词汇") ||
+                              (pagesBySection[section.id] || []).some((item) =>
+                                item.title.includes("AB级词汇") || /ab[-_]?vocab/i.test(item.slug)
+                              )
+                            );
+                            const insertAfter = vocabSection || contentSections[contentSections.length - 1];
+
+                            return contentSections.map((section) => (
+                              <div key={section.slug}>
+                                {renderSection(section)}
+                                {authed && insertAfter?.slug === section.slug && (
+                                  <div className="mt-3 mb-6 rounded-xl border border-line bg-card/40 p-4">
+                                    <div className="text-[14px] font-semibold tracking-[0.12em] uppercase text-muted mb-1">
+                                      Listening Transcripts
+                                    </div>
+                                    <div className="text-[20px] font-medium text-ink mb-3">
+                                      英语听力原文
+                                    </div>
+                                    <div className="flex flex-col">
+                                      <a
+                                        href="/files/eng-listening/index.html#session-2"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="flex items-center justify-between gap-4 py-3 border-b border-line text-lead hover:text-accent transition-colors"
+                                      >
+                                        <span>
+                                          <span className="block text-[18px] font-medium">B2 · Session 2.1–2.4</span>
+                                          <span className="block text-[14px] text-muted">24页 · Activity 1–14</span>
+                                        </span>
+                                        <Icon name="arrow-up-right" />
+                                      </a>
+                                      <a
+                                        href="/files/eng-listening/index.html#session-3"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="flex items-center justify-between gap-4 py-3 text-lead hover:text-accent transition-colors"
+                                      >
+                                        <span>
+                                          <span className="block text-[18px] font-medium">B2 · Session 3.1–3.4</span>
+                                          <span className="block text-[14px] text-muted">32页 · Activity 1–14</span>
+                                        </span>
+                                        <Icon name="arrow-up-right" />
+                                      </a>
+                                    </div>
+                                  </div>
+                                )}
+                              </div>
+                            ));
+                          })()}
                         </div>
                       </div>
                     )}
