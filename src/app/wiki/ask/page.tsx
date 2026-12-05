@@ -211,17 +211,20 @@ export default function WikiAskPage() {
                   className={`py-6 ${idx < results.length - 1 ? "border-b border-line" : ""}`}
                 >
                   <div className="wiki-result-title flex items-baseline justify-between gap-4 mb-1">
-                    {r.id.startsWith("blog/") ? (
+                    {r.type === "blog" ? (
                       <Link
-                        href={`/blog/${r.id.split("/").slice(2).join("/")}`}
+                        href={`/blog/${r.id.replace(/^blog\//, "")}`}
                         className="text-[22px] font-medium text-lead hover:text-accent transition-colors"
                       >
                         {r.title}
                       </Link>
                     ) : (
-                      <span className="text-[22px] font-medium text-lead">
+                      <Link
+                        href={`/wiki/${r.id.split("/").pop()}`}
+                        className="text-[22px] font-medium text-lead hover:text-accent transition-colors"
+                      >
                         {r.title}
-                      </span>
+                      </Link>
                     )}
                     <span className="text-[16px] text-muted shrink-0">
                       {(r.score * 100).toFixed(1)}%
