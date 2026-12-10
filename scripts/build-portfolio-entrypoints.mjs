@@ -13,7 +13,7 @@ const metadata = {
     old: 'index.html',
     sourceHash: '556fc01b5588f89ceba57002890d61a9218a555d9f58617f1ca9f98dfad49e66',
     path: 'index.html',
-    hash: '03887c989c309b647b92a19895a429b94df983c28e8422488b7f9f9c326fc410'
+    hash: 'abb2c293be5c3d4f208f25542b0b88759782ca4a91c5833553646840785f8a08'
   },
   gallery: {
     old: 'assets/views/project-gallery-885e5f7a687c1d716cc32eba.html',
