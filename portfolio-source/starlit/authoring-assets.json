@@ -1387,8 +1387,8 @@
   "sha256": "170c6789f43217c96b3170f4b42fafe135de7f7cd48497a4218f9757ee1d49fa"
  },
  "localMusic": {
-  "asset": "assets/audio/home-nocturne.mp3",
-  "sha256": "84d3ba61275acc83d762f488c341fe70cbf3f18284c8b28a90ddbd76e4305906"
+  "asset": "assets/audio/star-river.mp3",
+  "sha256": "2f28fa6637779b4ab7f0d7d6edd6db81b9ea39106921dda2e8a1aff2b956949b"
  },
  "shareCover": {
   "asset": "social/river.jpg",

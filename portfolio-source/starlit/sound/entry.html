@@ -11,6 +11,10 @@
 #cm-night-controls .cm-sound-drawer button{display:flex;align-items:center;justify-content:space-between;width:100%;padding:8px 6px;min-height:34px;background:none;color:#f3ead4;border:1px solid transparent;font:500 14px/1.3 'DM Sans',system-ui,sans-serif;text-align:left}
 #cm-night-controls .cm-sound-drawer button:hover{background:#33473e;border-color:#817558}
 #cm-night-controls .cm-sound-drawer button span:last-child{font-size:12px;color:#dfcb9f}
+#cm-night-controls .cm-volume{display:grid;grid-template-columns:auto minmax(60px,1fr) 3.25em;align-items:center;gap:7px;padding:3px 6px 7px;color:#e2d5bb;font:500 12px/1.35 'DM Sans',system-ui,sans-serif}
+#cm-night-controls .cm-volume input{width:100%;margin:0;min-height:24px;accent-color:#ddbd80;cursor:pointer}
+#cm-night-controls .cm-volume input:focus-visible{outline:2px solid #efd191;outline-offset:2px}
+#cm-night-controls .cm-volume output{text-align:right;font-variant-numeric:tabular-nums}
 #cm-night-controls .cm-track-note{margin:0 5px 4px;color:#c2c8b6;font:400 11px/1.5 'DM Sans',system-ui,sans-serif;overflow-wrap:anywhere}
 #cm-night-toast{position:fixed;z-index:65;left:max(59px,env(safe-area-inset-left));bottom:max(12px,env(safe-area-inset-bottom));max-width:min(334px,calc(100vw - 76px));font:500 12px/1.55 'DM Sans',system-ui,sans-serif;background:#24342e;color:#f3ead4;border:1px solid #978361;padding:8px 11px;border-radius:3px;pointer-events:none}
 #cm-night-controls[hidden],#cm-night-controls [hidden],#cm-night-toast:empty{display:none!important}
@@ -18,54 +22,84 @@
 @media(max-width:520px){#cm-night-controls{left:max(8px,env(safe-area-inset-left));bottom:max(8px,env(safe-area-inset-bottom))}#cm-scene-settings{width:33px;height:33px}}
 @media(forced-colors:active){#cm-night-controls,#cm-night-toast{background:Canvas;color:CanvasText}#cm-night-controls button{border:1px solid ButtonText!important}}
 </style>
-<audio id="cm-score" preload="none" loop playsinline src="@@CM_SCORE@@"></audio>
-<div id="cm-night-controls"><button type="button" id="cm-scene-settings" title="声音与全屏" aria-label="声音与全屏设置" aria-expanded="false" aria-controls="cm-sound-drawer"><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M3 10v2m4-6v10m4-12v14m4-11v8m4-5v2"/></svg></button><div id="cm-sound-drawer" class="cm-sound-drawer" role="group" aria-label="声音与全屏设置" hidden><div class="cm-drawer-heading">声音与全屏 &nbsp; / &nbsp; STUDIO</div><p id="cm-entry-note" class="cm-track-note">轻点樱花谷画面进入全屏，按 Esc 退出。</p><button type="button" id="cm-enter-quiet"><span>静音全屏</span><span>进入</span></button><button type="button" id="cm-score-toggle" aria-pressed="true"><span>首页音乐</span><span>开</span></button><p id="cm-track-note" class="cm-track-note">原创器乐《星河夜航》</p><button type="button" id="cm-track-source" aria-label="切换音乐来源"><span>切换曲源</span><span>原创 / 官方</span></button><button type="button" id="cm-sfx-toggle" aria-pressed="true"><span>互动音效</span><span>开</span></button><button type="button" id="cm-full-toggle" aria-pressed="false"><span>全屏显示</span><span>开关</span></button></div></div>
-<div id="cm-original-player" hidden></div>
+<audio id="cm-score" preload="metadata" loop playsinline src="@@CM_SCORE@@"></audio>
+<div id="cm-night-controls"><button type="button" id="cm-scene-settings" title="声音与全屏" aria-label="声音与全屏设置" aria-expanded="false" aria-controls="cm-sound-drawer"><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M3 10v2m4-6v10m4-12v14m4-11v8m4-5v2"/></svg></button><div id="cm-sound-drawer" class="cm-sound-drawer" role="group" aria-label="声音与全屏设置" hidden><div class="cm-drawer-heading">声音与全屏 &nbsp; / &nbsp; STUDIO</div><p id="cm-entry-note" class="cm-track-note">轻点樱花谷画面进入全屏，按 Esc 退出。</p><button type="button" id="cm-enter-quiet"><span>静音全屏</span><span>进入</span></button><button type="button" id="cm-score-toggle" aria-pressed="true"><span>首页音乐</span><span>开</span></button><p id="cm-track-note" class="cm-track-note">《所念皆星河，星河中是你！》</p><label class="cm-volume" for="cm-sound-volume"><span>音量</span><input id="cm-sound-volume" type="range" min="0" max="100" step="1" value="51" aria-label="首页音乐音量"><output id="cm-volume-value" for="cm-sound-volume">51%</output></label><button type="button" id="cm-sfx-toggle" aria-pressed="true"><span>互动音效</span><span>开</span></button><button type="button" id="cm-full-toggle" aria-pressed="false"><span>全屏显示</span><span>开关</span></button></div></div>
 <div id="cm-night-toast" role="status" aria-live="polite"></div>
 <noscript><style>#cm-night-controls{display:none!important}</style></noscript>
 <script id="cm-starlit-entry">(()=>{
  'use strict';
- const $=id=>document.getElementById(id),quiet=$('cm-enter-quiet'),rack=$('cm-night-controls'),drawer=$('cm-sound-drawer'),settings=$('cm-scene-settings'),score=$('cm-score'),musicBtn=$('cm-score-toggle'),fxBtn=$('cm-sfx-toggle'),fullBtn=$('cm-full-toggle'),srcBtn=$('cm-track-source'),original=$('cm-original-player'),note=$('cm-track-note'),toast=$('cm-night-toast');
+ const $=id=>document.getElementById(id),quiet=$('cm-enter-quiet'),rack=$('cm-night-controls'),drawer=$('cm-sound-drawer'),settings=$('cm-scene-settings'),score=$('cm-score'),musicBtn=$('cm-score-toggle'),fxBtn=$('cm-sfx-toggle'),fullBtn=$('cm-full-toggle'),volumeInput=$('cm-sound-volume'),volumeValue=$('cm-volume-value'),toast=$('cm-night-toast');
  if(!rack||!score)return;
- const storageKey='chenmu.starlit.preferences.v1',onlineDocument=/^https?:$/.test(location.protocol);
- let entered=false, music=true,effects=true,track=onlineDocument?'official':'local',storage=null,originalRunning=false,mediaAttempt=0,toastTimer=0,autoFullUsed=false;
- try{storage=window.localStorage;const prefs=JSON.parse(storage.getItem(storageKey)||'{}');if(typeof prefs.music==='boolean')music=prefs.music;if(typeof prefs.effects==='boolean')effects=prefs.effects;if(onlineDocument&&['official','local'].includes(prefs.track))track=prefs.track}catch{}
- const remember=()=>{try{storage?.setItem(storageKey,JSON.stringify({music,effects,track}))}catch{}};
+ const storageKey='chenmu.starlit.preferences.v1';
+ let entered=false,music=true,effects=true,volume=.51,storage=null,mediaAttempt=0,toastTimer=0,autoFullUsed=false;
+ let status='idle',pending=false,gain=null,graph=null,deviceVolume=false;
+ try{
+   storage=window.localStorage;const prefs=JSON.parse(storage.getItem(storageKey)||'{}');
+   if(typeof prefs.music==='boolean')music=prefs.music;
+   if(typeof prefs.effects==='boolean')effects=prefs.effects;
+   if(Number.isFinite(prefs.volume))volume=Math.max(0,Math.min(1,prefs.volume));
+ }catch{}
+ const remember=()=>{try{storage?.setItem(storageKey,JSON.stringify({music,effects,volume}))}catch{}};
  const home=()=>!location.hash.startsWith('#/')||/^#\/(?:[?].*)?$/.test(location.hash);
  const fsOn=()=>!!(document.fullscreenElement||document.webkitFullscreenElement);
- const state=()=>({entered,music,effects,source:track,visible:!document.hidden,home:home(),fullscreen:fsOn()});
+ const state=()=>({entered,music,effects,source:'local',volume,playback:status,visible:!document.hidden,home:home(),fullscreen:fsOn()});
  window.cmSoundState=state;
  function paint(){
    syncPreviewHit();
    quiet.hidden=!home()||autoFullUsed;
    $('cm-entry-note').hidden=!home()||autoFullUsed;
-   musicBtn.setAttribute('aria-pressed',String(music));musicBtn.lastElementChild.textContent=music?'开':'关';
+   musicBtn.setAttribute('aria-pressed',String(music));musicBtn.dataset.state=status;
+   const retry=music&&(status==='blocked'||status==='failed');
+   musicBtn.lastElementChild.textContent=retry?'播放':music?'开':'关';
+   musicBtn.setAttribute('aria-label',retry?'播放首页音乐':music?'关闭首页音乐':'开启首页音乐');
+   volumeInput.disabled=deviceVolume;volumeInput.value=String(Math.round(volume*100));volumeValue.textContent=deviceVolume?'系统':volumeInput.value+'%';
    fxBtn.setAttribute('aria-pressed',String(effects));fxBtn.lastElementChild.textContent=effects?'开':'关';
    const active=fsOn();fullBtn.setAttribute('aria-pressed',String(active));fullBtn.lastElementChild.textContent=active?'退出':'进入';fullBtn.setAttribute('aria-label',active?'退出全屏':'进入全屏');
-   srcBtn.hidden=!onlineDocument;srcBtn.lastElementChild.textContent=track==='official'?'切到原创':'切到原曲';
-   note.textContent=track==='official'?'CMJ《所念皆星河》 · 官方播放器':'原创器乐《星河夜航》';
    window.dispatchEvent(new CustomEvent('cm-sound-change',{detail:state()}));
  }
  function say(message){clearTimeout(toastTimer);toast.textContent=message;toastTimer=setTimeout(()=>toast.textContent='',4900)}
- score.volume=.51;
- if(document.hidden)score.pause();
- function stopOfficial(){
-   if(originalRunning||original.querySelector('iframe')){window.cmOfficialTrack?.pause();originalRunning=false}
+ // Keep this single media element mounted through fullscreen and scene transitions.
+ // The original MP3 starts with 3.3 seconds of digital silence.
+ score.addEventListener('loadedmetadata',()=>{
+   if(score.currentTime<.25&&score.duration>3.2){try{score.currentTime=3.2}catch{}}
+ },{once:true});
+ try{
+   score.volume=.37;
+   if(Math.abs(score.volume-.37)>.005){
+     const AC=window.AudioContext||window.webkitAudioContext;
+     graph=new AC();gain=graph.createGain();graph.createMediaElementSource(score).connect(gain);
+     gain.connect(graph.destination);
+   }
+ }catch{graph=null;gain=null;deviceVolume=true}
+ function setLevel(){try{if(gain)gain.gain.setTargetAtTime(volume,graph.currentTime,.03);else if(!deviceVolume)score.volume=volume}catch{}}
+ setLevel();
+ function allowed(){return music&&home()&&!document.hidden}
+ function stopTrack(){
+   ++mediaAttempt;pending=false;score.pause();status=music?'idle':'muted';
  }
  function syncMusic(gesture=false){
-   const attempt=++mediaAttempt;
-   if(!entered||!music||document.hidden||!home()){score.pause();stopOfficial();return}
-   if(track==='official'){
-     score.pause();
-     if(!originalRunning){
-       try{if(window.cmOfficialTrack?.available()){originalRunning=!!window.cmOfficialTrack.start({anchor:original,gesture})}}
-       catch{originalRunning=false}
-       if(!originalRunning&&gesture){setDrawer(true);say('当前无法打开官方播放器。可在声音设置中切换到内置原创。')}
-     }return;
+   if(!allowed()){stopTrack();paint();return}
+   if(!score.paused&&status==='playing')return;
+   if(pending&&!gesture)return;
+   const id=++mediaAttempt;pending=true;
+   // Some mobile WebViews defer AudioContext.resume until the first trusted tap.
+   const wait=graph&&graph.state!=='running'?graph.resume():Promise.resolve();
+   function fail(e){
+     if(id!==mediaAttempt)return;pending=false;score.pause();
+     status=e?.name==='NotAllowedError'?'blocked':'failed';paint();
+     if(gesture&&status==='failed')say('暂时无法播放音乐，请稍后再试。')
    }
-   stopOfficial();
-   if(!score.paused)return;
-   try{const p=score.play();p?.catch(e=>{if(attempt===mediaAttempt&&e?.name!=='AbortError'&&music&&!document.hidden&&home()){setDrawer(true);say('浏览器尚未播放音乐，可在声音设置中重新打开。')}})}catch{say('这里暂时无法播放音乐。')}
+   try{
+     const playing=score.play();
+     Promise.all([playing,wait]).then(()=>{
+       if(id!==mediaAttempt)return;pending=false;
+       if(!allowed()){stopTrack();paint();return}
+       status=score.paused?'blocked':'playing';paint();
+     }).catch(fail);
+     if(graph&&graph.state!=='running')setTimeout(()=>{
+       if(id===mediaAttempt&&pending&&graph.state!=='running'){status='blocked';paint()}
+     },450);
+   }catch(e){fail(e)}
  }
  function setFX(gesture=false){
    const fx=window.cmAudioFX;
@@ -85,7 +119,7 @@
  // The original scene remains live during every operation, including denied fullscreen.
  function activate(full=false,silent=false){
    entered=true;
-   if(silent){music=false;effects=false}
+   if(silent){music=false;effects=false;remember()}
    if(full)autoFullUsed=true;
    // Audio and the top document's fullscreen call share the trusted gesture.
    setFX(true);syncMusic(true);if(full)requestFull();paint();
@@ -99,19 +133,18 @@
    if(e.key==='Escape'&&!drawer.hidden){setDrawer(false);settings.focus({preventScroll:true})}
  },true);
  settings.addEventListener('click',()=>setDrawer(drawer.hidden));
- musicBtn.addEventListener('click',()=>{music=!music;entered=true;remember();syncMusic(true);setFX(true);paint()});
+ musicBtn.addEventListener('click',()=>{
+   const retry=music&&(status==='blocked'||status==='failed');if(!retry)music=!music;
+   entered=true;remember();syncMusic(true);setFX(true);paint()
+ });
+ volumeInput.addEventListener('input',()=>{
+   volume=Number(volumeInput.value)/100;setLevel();remember();paint()
+ });
  fxBtn.addEventListener('click',()=>{effects=!effects;entered=true;remember();setFX(true);syncMusic(true);paint()});
  fullBtn.addEventListener('click',e=>{
    if(!e.isTrusted)return;
    if(fsOn()){autoFullUsed=true;closeFull()}else activate(true);
  });
- window.cmChooseTrack=function(mode){
-   if(!['local','official'].includes(mode)||mode==='official'&&!onlineDocument)return false;
-   if(track!==mode){score.pause();stopOfficial();track=mode}
-   entered=true;music=true;remember();setFX(true);syncMusic(true);paint();return true
- };
- srcBtn.addEventListener('click',()=>window.cmChooseTrack(track==='official'?'local':'official'));
-
  const controls='a,button,input,textarea,select,summary,[role="button"],[role="link"],[role="slider"],[contenteditable="true"],#transport,#route-marks';
  const eventTarget=e=>e.composedPath?.()[0]||e.target;
  const menuOpen=root=>!!root?.querySelector('.options:not([hidden]),nav.open');
@@ -152,7 +185,7 @@
  }
  function unlockDeep(e){
    if(entered||home()||!e.isTrusted||e.type==='keydown'&&(e.repeat||['Tab','Escape','Shift','Control','Alt','Meta'].includes(e.key))||e.button>0)return;
-   if(eventTarget(e)?.closest?.('a[href],#cm-night-controls,#cm-original-player'))return;
+   if(eventTarget(e)?.closest?.('a[href],#cm-night-controls'))return;
    activate();
  }
  document.addEventListener('click',unlockDeep,true);
@@ -220,13 +253,12 @@
    watch?.disconnect();shadowWatch?.disconnect();shadowInputs?.abort();homeOff?.();hallOff?.();
    if(recheck)cancelAnimationFrame(recheck);recheck=0;lastHost=homeRoot=homeFrame=hallFrame=watch=shadowWatch=shadowInputs=homeOff=hallOff=null;
  }
- document.addEventListener('pointerdown',e=>{if(!drawer.hidden&&!rack.contains(e.target)&&!original.contains(e.target))setDrawer(false)},true);
+ document.addEventListener('pointerdown',e=>{if(!drawer.hidden&&!rack.contains(e.target))setDrawer(false)},true);
  function refresh(){syncFrames();syncMusic(false);paint()}
  window.addEventListener('hashchange',refresh);window.addEventListener('popstate',refresh);document.addEventListener('visibilitychange',refresh);
  document.addEventListener('fullscreenchange',paint);document.addEventListener('webkitfullscreenchange',paint);
- window.addEventListener('offline',()=>{if(entered&&track==='official'){stopOfficial();if(home()&&music)say('设备已离线，可在声音设置中切换到内置原创。')}});
- window.addEventListener('online',refresh);
- window.addEventListener('pagehide',()=>{stopWatching();++mediaAttempt;score.pause();stopOfficial();try{window.cmAudioFX?.setEnabled(false)}catch{}});
+ window.addEventListener('pagehide',()=>{stopWatching();stopTrack();try{window.cmAudioFX?.setEnabled(false)}catch{}});
+ document.addEventListener('WeixinJSBridgeReady',()=>{if(allowed())syncMusic(true)},{once:true});
  window.addEventListener('pageshow',e=>{if(e.persisted){beginWatching();setFX();refresh()}});
- beginWatching();paint();
+ beginWatching();paint();syncMusic();
 })();</script>

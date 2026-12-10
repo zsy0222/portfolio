@@ -1,0 +1,114 @@
+[
+ {
+  "source": "/assets/audio/star-river.mp3",
+  "destination": "/editions/portfolio/assets/audio/star-river.mp3"
+ },
+ {
+  "source": "/assets/media/6db661e57b6a0a2f3e7406a9.webp",
+  "destination": "/editions/portfolio/assets/media/6db661e57b6a0a2f3e7406a9.webp"
+ },
+ {
+  "source": "/assets/views/project-gallery-49506052195308fc5dd83908.html",
+  "destination": "/editions/portfolio/assets/views/project-gallery-49506052195308fc5dd83908.html"
+ },
+ {
+  "source": "/",
+  "destination": "/editions/portfolio/index.html"
+ },
+ {
+  "source": "/index.html",
+  "destination": "/editions/portfolio/index.html"
+ },
+ {
+  "source": "/sitemap.xml",
+  "destination": "/editions/portfolio/sitemap.xml"
+ },
+ {
+  "source": "/versions/classic/404",
+  "destination": "/editions/portfolio/versions/classic/404/index.html"
+ },
+ {
+  "source": "/versions/classic/_not-found",
+  "destination": "/editions/portfolio/versions/classic/_not-found/index.html"
+ },
+ {
+  "source": "/versions/classic/about",
+  "destination": "/editions/portfolio/versions/classic/about/index.html"
+ },
+ {
+  "source": "/versions/classic/blog/category/career-future",
+  "destination": "/editions/portfolio/versions/classic/blog/category/career-future/index.html"
+ },
+ {
+  "source": "/versions/classic/blog/category/casual",
+  "destination": "/editions/portfolio/versions/classic/blog/category/casual/index.html"
+ },
+ {
+  "source": "/versions/classic/blog/category/cross-disciplinary",
+  "destination": "/editions/portfolio/versions/classic/blog/category/cross-disciplinary/index.html"
+ },
+ {
+  "source": "/versions/classic/blog/category/projects",
+  "destination": "/editions/portfolio/versions/classic/blog/category/projects/index.html"
+ },
+ {
+  "source": "/versions/classic/blog/category/research",
+  "destination": "/editions/portfolio/versions/classic/blog/category/research/index.html"
+ },
+ {
+  "source": "/versions/classic/blog/dream-time-and-inspiration",
+  "destination": "/editions/portfolio/versions/classic/blog/dream-time-and-inspiration/index.html"
+ },
+ {
+  "source": "/versions/classic/blog",
+  "destination": "/editions/portfolio/versions/classic/blog/index.html"
+ },
+ {
+  "source": "/versions/classic/blog/summer-projects-2026",
+  "destination": "/editions/portfolio/versions/classic/blog/summer-projects-2026/index.html"
+ },
+ {
+  "source": "/versions/classic/blog/welcome",
+  "destination": "/editions/portfolio/versions/classic/blog/welcome/index.html"
+ },
+ {
+  "source": "/versions/classic/contact",
+  "destination": "/editions/portfolio/versions/classic/contact/index.html"
+ },
+ {
+  "source": "/versions/classic/guestbook",
+  "destination": "/editions/portfolio/versions/classic/guestbook/index.html"
+ },
+ {
+  "source": "/versions/classic",
+  "destination": "/editions/portfolio/versions/classic/index.html"
+ },
+ {
+  "source": "/versions/classic/projects",
+  "destination": "/editions/portfolio/versions/classic/projects/index.html"
+ },
+ {
+  "source": "/versions/classic/rss",
+  "destination": "/editions/portfolio/versions/classic/rss/index.html"
+ },
+ {
+  "source": "/versions/classic/status",
+  "destination": "/editions/portfolio/versions/classic/status/index.html"
+ },
+ {
+  "source": "/versions/classic/wiki",
+  "destination": "/editions/portfolio/versions/classic/wiki/index.html"
+ },
+ {
+  "source": "/versions",
+  "destination": "/editions/portfolio/versions/index.html"
+ },
+ {
+  "source": "/versions/sculpture",
+  "destination": "/editions/portfolio/versions/sculpture/index.html"
+ },
+ {
+  "source": "/versions/:path*",
+  "destination": "/editions/portfolio/versions/:path*"
+ }
+]

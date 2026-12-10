@@ -13,7 +13,7 @@ from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 ROOT=Path(__file__).resolve().parents[2]
 CHUNK_BYTES=1536*1024
 PROTECTED=('/wiki','/status','/wiki/ask')
-REQUIRED={'index.html','robots.txt','feed.xml','sitemap.xml','social/river.jpg','assets/audio/home-nocturne.mp3'}
+REQUIRED={'index.html','robots.txt','feed.xml','sitemap.xml','social/river.jpg','assets/audio/star-river.mp3'}
 def digest(data):return hashlib.sha256(data).hexdigest()
 def safe_path(name):
     return bool(name) and '\x00' not in name and '\\' not in name and ':' not in name and all(p not in ('','.','..') for p in name.split('/'))

@@ -1,0 +1,6 @@
+
+.playroom-songyue .playroom-caption h2{font-family:"Chenmu Songti","Noto Serif CJK SC","Songti SC",Georgia,serif;letter-spacing:.025em;font-size:clamp(32px,3.5vw,56px);line-height:1.18}
+.playroom-songyue .playroom-description{line-height:1.7}
+.songyue-links{display:flex;align-items:baseline;flex-wrap:wrap;gap:.4rem 1.3rem}
+.songyue-offline{color:var(--playroom-ink);font:inherit;font-size:.8rem;text-decoration:underline;text-underline-offset:.3em}
+.songyue-offline:hover,.songyue-offline:focus-visible{color:var(--playroom-accent)}

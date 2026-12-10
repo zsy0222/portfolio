@@ -5,6 +5,13 @@ import nextTs from "eslint-config-next/typescript";
 const eslintConfig = defineConfig([
   ...nextVitals,
   ...nextTs,
+  // The generated exhibit page calls this component after appending its source.
+  {
+    files: ["portfolio-source/versions/card-exhibit.js"],
+    rules: {
+      "@typescript-eslint/no-unused-vars": ["warn", { varsIgnorePattern: "^SongyueExhibit$" }],
+    },
+  },
   // Override default ignores of eslint-config-next.
   globalIgnores([
     // Default ignores of eslint-config-next:
@@ -16,6 +23,7 @@ const eslintConfig = defineConfig([
     "portfolio-source/starlit/gallery/**",
     "portfolio-source/starlit/sound/**",
     "public/editions/starlit/**",
+    "public/editions/portfolio/**",
   ]),
 ]);
 

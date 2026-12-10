@@ -2,9 +2,18 @@
 
 ## Current production edition
 
-The root page serves the Starlit edition, with the original interactive Cherry Valley as its opening scene. A first click on the landscape enters full screen and starts optional homepage music. The edition also includes the navigable gallery and two-page photo books. The active Next.js application continues to serve its existing Wiki, comment, guestbook and API routes.
+The default homepage is the interactive Cherry Valley edition. Its soundtrack is the supplied MP3 served by this site. The earlier plain September homepage and the interactive sculpture homepage can be opened from the version menu.
 
-Run `npm run dev` or `npm run build` as before. The Next.js configuration invokes `node scripts/materialize-starlit.mjs` to reconstruct the published assets from the verified files under `releases/starlit/`. The release needs no remote asset downloads. To check an existing extraction, run `node scripts/materialize-starlit.mjs --verify`. Edit or rebuild the exhibition with the instructions in [the Starlit authoring directory](portfolio-source/starlit/README.md).
+| Edition | Public route |
+| --- | --- |
+| V1, September 27, 2026 | `/versions/classic/` |
+| V2, interactive sculpture | `/versions/sculpture/` |
+| V3, Cherry Valley | `/` |
+| Version directory | `/versions/` |
+
+The Wiki page loads its current catalog from the Vercel project's `/api/wiki/downloads`. Public downloads need no password. Entering the existing Wiki password lists the remaining documents and issues expiring, item-specific download links. The catalog uses repository attachments and published database notes.
+
+`npm run dev` and `npm run build` recreate the base static collection and three-edition overlay from checked-in release files. Both are verified by SHA-256. Comments, the guestbook and the original APIs remain in the Next.js app. See [the exhibition authoring instructions](portfolio-source/starlit/README.md).
 
 A minimalist personal portfolio built with Next.js, React, TypeScript, and Tailwind CSS v4.
 

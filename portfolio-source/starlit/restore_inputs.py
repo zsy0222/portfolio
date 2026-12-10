@@ -11,6 +11,11 @@ def hashed(raw):return hashlib.sha256(raw).hexdigest()
 def asset(spec):
  file=(src/spec['asset']).resolve()
  if src not in file.parents:raise ValueError('Unexpected external asset path')
+ if not file.is_file() and src.name=='starlit':
+  overlay=src.with_name('portfolio')
+  candidate=(overlay/spec['asset']).resolve()
+  if overlay not in candidate.parents:raise ValueError('Unexpected external overlay asset path')
+  file=candidate
  raw=file.read_bytes()
  if hashed(raw)!=spec['sha256']:raise ValueError('Asset differs: '+spec['asset'])
  return raw
@@ -29,7 +34,7 @@ three=[m[1] for m in re.finditer(rb'<script>(.*?)</script>',scene,re.S) if hashe
 if len(three)!=1:raise ValueError('The original Three.js library could not be identified')
 outputs['gallery/node_modules/three/build/three.min.js']=three[0]
 outputs['gallery/node_modules/three/LICENSE']=(P/'THREE-LICENSE.txt').read_bytes()
-outputs['sound/assets/home-nocturne.mp3']=asset(config['localMusic'])
+outputs['sound/assets/star-river.mp3']=asset(config['localMusic'])
 outputs['sound/river.jpg']=asset(config['shareCover'])
 for name,raw in outputs.items():
  target=out/name;target.parent.mkdir(parents=True,exist_ok=True)

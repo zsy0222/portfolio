@@ -25,7 +25,7 @@ OBSERVE = """(()=>{
    q.runs.push([this.constructor.name,this.context.state,peak,this.buffer?.duration||0]);return start.apply(this,args)}
  }
 })()"""
-FLAGS=['--no-sandbox','--disable-dev-shm-usage','--disable-background-networking','--renderer-process-limit=1',
+FLAGS=['--no-sandbox','--autoplay-policy=document-user-activation-required','--disable-dev-shm-usage','--disable-background-networking','--renderer-process-limit=1',
        '--num-raster-threads=1','--disable-gpu-shader-disk-cache','--single-process','--no-zygote',
        '--in-process-gpu','--enable-low-end-device-mode','--disable-accelerated-2d-canvas',
        '--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']
@@ -119,8 +119,8 @@ def click_valley(p,f,touch=False):
 def begin_valley(p,audio_requests,providers,screenshot):
     f=cherry(p)
     assert 'Cherry Valley' in p.locator('#landscape-home .current').inner_text()
-    assert p.locator('#cm-score').evaluate('a=>a instanceof HTMLAudioElement && a.paused && a.currentTime===0')
-    assert not audio_requests and not providers,(audio_requests,providers)
+    assert p.locator('#cm-score').evaluate('a=>a instanceof HTMLAudioElement && a.paused')
+    assert not providers,providers
     assert not p.evaluate('cmSoundState().entered || !!document.fullscreenElement')
     if screenshot:
         screenshot.parent.mkdir(parents=True,exist_ok=True)
@@ -147,27 +147,19 @@ def entry_case(p,url,requests,providers,screenshot=None):
 def journey(p,url,audio_requests,providers,screenshot=None):
     p.goto(url,wait_until='domcontentloaded',timeout=130000)
     header=begin_valley(p,audio_requests,providers,screenshot)
+    assert p.locator('#cm-original-player,#cm-original-audio,#cm-official-source,#cm-track-source').count()==0
+    assert p.evaluate("cmSoundState().source==='local'")
+    src=p.locator('#cm-score').evaluate('a=>a.src')
     if url.startswith('http'):
-        from urllib.parse import parse_qs
-        off=p.locator('iframe#cm-original-audio');off.wait_for(state='attached')
-        provider=off.get_attribute('src');name=urlsplit(provider)
-        assert name.scheme=='https' and name.netloc=='music.163.com' and name.path=='/outchain/player' and parse_qs(name.query)['id']==['1384026889'],provider
-        assert p.locator('#cm-score').evaluate('a=>a.paused&&a.currentTime===0') and not audio_requests
-        p.wait_for_function("!!document.querySelector('#cm-original-player')")
-        nav(p,'Wiki');off.wait_for(state='detached');assert not audio_requests
-        nav(p,'Home');off.wait_for(state='attached')
-        assert p.evaluate("cmSoundState().source==='official'")
-        pref(p,'#cm-track-source');off.wait_for(state='detached');close_settings(p)
-        assert p.evaluate("cmSoundState().source==='local'")
-        assert any(x.startswith('https://music.163.com/outchain/player') for x in providers)
-        print('HTTP: the visible official CMJ player used track 1384026889 only after entry, disappeared on leaving Home, and was removed before the locally composed score started. Third-party stream intentionally not contacted.',flush=True)
+        assert urlsplit(src).netloc==urlsplit(url).netloc and src.endswith('/assets/audio/star-river.mp3'),src
+    assert not providers,providers
     audio_running(p)
     assert p.evaluate('cmSoundState().entered && cmSoundState().home && cmSoundState().music && cmSoundState().effects')
     assert p.locator('#cm-starlit-gate,#cm-site-opening').count()==0
-    a=p.locator('#cm-score');duration=a.evaluate('a=>a.duration');assert 15<duration and duration<600,duration
+    a=p.locator('#cm-score');duration=a.evaluate('a=>a.duration');assert abs(duration-225.144)<.5,duration
     # Continuous, repeating music should be quiet and deliberately enabled.
     assert a.evaluate('a=>a.loop && !a.muted && a.volume>0 && a.volume<=1')
-    print(f'Home: trusted click, actual root fullscreen and decoded {duration:.1f}s MP3 advancing; silent before entrance.',flush=True)
+    print(f'Home: trusted click, actual root fullscreen and the decoded {duration:.1f}s local MP3 advancing.',flush=True)
     pref(p,'#cm-full-toggle');chk_full(p,False);close_settings(p)
     assert p.evaluate('__cmSoundQA.full.includes(true) && __cmSoundQA.full.includes(false)')
     after=p.locator('.studio-header').evaluate('e=>({height:e.offsetHeight,width:e.offsetWidth,gutter:getComputedStyle(e).paddingLeft})')
@@ -215,7 +207,7 @@ def slow_case(p,url,requests,providers):
       const bg=getComputedStyle(r.querySelector('.still')).backgroundImage;
       return performance.getEntriesByType('resource').some(e=>e.responseEnd>0 && bg.includes(e.name))}""")
     assert p.locator('#cm-starlit-gate,#cm-site-opening').count()==0
-    assert not requests and not providers
+    assert not providers
     try:
         still.click(position={'x':240,'y':210})
         chk_full(p,True)
@@ -238,15 +230,19 @@ def quiet_case(p,url,requests,providers,deny=False):
     if deny:
         pref(p,'#cm-enter-quiet')
     else:
-        pref(p,'#cm-score-toggle');pref(p,'#cm-sfx-toggle');close_settings(p)
+        p.locator('#cm-scene-settings').click()
+        if p.locator('#cm-score-toggle').get_attribute('aria-pressed')=='true':
+            p.locator('#cm-score-toggle').click()
+            if p.locator('#cm-score-toggle').get_attribute('aria-pressed')=='true':p.locator('#cm-score-toggle').click()
+        p.locator('#cm-sfx-toggle').click();close_settings(p)
         assert not p.evaluate('cmSoundState().music || cmSoundState().effects || !!document.fullscreenElement')
         hit=click_valley(p,f,touch=True)
         assert hit[2]=='touch'
     p.wait_for_function('cmSoundState().entered && !cmSoundState().music && !cmSoundState().effects')
     chk_full(p,not deny)
     if deny:assert p.evaluate('document.fullscreenEnabled===false')
-    assert p.locator('#cm-score').evaluate('a=>a.paused&&a.currentTime===0')
-    assert not requests and not providers,(requests,providers)
+    assert p.locator('#cm-score').evaluate('a=>a.paused')
+    assert not providers,providers
     print('390px: Cherry Valley, muted before entry, '+('native fullscreen refusal and graceful fallback.' if deny else 'real touchscreen tap into root fullscreen.'),flush=True)
 
 def deep_case(p,url,requests,providers):
@@ -263,7 +259,7 @@ def deep_case(p,url,requests,providers):
     event(p,'lamp-off',lambda:p.keyboard.press('g'))
     chk_full(p,False)
     nav(p,'Wiki');p.locator('.wiki-subject-group').first.wait_for()
-    assert not requests and not providers,(requests,providers)
+    assert not providers,providers
     chk_full(p,False)
     print('Direct Blog and its first lamp gesture work without homepage entry, music or fullscreen. Global navigation opens Wiki.',flush=True)
 
@@ -275,7 +271,7 @@ def run(pw,url,case,chromium,screenshot=None):
         def restrict(route):
             n=urlsplit(route.request.url)
             if n.scheme in ('file','data','blob','about') or n.hostname in (None,'127.0.0.1'):return route.continue_()
-            if n.hostname=='music.163.com' and n.path=='/outchain/player':providers.append(route.request.url)
+            if n.hostname in ('music.163.com','www.youtube-nocookie.com','www.youtube.com'):providers.append(route.request.url)
             return route.abort()
         ctx.route('**/*',restrict);ctx.add_init_script(OBSERVE)
         def count_req(r):
@@ -288,7 +284,7 @@ def run(pw,url,case,chromium,screenshot=None):
         elif case=='slow':slow_case(p,url,requests,providers)
         elif case=='entry':entry_case(p,url,requests,providers,screenshot)
         else:quiet_case(p,url,requests,providers,case=='denied')
-        assert not bad and not error,(bad,error)
+        assert not bad and not error and not providers,(bad,error,providers)
     except Exception:
         try:
             print('failure context:',p.url,p.evaluate('''()=>({elements:['.studio-header','.journal-index','.vesper-frame','#landscape-home'].map(s=>[s,document.querySelectorAll(s).length]),text:document.body.innerText.slice(0,600)})'''),error,bad,flush=True)

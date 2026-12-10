@@ -1,0 +1,466 @@
+{
+  "editionCount": 3,
+  "default": "V3",
+  "sourceEditions": {
+    "V1": {
+      "route": "/versions/classic/",
+      "sourceCommit": "11888271b1cfb2ef9effe6fde2b495bc971852b4",
+      "sourceDate": "2026-09-27",
+      "publishedIndexSha256": "14054e72a81431bec0bd1f66677cf5feac4c575edd52c53299978373db4fea0c"
+    },
+    "V2": {
+      "route": "/versions/sculpture/",
+      "source": "original sculpture HTML export (portfolio.html)",
+      "sourceSha256": "ce4c190f41be9b50394340fe1323cd589c0ae3cc2df1ec41489ccec59cb82f41",
+      "publishedIndexSha256": "ef758d10eb8a2b746af68fb6e024d064a6405fd4e347121312daabf596261269"
+    },
+    "V3": {
+      "route": "/",
+      "source": "Chenmu-Portfolio-本地星河配乐版.zip",
+      "sourceZipSha256": "77834636bedd07b947f2bd33b251aa2e38719155d542a7302ec3ba66967bc20d",
+      "publishedIndexSha256": "30cb59e196aa025fffacd1abb5bbd8c023fd050ea7d0a6d12b575a4f7b41a6a4",
+      "zipIndexSha256": "294acd90c9311d94c0ed48ad35d7deea870ab4b1c21eb9a3209090dc65c787f3"
+    }
+  },
+  "media": {
+    "home": {
+      "path": "assets/audio/star-river.mp3",
+      "source": "user supplied MP3",
+      "bytes": 3602707,
+      "sha256": "2f28fa6637779b4ab7f0d7d6edd6db81b9ea39106921dda2e8a1aff2b956949b"
+    },
+    "card": {
+      "target": "https://card.chenmuqingtongyan.bond/",
+      "vercel": "external link from the cover, create and export controls",
+      "galleryPath": "assets/views/project-gallery-49506052195308fc5dd83908.html",
+      "gallerySha256": "49506052195308fc5dd83908ce30288ab308589260b869020af5614ba4ee2527",
+      "offlineStudioBundled": false
+    }
+  },
+  "packaging": {
+    "websiteFiles": 788,
+    "websiteExtensions": {
+      ".bin": 15,
+      ".css": 4,
+      ".html": 27,
+      ".ico": 1,
+      ".jpg": 5,
+      ".js": 33,
+      ".mp3": 1,
+      ".png": 3,
+      ".txt": 140,
+      ".webp": 543,
+      ".woff": 3,
+      ".woff2": 10,
+      ".xml": 3
+    },
+    "overlayFiles": 204,
+    "compressedPieces": 18,
+    "totalCompressedBytes": 4563217,
+    "runtimeManifestSha256": "112de29e42f6bb20766faa16ee6a369221e2323af91dd1a45c7b35cc4e5c3b11",
+    "routeManifestSha256": "062033ec7794071177de51be27d0aa70bea35caaecd43be73b11ee2e746acf5b",
+    "staticZipSha256": "ef8c316e4cad1c307d515651952d0c788c2a026bd70b958be7b55808e5ba53a2",
+    "unexpectedFileTypes": [],
+    "symlinks": [],
+    "databaseOrCredentialFiles": [],
+    "privateKeyOrGithubTokenSignatures": [],
+    "historicalProtectedWikiFilesIncluded": false
+  },
+  "downloadPackage": {
+    "scope": "Download ZIP only",
+    "filename": "Chenmu-Portfolio-Three-Editions-20261210.zip",
+    "bytes": 111072252,
+    "sha256": "ef8c316e4cad1c307d515651952d0c788c2a026bd70b958be7b55808e5ba53a2",
+    "websiteFiles": 789,
+    "offlineCardStudio": {
+      "path": "public/projects/songyue-card-studio.html",
+      "source": "original generic offline card maker (离线制作台.html)",
+      "bytes": 28513857,
+      "sha256": "7b8fe7f55e69daa173661480d944aad1e1a5658b3ec8e517dd7c2e2615abb409",
+      "embeddedCardDesign": null
+    }
+  },
+  "plaintextEntrypoints": {
+    "builder": "scripts/build-portfolio-entrypoints.mjs",
+    "home": {
+      "path": "index.html",
+      "fromPublishedStarlit": "index.html",
+      "sourceSha256": "556fc01b5588f89ceba57002890d61a9218a555d9f58617f1ca9f98dfad49e66",
+      "sha256": "30cb59e196aa025fffacd1abb5bbd8c023fd050ea7d0a6d12b575a4f7b41a6a4",
+      "gzipPieces": [],
+      "textInputs": [
+        "portfolio-source/starlit/sound/entry.html",
+        "public/wiki-downloads/catalog.css",
+        "public/wiki-downloads/catalog.js",
+        "portfolio-source/versions/switcher.html"
+      ]
+    },
+    "gallery": {
+      "path": "assets/views/project-gallery-49506052195308fc5dd83908.html",
+      "fromPublishedStarlit": "assets/views/project-gallery-885e5f7a687c1d716cc32eba.html",
+      "sourceSha256": "885e5f7a687c1d716cc32eba0e1d2234a197167c9b65372a26c6d8e6755c7fe6",
+      "sha256": "49506052195308fc5dd83908ce30288ab308589260b869020af5614ba4ee2527",
+      "gzipPieces": [],
+      "textInputs": [
+        "portfolio-source/versions/card-exhibit.js",
+        "portfolio-source/versions/card-exhibit.css"
+      ],
+      "publicCoverUrl": "/assets/media/6db661e57b6a0a2f3e7406a9.webp",
+      "cardStudioReadOrReproduced": false
+    }
+  },
+  "chunks": {
+    "releases/portfolio/chunks/049a6ac7406d4c12c9a047092a2a72e72c6dc983e40be45275364a9cf69f0d6e.gz": {
+      "paths": [
+        "versions/classic/_next/static/chunks/framework-0a9a078e59e54cf1.js"
+      ],
+      "compressedBytes": 59884,
+      "decompressedBytes": 189678,
+      "sha256": "049a6ac7406d4c12c9a047092a2a72e72c6dc983e40be45275364a9cf69f0d6e",
+      "decompressedSha256": "d9a66a86fa3b3969d1eb351c75d69ac6d29553ba5a6bd624d190c22b3c5b7f0e"
+    },
+    "releases/portfolio/chunks/0888b5640a77d85afb73d04bd4f679ad70621f6405024d4cb5cb8af9c29a6175.gz": {
+      "paths": [
+        "versions/classic/__next._index.txt",
+        "versions/classic/_next/static/chunks/602.50f2fdbf3a823a3f.js",
+        "versions/classic/_next/static/chunks/app/about/page-12876065b4b3ca91.js",
+        "versions/classic/_next/static/chunks/app/blog/category/[category]/page-12876065b4b3ca91.js",
+        "versions/classic/_next/static/chunks/app/blog/page-12876065b4b3ca91.js",
+        "versions/classic/_next/static/chunks/app/not-found-12876065b4b3ca91.js",
+        "versions/classic/_next/static/chunks/app/projects/page-12876065b4b3ca91.js",
+        "versions/classic/_next/static/chunks/app/rss/page-5aac8f389fe8af7d.js",
+        "versions/classic/_next/static/chunks/main-app-3cf0654242cebc3b.js",
+        "versions/classic/_not-found/__next._index.txt",
+        "versions/classic/_not-found/__next._not-found.txt",
+        "versions/classic/about/__next.about.txt",
+        "versions/classic/blog/__next._tree.txt",
+        "versions/classic/blog/__next.blog.txt",
+        "versions/classic/blog/category/career-future/__next.blog.category.$d$category.txt",
+        "versions/classic/blog/category/career-future/__next.blog.category.txt",
+        "versions/classic/blog/category/career-future/__next.blog.txt",
+        "versions/classic/blog/category/casual/__next.blog.category.$d$category.txt",
+        "versions/classic/blog/category/casual/__next.blog.category.txt",
+        "versions/classic/blog/category/casual/__next.blog.txt",
+        "versions/classic/blog/category/cross-disciplinary/__next.blog.category.$d$category.txt",
+        "versions/classic/blog/category/cross-disciplinary/__next.blog.category.txt",
+        "versions/classic/blog/category/cross-disciplinary/__next.blog.txt",
+        "versions/classic/blog/category/projects/__next.blog.category.$d$category.txt",
+        "versions/classic/blog/category/projects/__next.blog.category.txt",
+        "versions/classic/blog/category/projects/__next.blog.txt",
+        "versions/classic/blog/category/research/__next._full.txt",
+        "versions/classic/blog/category/research/__next.blog.category.$d$category.txt",
+        "versions/classic/blog/category/research/__next.blog.category.txt",
+        "versions/classic/blog/category/research/__next.blog.txt",
+        "versions/classic/blog/category/research/index.txt",
+        "versions/classic/blog/dream-time-and-inspiration/__next._index.txt",
+        "versions/classic/blog/dream-time-and-inspiration/__next.blog.$d$slug.__PAGE__.txt",
+        "versions/classic/blog/dream-time-and-inspiration/__next.blog.$d$slug.txt",
+        "versions/classic/blog/dream-time-and-inspiration/__next.blog.txt",
+        "versions/classic/blog/index.html",
+        "versions/classic/blog/summer-projects-2026/__next._index.txt",
+        "versions/classic/blog/summer-projects-2026/__next.blog.$d$slug.txt",
+        "versions/classic/blog/summer-projects-2026/__next.blog.txt",
+        "versions/classic/blog/welcome/__next._index.txt",
+        "versions/classic/blog/welcome/__next.blog.$d$slug.txt",
+        "versions/classic/blog/welcome/__next.blog.txt",
+        "versions/classic/contact/__next._index.txt",
+        "versions/classic/contact/__next.contact.txt",
+        "versions/classic/feed.xml",
+        "versions/classic/guestbook/__next._index.txt",
+        "versions/classic/guestbook/__next.guestbook.txt",
+        "versions/classic/projects/__next.projects.__PAGE__.txt",
+        "versions/classic/projects/__next.projects.txt",
+        "versions/classic/rss/__next._index.txt",
+        "versions/classic/rss/__next.rss.txt",
+        "versions/classic/status/__next._index.txt",
+        "versions/classic/status/__next.status.txt",
+        "versions/classic/wiki/__next._index.txt",
+        "versions/classic/wiki/__next.wiki.txt",
+        "versions/sculpture/index.html"
+      ],
+      "compressedBytes": 53129,
+      "decompressedBytes": 218777,
+      "sha256": "0888b5640a77d85afb73d04bd4f679ad70621f6405024d4cb5cb8af9c29a6175",
+      "decompressedSha256": "d4a3344ae1635484e18f9765f0a81ec7ce43b25f5b6160c0e51e7f9a880823f5"
+    },
+    "releases/portfolio/chunks/226e4cfd796c5c01ca9ad84e00214da76362d535bf4f1b61565340c5c854a4ad.gz": {
+      "paths": [
+        "versions/classic/about/index.html"
+      ],
+      "compressedBytes": 8908,
+      "decompressedBytes": 70660,
+      "sha256": "226e4cfd796c5c01ca9ad84e00214da76362d535bf4f1b61565340c5c854a4ad",
+      "decompressedSha256": "63f854438c4f804d06b8311dbdca93220c935b08cd60143c3896cbe36e61a599"
+    },
+    "releases/portfolio/chunks/29ffb46bd3518b452ffec2e6d4e20a6ee5d5ed1cf953c4cab7f1201e212ba9c8.gz": {
+      "paths": [
+        "versions/sculpture/index.html"
+      ],
+      "compressedBytes": 254780,
+      "decompressedBytes": 937748,
+      "sha256": "29ffb46bd3518b452ffec2e6d4e20a6ee5d5ed1cf953c4cab7f1201e212ba9c8",
+      "decompressedSha256": "0c83b1d939f80f3a44a1cdcaddbebe7d3457abe85aac1b19dbf35a272445157e"
+    },
+    "releases/portfolio/chunks/30553929d8a5d555dcd753e51bd8e2b7f3e6bc7f2e97b372fb9ace30c013a584.gz": {
+      "paths": [
+        "assets/audio/star-river.mp3"
+      ],
+      "compressedBytes": 1191944,
+      "decompressedBytes": 1200000,
+      "sha256": "30553929d8a5d555dcd753e51bd8e2b7f3e6bc7f2e97b372fb9ace30c013a584",
+      "decompressedSha256": "52cd5c70722cf3691db9cb9ec887bf09a0fc819015b2c4980c87bf3b5db8d908"
+    },
+    "releases/portfolio/chunks/39c8aab84ac8e9b7e137f475a11cd2e3695bd49a2fae00c86ed7c167eb97cdc2.gz": {
+      "paths": [
+        "versions/classic/projects/index.html"
+      ],
+      "compressedBytes": 11992,
+      "decompressedBytes": 87195,
+      "sha256": "39c8aab84ac8e9b7e137f475a11cd2e3695bd49a2fae00c86ed7c167eb97cdc2",
+      "decompressedSha256": "e4f2ea230f30e9e208d918af170cafc5ca789492bcef1fb408e9802f72b351f8"
+    },
+    "releases/portfolio/chunks/40c7fe27334b4107380506151a9fd80489016d347b6878b005d8f707c09be6ba.gz": {
+      "paths": [
+        "versions/sculpture/index.html"
+      ],
+      "compressedBytes": 17933,
+      "decompressedBytes": 85063,
+      "sha256": "40c7fe27334b4107380506151a9fd80489016d347b6878b005d8f707c09be6ba",
+      "decompressedSha256": "437f8f59605e8c7d8b4909cc9ecb0306792991d5fa32014bf9dfac606bf7fa36"
+    },
+    "releases/portfolio/chunks/54e2151ea3b2a4fc561fe368d681275bf95c28ee0cc15857deeb69bd2a844f8c.gz": {
+      "paths": [
+        "versions/classic/_next/static/chunks/146-d500871d8255ca34.js"
+      ],
+      "compressedBytes": 61088,
+      "decompressedBytes": 222812,
+      "sha256": "54e2151ea3b2a4fc561fe368d681275bf95c28ee0cc15857deeb69bd2a844f8c",
+      "decompressedSha256": "de7834653ca6859cfadbeedc90aa98ef0fb9ed3fe07107c1da282140e08c4570"
+    },
+    "releases/portfolio/chunks/82053134c68034b6fbb008f9ad67382ef324e3a5d47b0eafaa36a6cc3a088efb.gz": {
+      "paths": [
+        "versions/classic/blog/summer-projects-2026/index.html"
+      ],
+      "compressedBytes": 12422,
+      "decompressedBytes": 62624,
+      "sha256": "82053134c68034b6fbb008f9ad67382ef324e3a5d47b0eafaa36a6cc3a088efb",
+      "decompressedSha256": "d79a1edaf13b017fda35d58587a55744c1ef5a763a2e7bc41be61954a7ae7187"
+    },
+    "releases/portfolio/chunks/a2a82e21d4510eb08b9be347141e73bbf518fe13548443fd4479acd506059c34.gz": {
+      "paths": [
+        "versions/classic/_next/static/chunks/polyfills-42372ed130431b0a.js"
+      ],
+      "compressedBytes": 39473,
+      "decompressedBytes": 112594,
+      "sha256": "a2a82e21d4510eb08b9be347141e73bbf518fe13548443fd4479acd506059c34",
+      "decompressedSha256": "0973c1d64c88adc8e3c950410cb58b288f72118d5965b78049438deb8f2f9683"
+    },
+    "releases/portfolio/chunks/aecc23b0772020e326da04ac1ee95ca848770bb90cd90c7a9f37860ed37b9e81.gz": {
+      "paths": [
+        "versions/classic/_next/static/chunks/17ca1017-2dd5eaaecdd0e57a.js"
+      ],
+      "compressedBytes": 62899,
+      "decompressedBytes": 199864,
+      "sha256": "aecc23b0772020e326da04ac1ee95ca848770bb90cd90c7a9f37860ed37b9e81",
+      "decompressedSha256": "42939c6c9e769d3d28b568fa70094ba9e4c54af399993bdaba481de5f90096c9"
+    },
+    "releases/portfolio/chunks/b3ca110c5842a96702a51755048035308dd99e81cb097e8e07ade1ea0f8ad285.gz": {
+      "paths": [
+        "versions/sculpture/index.html"
+      ],
+      "compressedBytes": 22281,
+      "decompressedBytes": 58735,
+      "sha256": "b3ca110c5842a96702a51755048035308dd99e81cb097e8e07ade1ea0f8ad285",
+      "decompressedSha256": "9333d9505e97da9ce811a79319f6babb34e594adc091772d92b4f9a7bae0859c"
+    },
+    "releases/portfolio/chunks/b4f2e61ed798e052b03d03b13f40d4d43d22a59661211ab3986359058e30705b.gz": {
+      "paths": [
+        "assets/audio/star-river.mp3"
+      ],
+      "compressedBytes": 1193974,
+      "decompressedBytes": 1200000,
+      "sha256": "b4f2e61ed798e052b03d03b13f40d4d43d22a59661211ab3986359058e30705b",
+      "decompressedSha256": "8e073825e08673dd1913fc023d184c001f0426e82970b5e753aba06c45f609f7"
+    },
+    "releases/portfolio/chunks/b5f3b84d8ca570da6114cf977ab516b3d495a3ebce315b125091981f45c887a1.gz": {
+      "paths": [
+        "assets/media/6db661e57b6a0a2f3e7406a9.webp"
+      ],
+      "compressedBytes": 91272,
+      "decompressedBytes": 91224,
+      "sha256": "b5f3b84d8ca570da6114cf977ab516b3d495a3ebce315b125091981f45c887a1",
+      "decompressedSha256": "6db661e57b6a0a2f3e7406a904265c6b71314f6411e2fd3c44a847926e0aabeb"
+    },
+    "releases/portfolio/chunks/bd39bed4b640fec3ff5bd759dab2dbe9723266b91e07cff4f8e2dcfd88f53f0b.gz": {
+      "paths": [
+        "assets/audio/star-river.mp3"
+      ],
+      "compressedBytes": 1196351,
+      "decompressedBytes": 1200000,
+      "sha256": "bd39bed4b640fec3ff5bd759dab2dbe9723266b91e07cff4f8e2dcfd88f53f0b",
+      "decompressedSha256": "7f093bfc9c9b9411f11b729dc8a56a8b1a48157852fb52cd021cbca10d70cc74"
+    },
+    "releases/portfolio/chunks/f286ebc35a2ab89d1bbaf24ff1ce046bfdeb62b6dfd8e55f0713af3df2de75b0.gz": {
+      "paths": [
+        "assets/audio/star-river.mp3",
+        "sitemap.xml",
+        "versions/classic/404.html",
+        "versions/classic/404/index.html",
+        "versions/classic/__next.__PAGE__.txt",
+        "versions/classic/__next._full.txt",
+        "versions/classic/__next._head.txt",
+        "versions/classic/__next._tree.txt",
+        "versions/classic/_next/static/92QfvjBxqzNVPGAUmiUzl/_buildManifest.js",
+        "versions/classic/_next/static/92QfvjBxqzNVPGAUmiUzl/_ssgManifest.js",
+        "versions/classic/_next/static/chunks/254-2d5eb671cecc6573.js",
+        "versions/classic/_next/static/chunks/531-aaa2a2cb773e12c7.js",
+        "versions/classic/_next/static/chunks/app/_global-error/page-464d1caeabdf7a84.js",
+        "versions/classic/_next/static/chunks/app/_not-found/page-464d1caeabdf7a84.js",
+        "versions/classic/_next/static/chunks/app/blog/[slug]/page-6d46614bf6e01b4f.js",
+        "versions/classic/_next/static/chunks/app/contact/page-dd381188505d92b7.js",
+        "versions/classic/_next/static/chunks/app/feed.xml/route-464d1caeabdf7a84.js",
+        "versions/classic/_next/static/chunks/app/guestbook/page-d27e89904353730e.js",
+        "versions/classic/_next/static/chunks/app/layout-3b21d435ca692b22.js",
+        "versions/classic/_next/static/chunks/app/page-d99196974fd9f554.js",
+        "versions/classic/_next/static/chunks/app/status/page-51180cc6c41ae387.js",
+        "versions/classic/_next/static/chunks/app/wiki/page-464d1caeabdf7a84.js",
+        "versions/classic/_next/static/chunks/next/dist/client/components/builtin/app-error-464d1caeabdf7a84.js",
+        "versions/classic/_next/static/chunks/next/dist/client/components/builtin/forbidden-464d1caeabdf7a84.js",
+        "versions/classic/_next/static/chunks/next/dist/client/components/builtin/global-error-720ddf95d118c4f2.js",
+        "versions/classic/_next/static/chunks/next/dist/client/components/builtin/unauthorized-464d1caeabdf7a84.js",
+        "versions/classic/_next/static/chunks/webpack-d5fcd1e8f7dcdf09.js",
+        "versions/classic/_next/static/css/f0443d7bcf151b6f.css",
+        "versions/classic/_not-found/__next._full.txt",
+        "versions/classic/_not-found/__next._head.txt",
+        "versions/classic/_not-found/__next._not-found.__PAGE__.txt",
+        "versions/classic/_not-found/__next._tree.txt",
+        "versions/classic/_not-found/index.html",
+        "versions/classic/_not-found/index.txt",
+        "versions/classic/about/__next._full.txt",
+        "versions/classic/about/__next._head.txt",
+        "versions/classic/about/__next._index.txt",
+        "versions/classic/about/__next._tree.txt",
+        "versions/classic/about/__next.about.__PAGE__.txt",
+        "versions/classic/about/index.txt",
+        "versions/classic/blog/__next._full.txt",
+        "versions/classic/blog/__next._head.txt",
+        "versions/classic/blog/__next._index.txt",
+        "versions/classic/blog/__next.blog.__PAGE__.txt",
+        "versions/classic/blog/category/career-future/__next._full.txt",
+        "versions/classic/blog/category/career-future/__next._head.txt",
+        "versions/classic/blog/category/career-future/__next._index.txt",
+        "versions/classic/blog/category/career-future/__next._tree.txt",
+        "versions/classic/blog/category/career-future/__next.blog.category.$d$category.__PAGE__.txt",
+        "versions/classic/blog/category/career-future/index.html",
+        "versions/classic/blog/category/career-future/index.txt",
+        "versions/classic/blog/category/casual/__next._full.txt",
+        "versions/classic/blog/category/casual/__next._head.txt",
+        "versions/classic/blog/category/casual/__next._index.txt",
+        "versions/classic/blog/category/casual/__next._tree.txt",
+        "versions/classic/blog/category/casual/__next.blog.category.$d$category.__PAGE__.txt",
+        "versions/classic/blog/category/casual/index.html",
+        "versions/classic/blog/category/casual/index.txt",
+        "versions/classic/blog/category/cross-disciplinary/__next._full.txt",
+        "versions/classic/blog/category/cross-disciplinary/__next._head.txt",
+        "versions/classic/blog/category/cross-disciplinary/__next._index.txt",
+        "versions/classic/blog/category/cross-disciplinary/__next._tree.txt",
+        "versions/classic/blog/category/cross-disciplinary/__next.blog.category.$d$category.__PAGE__.txt",
+        "versions/classic/blog/category/cross-disciplinary/index.html",
+        "versions/classic/blog/category/cross-disciplinary/index.txt",
+        "versions/classic/blog/category/projects/__next._full.txt",
+        "versions/classic/blog/category/projects/__next._head.txt",
+        "versions/classic/blog/category/projects/__next._index.txt",
+        "versions/classic/blog/category/projects/__next._tree.txt",
+        "versions/classic/blog/category/projects/__next.blog.category.$d$category.__PAGE__.txt",
+        "versions/classic/blog/category/projects/index.html",
+        "versions/classic/blog/category/projects/index.txt",
+        "versions/classic/blog/category/research/__next._head.txt",
+        "versions/classic/blog/category/research/__next._index.txt",
+        "versions/classic/blog/category/research/__next._tree.txt",
+        "versions/classic/blog/category/research/__next.blog.category.$d$category.__PAGE__.txt",
+        "versions/classic/blog/category/research/index.html",
+        "versions/classic/blog/dream-time-and-inspiration/__next._full.txt",
+        "versions/classic/blog/dream-time-and-inspiration/__next._head.txt",
+        "versions/classic/blog/dream-time-and-inspiration/__next._tree.txt",
+        "versions/classic/blog/dream-time-and-inspiration/index.html",
+        "versions/classic/blog/dream-time-and-inspiration/index.txt",
+        "versions/classic/blog/index.txt",
+        "versions/classic/blog/summer-projects-2026/__next._full.txt",
+        "versions/classic/blog/summer-projects-2026/__next._head.txt",
+        "versions/classic/blog/summer-projects-2026/__next._tree.txt",
+        "versions/classic/blog/summer-projects-2026/__next.blog.$d$slug.__PAGE__.txt",
+        "versions/classic/blog/summer-projects-2026/index.txt",
+        "versions/classic/blog/welcome/__next._full.txt",
+        "versions/classic/blog/welcome/__next._head.txt",
+        "versions/classic/blog/welcome/__next._tree.txt",
+        "versions/classic/blog/welcome/__next.blog.$d$slug.__PAGE__.txt",
+        "versions/classic/blog/welcome/index.html",
+        "versions/classic/blog/welcome/index.txt",
+        "versions/classic/contact/__next._full.txt",
+        "versions/classic/contact/__next._head.txt",
+        "versions/classic/contact/__next._tree.txt",
+        "versions/classic/contact/__next.contact.__PAGE__.txt",
+        "versions/classic/contact/index.html",
+        "versions/classic/contact/index.txt",
+        "versions/classic/favicon.ico",
+        "versions/classic/giscus-dark.css",
+        "versions/classic/giscus-light.css",
+        "versions/classic/guestbook/__next._full.txt",
+        "versions/classic/guestbook/__next._head.txt",
+        "versions/classic/guestbook/__next._tree.txt",
+        "versions/classic/guestbook/__next.guestbook.__PAGE__.txt",
+        "versions/classic/guestbook/index.html",
+        "versions/classic/guestbook/index.txt",
+        "versions/classic/index.html",
+        "versions/classic/index.txt",
+        "versions/classic/projects/__next._full.txt",
+        "versions/classic/projects/__next._head.txt",
+        "versions/classic/projects/__next._index.txt",
+        "versions/classic/projects/__next._tree.txt",
+        "versions/classic/projects/index.txt",
+        "versions/classic/rss/__next._full.txt",
+        "versions/classic/rss/__next._head.txt",
+        "versions/classic/rss/__next._tree.txt",
+        "versions/classic/rss/__next.rss.__PAGE__.txt",
+        "versions/classic/rss/index.html",
+        "versions/classic/rss/index.txt",
+        "versions/classic/status/__next._full.txt",
+        "versions/classic/status/__next._head.txt",
+        "versions/classic/status/__next._tree.txt",
+        "versions/classic/status/__next.status.__PAGE__.txt",
+        "versions/classic/status/index.html",
+        "versions/classic/status/index.txt",
+        "versions/classic/wiki/__next._full.txt",
+        "versions/classic/wiki/__next._head.txt",
+        "versions/classic/wiki/__next._tree.txt",
+        "versions/classic/wiki/__next.wiki.__PAGE__.txt",
+        "versions/classic/wiki/index.html",
+        "versions/classic/wiki/index.txt",
+        "versions/index.html",
+        "versions/sculpture/index.html"
+      ],
+      "compressedBytes": 233408,
+      "decompressedBytes": 1197629,
+      "sha256": "f286ebc35a2ab89d1bbaf24ff1ce046bfdeb62b6dfd8e55f0713af3df2de75b0",
+      "decompressedSha256": "161faf183ef0dc7d6e809c62adc45cdb166b4b9213dbe5f33d9bc74379b3cf69"
+    },
+    "releases/portfolio/chunks/fa85e3d8db6c20852737720bb3b7b45baf03baf15728e94e1a51d5440c92599b.gz": {
+      "paths": [
+        "versions/classic/_next/static/chunks/main-9cd7713e03ca2496.js"
+      ],
+      "compressedBytes": 39641,
+      "decompressedBytes": 137671,
+      "sha256": "fa85e3d8db6c20852737720bb3b7b45baf03baf15728e94e1a51d5440c92599b",
+      "decompressedSha256": "8a2407828e2c7bf0b0ec9cdfee51196bc80af6e277de26abe034b37edae8aeb7"
+    },
+    "releases/portfolio/chunks/fc816d882f966eaf340afc4cabc4d3699d53ff67f9b017d5d88a63f09da99834.gz": {
+      "paths": [
+        "versions/sculpture/index.html"
+      ],
+      "compressedBytes": 11838,
+      "decompressedBytes": 59850,
+      "sha256": "fc816d882f966eaf340afc4cabc4d3699d53ff67f9b017d5d88a63f09da99834",
+      "decompressedSha256": "bc83cf6b7700a931d77d69c5275017bfacd96c2d8287344129e1b34033678b62"
+    }
+  }
+}
