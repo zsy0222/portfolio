@@ -13,13 +13,13 @@ const metadata = {
     old: 'index.html',
     sourceHash: '556fc01b5588f89ceba57002890d61a9218a555d9f58617f1ca9f98dfad49e66',
     path: 'index.html',
-    hash: '30cb59e196aa025fffacd1abb5bbd8c023fd050ea7d0a6d12b575a4f7b41a6a4'
+    hash: '127378714d019916760144f3d06a826b378e8a7b14974e7dd9c9bf392029d4e5'
   },
   gallery: {
     old: 'assets/views/project-gallery-885e5f7a687c1d716cc32eba.html',
     sourceHash: '885e5f7a687c1d716cc32eba0e1d2234a197167c9b65372a26c6d8e6755c7fe6',
-    path: 'assets/views/project-gallery-49506052195308fc5dd83908.html',
-    hash: '49506052195308fc5dd83908ce30288ab308589260b869020af5614ba4ee2527'
+    path: 'assets/views/project-gallery-3c82d12513512ebffe4d3f31.html',
+    hash: '3c82d12513512ebffe4d3f31d8f3897ee86f05fe1bd1eb28d1c1dbb518132898'
   }
 };
 
@@ -59,7 +59,7 @@ function home(page) {
   page = section(page, 'function FD(){', 'const cmViews=', '');
   page = replace(page, 'n==="/wiki"?a=(0,Ie.jsx)(Ey,{}):n==="/wiki/ask"?a=(0,Ie.jsx)(FD,{})',
                  '(n==="/wiki"||n.startsWith("/wiki/"))?a=(0,Ie.jsx)(Ey,{initial:n==="/wiki"||n==="/wiki/ask"?(i.get("q")||""):n.slice(6)},n)');
-  const css = text('public/wiki-downloads/catalog.css'), js = text('public/wiki-downloads/catalog.js');
+  const css = text('public/wiki-downloads/catalog.css')+'\n'+text('portfolio-source/versions/card-dialog.css'), js = text('public/wiki-downloads/catalog.js');
   const versions = text('portfolio-source/versions/switcher.html')
                    .replaceAll('@SHORT@','latest').replaceAll('@LABEL@','樱花谷');
   page = replace(page, '</head>', '<style id="cm-wiki-download-style">'+css+'</style><script id="cm-wiki-download-script">'+js+'</script>'+versions+'</head>');
@@ -75,10 +75,10 @@ function gallery(page) {
     posters.christmas = '/assets/media/6db661e57b6a0a2f3e7406a9.webp';
   });
   page = jsonSetting(page, 'const segments=(', ')[t]', segments => { delete segments.christmas; });
-  // When an old project-detail link is opened, show a link to the live Card site.
-  const detail = ` if(t==='christmas'){return new Blob(['<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>圣诞松月信笺</title><p><a href="https://card.chenmuqingtongyan.bond/" target="_blank" rel="noopener noreferrer">前往圣诞松月信笺制作台制作或导出贺卡</a></p></html>'],{type:'text/html;charset=utf-8'})}\n`;
+  // Legacy detail links also lead to the local online editor.
+  const detail = ` if(t==='christmas'){return new Blob(['<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>圣诞松月信笺</title><p><a href="/studio/index.html" target="_top" rel="noopener noreferrer">前往圣诞松月信笺制作台制作或导出贺卡</a></p></html>'],{type:'text/html;charset=utf-8'})}\n`;
   page = replace(page, 'async function pr(t){\n', 'async function pr(t){\n'+detail);
-  const caption = '{id:"christmas",title:"圣诞松月信笺",medium:"Interactive paper card",description:"在六款纸艺插画里选一张，题上收信人的名字。拆开火漆信封，就能翻看祝福和随信相册。",action:"打开贺卡制作台",alt:"圣诞松月信笺的原版开场画面，月色下的雪镇与火漆信封"}';
+  const caption = '{id:"christmas",title:"圣诞松月信笺",medium:"Interactive paper card",description:"在六款纸艺插画里选一张，题上收信人的名字。拆开火漆信封，就能翻看祝福和随信相册。",action:"站内打开贺卡制作台",alt:"圣诞松月信笺的原版开场画面，月色下的雪镇与火漆信封"}';
   page = section(page, '{id:"christmas",title:"The Winter Post"', ',{id:"charlotte",title:', caption);
   const signature = 'function $h({piece:l,featured:t}){';
   return replace(page, signature, text('portfolio-source/versions/card-exhibit.js')+signature+'if(l.id==="christmas")return (0,M.jsx)(SongyueExhibit,{piece:l});');

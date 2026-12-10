@@ -15,14 +15,14 @@
       "route": "/versions/sculpture/",
       "source": "original sculpture HTML export (portfolio.html)",
       "sourceSha256": "ce4c190f41be9b50394340fe1323cd589c0ae3cc2df1ec41489ccec59cb82f41",
-      "publishedIndexSha256": "ef758d10eb8a2b746af68fb6e024d064a6405fd4e347121312daabf596261269"
+      "publishedIndexSha256": "a9a5ca274b2c33fe809e91b46b38c026298a6141411e601ce232c61cb7cefd7c"
     },
     "V3": {
       "route": "/",
       "source": "Chenmu-Portfolio-本地星河配乐版.zip",
       "sourceZipSha256": "77834636bedd07b947f2bd33b251aa2e38719155d542a7302ec3ba66967bc20d",
-      "publishedIndexSha256": "30cb59e196aa025fffacd1abb5bbd8c023fd050ea7d0a6d12b575a4f7b41a6a4",
-      "zipIndexSha256": "294acd90c9311d94c0ed48ad35d7deea870ab4b1c21eb9a3209090dc65c787f3"
+      "publishedIndexSha256": "127378714d019916760144f3d06a826b378e8a7b14974e7dd9c9bf392029d4e5",
+      "zipIndexSha256": "b76517779c57c30e3eaf6cf2b5ac07891ad5e11a1a632eb34b4ce4beeb6057bb"
     }
   },
   "media": {
@@ -34,35 +34,40 @@
     },
     "card": {
       "target": "https://card.chenmuqingtongyan.bond/",
-      "vercel": "external link from the cover, create and export controls",
-      "galleryPath": "assets/views/project-gallery-49506052195308fc5dd83908.html",
-      "gallerySha256": "49506052195308fc5dd83908ce30288ab308589260b869020af5614ba4ee2527",
-      "offlineStudioBundled": false
+      "vercel": "On-site lightweight editor, local letter export, opt-in link to the Card service",
+      "galleryPath": "assets/views/project-gallery-3c82d12513512ebffe4d3f31.html",
+      "gallerySha256": "3c82d12513512ebffe4d3f31d8f3897ee86f05fe1bd1eb28d1c1dbb518132898",
+      "offlineStudioBundled": false,
+      "onlineIndex": "studio/index.html",
+      "onlineSha256": "035b985a36ed552792aca1da4d6832043d914641122c830767868934d76b82f0",
+      "mediaFiles": 39
     }
   },
   "packaging": {
-    "websiteFiles": 788,
+    "websiteFiles": 828,
     "websiteExtensions": {
       ".bin": 15,
       ".css": 4,
-      ".html": 27,
+      ".html": 28,
       ".ico": 1,
       ".jpg": 5,
       ".js": 33,
       ".mp3": 1,
-      ".png": 3,
+      ".png": 5,
       ".txt": 140,
-      ".webp": 543,
-      ".woff": 3,
-      ".woff2": 10,
-      ".xml": 3
+      ".webp": 563,
+      ".woff": 6,
+      ".woff2": 19,
+      ".xml": 3,
+      ".m4a": 1,
+      ".mp4": 4
     },
     "overlayFiles": 204,
     "compressedPieces": 18,
     "totalCompressedBytes": 4563217,
-    "runtimeManifestSha256": "f69dcf3caf6ecb40abc83ebabdc8845980b7f3dbade9d5db57b0d2adc7af1644",
-    "routeManifestSha256": "062033ec7794071177de51be27d0aa70bea35caaecd43be73b11ee2e746acf5b",
-    "staticZipSha256": "ef8c316e4cad1c307d515651952d0c788c2a026bd70b958be7b55808e5ba53a2",
+    "runtimeManifestSha256": "8561b7113728afb8c73a5e9e0a2f1141bab0400bfb0b01e2a545bb4c513aadf0",
+    "routeManifestSha256": "623d11f2d67bf93a96f50387aae01628a09c0a450c7b1f620b571904c5b36290",
+    "staticZipSha256": "25d326cab476b32ef571fabe9e6d21e4051a579dc8ab734b04ee38616f895f88",
     "unexpectedFileTypes": [],
     "symlinks": [],
     "databaseOrCredentialFiles": [],
@@ -71,17 +76,18 @@
   },
   "downloadPackage": {
     "scope": "Download ZIP only",
-    "filename": "Chenmu-Portfolio-Three-Editions-20261210.zip",
-    "bytes": 111072252,
-    "sha256": "ef8c316e4cad1c307d515651952d0c788c2a026bd70b958be7b55808e5ba53a2",
-    "websiteFiles": 789,
+    "filename": "Chenmu-Portfolio-Card-Full-20261210.zip",
+    "bytes": 274704647,
+    "sha256": "25d326cab476b32ef571fabe9e6d21e4051a579dc8ab734b04ee38616f895f88",
+    "websiteFiles": 837,
     "offlineCardStudio": {
-      "path": "public/projects/songyue-card-studio.html",
-      "source": "original generic offline card maker (离线制作台.html)",
-      "bytes": 28513857,
-      "sha256": "7b8fe7f55e69daa173661480d944aad1e1a5658b3ec8e517dd7c2e2615abb409",
+      "path": "personal/public/projects/songyue-card-studio.html",
+      "source": "Hong Kong lightweight release, standalone studio",
+      "bytes": 28513941,
+      "sha256": "665df2913358641a801a2aff016277d0740677fabaffea0caeaf9ac3db8446f0",
       "embeddedCardDesign": null
-    }
+    },
+    "cardServiceFiles": 263
   },
   "plaintextEntrypoints": {
     "builder": "scripts/build-portfolio-entrypoints.mjs",
@@ -89,20 +95,21 @@
       "path": "index.html",
       "fromPublishedStarlit": "index.html",
       "sourceSha256": "556fc01b5588f89ceba57002890d61a9218a555d9f58617f1ca9f98dfad49e66",
-      "sha256": "30cb59e196aa025fffacd1abb5bbd8c023fd050ea7d0a6d12b575a4f7b41a6a4",
+      "sha256": "127378714d019916760144f3d06a826b378e8a7b14974e7dd9c9bf392029d4e5",
       "gzipPieces": [],
       "textInputs": [
         "portfolio-source/starlit/sound/entry.html",
         "public/wiki-downloads/catalog.css",
         "public/wiki-downloads/catalog.js",
-        "portfolio-source/versions/switcher.html"
+        "portfolio-source/versions/switcher.html",
+        "portfolio-source/versions/card-dialog.css"
       ]
     },
     "gallery": {
-      "path": "assets/views/project-gallery-49506052195308fc5dd83908.html",
+      "path": "assets/views/project-gallery-3c82d12513512ebffe4d3f31.html",
       "fromPublishedStarlit": "assets/views/project-gallery-885e5f7a687c1d716cc32eba.html",
       "sourceSha256": "885e5f7a687c1d716cc32eba0e1d2234a197167c9b65372a26c6d8e6755c7fe6",
-      "sha256": "49506052195308fc5dd83908ce30288ab308589260b869020af5614ba4ee2527",
+      "sha256": "3c82d12513512ebffe4d3f31d8f3897ee86f05fe1bd1eb28d1c1dbb518132898",
       "gzipPieces": [],
       "textInputs": [
         "portfolio-source/versions/card-exhibit.js",

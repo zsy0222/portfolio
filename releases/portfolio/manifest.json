@@ -39,9 +39,9 @@
    ]
   },
   {
-   "path": "assets/views/project-gallery-49506052195308fc5dd83908.html",
-   "bytes": 902222,
-   "sha256": "49506052195308fc5dd83908ce30288ab308589260b869020af5614ba4ee2527",
+   "path": "assets/views/project-gallery-3c82d12513512ebffe4d3f31.html",
+   "bytes": 903844,
+   "sha256": "3c82d12513512ebffe4d3f31d8f3897ee86f05fe1bd1eb28d1c1dbb518132898",
    "pieces": [
     [
      "entrypoint",
@@ -51,8 +51,8 @@
   },
   {
    "path": "index.html",
-   "bytes": 1664290,
-   "sha256": "30cb59e196aa025fffacd1abb5bbd8c023fd050ea7d0a6d12b575a4f7b41a6a4",
+   "bytes": 1669046,
+   "sha256": "127378714d019916760144f3d06a826b378e8a7b14974e7dd9c9bf392029d4e5",
    "pieces": [
     [
      "entrypoint",
@@ -2709,8 +2709,8 @@
   },
   {
    "path": "versions/sculpture/index.html",
-   "bytes": 28601520,
-   "sha256": "ef758d10eb8a2b746af68fb6e024d064a6405fd4e347121312daabf596261269",
+   "bytes": 28604513,
+   "sha256": "a9a5ca274b2c33fe809e91b46b38c026298a6141411e601ce232c61cb7cefd7c",
    "pieces": [
     [
      "slice",
@@ -6502,7 +6502,11 @@
      "part",
      "29ffb46bd3518b452ffec2e6d4e20a6ee5d5ed1cf953c4cab7f1201e212ba9c8"
     ]
-   ]
+   ],
+   "sculptureHtml": {
+    "bytes": 28601520,
+    "sha256": "ef758d10eb8a2b746af68fb6e024d064a6405fd4e347121312daabf596261269"
+   }
   }
  ],
  "parts": {

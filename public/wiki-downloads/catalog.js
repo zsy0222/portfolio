@@ -29,6 +29,19 @@
   function button(txt,cls) {
     const n=node("button",cls,txt); n.type="button"; return n;
   }
+  // Build file URLs only from the verified subject folder and the exact returned filename.
+  // Database-only notes retain the authenticated download. Tickets never reach GitHub.
+  const folders = new Set(["calculus-1-notes", "calculus-2-notes", "eng-listening", "eng-vocab", "macro-notes", "macro-problems", "micro-exam", "micro-exam-type", "micro-hw", "micro-ppt", "micro-review", "micro-textbook", "pe-exam", "pe-ppt", "pe-review", "pe-textbook", "pe-web"]);
+  const publicCatalogue = [{"id":"p_freshman-experience-summary","title":"南京大学软工商业创新班大一学年总结","subject":"other","section":"nju-guides","format":"MD","url":"https://chenmuqingtongyan.vercel.app/api/wiki/downloads/item?id=p_freshman-experience-summary"},{"id":"f_2f8b5ce2cc440041ed63855a","title":"B1英语听说学习资料_Session1.1_2.4.pdf","subject":"eng","section":"eng-listening","format":"PDF","bytes":603775,"url":"https://chenmuqingtongyan.vercel.app/api/wiki/downloads/item?id=f_2f8b5ce2cc440041ed63855a"},{"id":"f_ddab46db822d4739d31d63e4","title":"B2英语听说学习资料_Session2.1-3.4.pdf","subject":"eng","section":"eng-listening","format":"PDF","bytes":468706,"url":"https://chenmuqingtongyan.vercel.app/api/wiki/downloads/item?id=f_ddab46db822d4739d31d63e4"}];
+  const subdirectories={"f_22d1aa2cc1141479e01fea9e": "网络资源", "f_51041fb5e9e3543ed4fc1f90": "网络资源", "f_a42f16d73c55321b5ceaae77": "网络资源", "f_5d9f8db127b426ee7a5728ef": "网络资源"};
+  function filePage(item) {
+    const repo="https://github.com/zsy0222/portfolio/blob/main/";
+    if(item.id==="p_freshman-experience-summary")return repo+"scripts/freshman_guide.md";
+    if(!/^f_[a-f0-9]{24}$/.test(item.id) || !folders.has(item.section) ||
+       !item.title || item.title==="." || item.title===".." || item.title.includes("/") || item.title.includes(String.fromCharCode(92)))return null;
+    const parts=[item.section,subdirectories[item.id],item.title].filter(Boolean);
+    return repo+"public/files/"+parts.map(encodeURIComponent).join("/");
+  }
   function clean(raw) {
     if(!raw||typeof raw.id!=="string"||typeof raw.title!=="string"||typeof raw.url!=="string")return null;
     let u;
@@ -45,7 +58,7 @@
       this.abort=new AbortController(); this.request=null;this.items=[];this.sections=new Map();this.expiry=0;this.unlocked=false;
       this.replaceChildren();
       const intro=node("section","knowledge-intro");
-      intro.append(node("div","section-label","Wiki"),node("h1","cm-dl-title","学习资料"),node("p","cm-dl-lead","从目录直接下载讲义、习题与笔记。公开资料无需密码。"));
+      intro.append(node("div","section-label","Wiki"),node("h1","cm-dl-title","学习资料"),node("p","cm-dl-lead","点击学习资料，在 GitHub 查看或下载原文件。带 ↓ 的在线笔记可直接保存。"));
       if(this.hasAttribute("native")){const ask=node("a","understated-link","知识库问答 ↗");ask.href="/wiki/ask";intro.append(ask)}
       this.append(intro);
       const tools=node("section","cm-dl-tools knowledge-section");
@@ -101,6 +114,11 @@
         this.render();
       } catch(err) {
         if(req.signal.aborted||!this.isConnected)return;
+        if(!password && !this.unlocked){
+          this.items=publicCatalogue.map(clean).filter(Boolean);this.render();
+          this.message.textContent="正在显示公开资料。暂时无法连接在线目录，稍后可重试。";
+          this.retry.hidden=false;return;
+        }
         this.message.textContent=err.message==="password"?"密码不正确，请重新输入。":err.message==="limit"?"请求过于频繁，请稍后再试。":"暂时无法连接资料服务，请检查网络并重试。";
         this.retry.hidden=!!password&&err.message==="password";if(password)this.pwd.focus();
       } finally {if(this.request===req&&this.isConnected)this.submit.disabled=false}
@@ -116,9 +134,12 @@
         for(const [section,resources] of groups){
           const group=node("div","cm-dl-section");group.append(node("h3","cm-dl-label",label(section)));
           for(const x of resources){
-            const a=node("a","cm-dl-row");a.href=x.url;a.download="";a.referrerPolicy="no-referrer";
-            a.setAttribute("aria-label","下载 "+x.title+"（"+x.format+"）");
-            const title=node("span","cm-dl-filename",x.title),meta=node("span","cm-dl-format",x.format+(x.bytes?" · "+size(x.bytes):"")),arrow=node("span","cm-dl-arrow","↓");
+            const a=node("a","cm-dl-row"), file=filePage(x);
+            a.href=file||x.url;a.referrerPolicy="no-referrer";
+            if(file){a.target="_blank";a.rel="noopener noreferrer";a.title="在 GitHub 打开原文件";}
+            else a.download="";
+            a.setAttribute("aria-label",(file?"在 GitHub 打开 ":"下载 ")+x.title+"（"+x.format+"）");
+            const title=node("span","cm-dl-filename",x.title),meta=node("span","cm-dl-format",(file?"GitHub · ":"")+x.format+(x.bytes?" · "+size(x.bytes):"")),arrow=node("span","cm-dl-arrow",file?"↗":"↓");
             arrow.setAttribute("aria-hidden","true");a.append(title,meta,arrow);
             if(this.unlocked&&this.expiry)a.onclick=e=>{if(Date.now()>=this.expiry){e.preventDefault();this.reset("下载授权已到期，请再输入密码。")}};
             group.append(a);

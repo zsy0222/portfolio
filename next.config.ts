@@ -9,6 +9,10 @@ const nextConfig: NextConfig = {
   pageExtensions: ["ts", "tsx", "md", "mdx"],
   async redirects() {
     return [
+      ...["/versions", "/versions/index.html"].map((source) => ({
+        source, destination: "/", permanent: false,
+        missing: [{ type: "query" as const, key: "from" }],
+      })),
       { source: "/editions/starlit", destination: "/", permanent: false },
       { source: "/editions/starlit/index.html", destination: "/", permanent: false },
     ];

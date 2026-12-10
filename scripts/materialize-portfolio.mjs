@@ -11,7 +11,7 @@ function need(v,msg){if(!v)throw Error('Portfolio: '+msg)}
 const valid=p=>typeof p==='string'&&p.split('/').every(s=>s.length&&s!=='.'&&s!=='..'&&!s.includes(String.fromCharCode(92))&&!s.includes(String.fromCharCode(0))&&!s.includes(':'));
 function check(b,n,h){need(Number.isSafeInteger(n)&&n>=0&&b.length===n&&hash(b)===h,'invalid asset length or digest');return b}
 need(manifest.format===2&&manifest.base==='starlit'&&Array.isArray(manifest.files)&&manifest.files.length,'invalid overlay metadata');
-const pageNames={home:'index.html',gallery:'assets/views/project-gallery-49506052195308fc5dd83908.html'};
+const pageNames={home:'index.html',gallery:'assets/views/project-gallery-3c82d12513512ebffe4d3f31.html'};
 const builds=new Map();
 for(const [kind,path] of Object.entries(pageNames)){
     const f=manifest.files.find(e=>e.path===path);
@@ -47,6 +47,17 @@ function buildPiece([k,a,b,c]) {
 }
 const classicNavigation=readFileSync(join(root,'portfolio-source/versions/classic-static-navigation.js'),'utf8');
 function adaptClassic(m,v){
+    if(m.sculptureHtml){
+        need(m.path==='versions/sculpture/index.html','unexpected sculpture adapter');
+        check(v,m.sculptureHtml.bytes,m.sculptureHtml.sha256);
+        let page=v.toString('utf8');
+        for(const [tag,file] of [['script','catalog.js'],['style','catalog.css']]){
+            const mark='id="cm-wiki-download-'+tag+'">', at=page.indexOf(mark)+mark.length, end=page.indexOf('</'+tag+'>',at);
+            need(at>=mark.length&&end>at,'unknown Wiki markup');
+            page=page.slice(0,at)+readFileSync(join(pub,'wiki-downloads',file),'utf8')+page.slice(end);
+        }
+        return Buffer.from(page);
+    }
     if(!m.classicHtml)return v;
     need(m.path.startsWith('versions/classic/')&&m.path.endsWith('/index.html'),'unexpected classic archive adapter');
     check(v,m.classicHtml.bytes,m.classicHtml.sha256);

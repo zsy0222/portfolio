@@ -9,9 +9,11 @@ The default homepage is the interactive Cherry Valley edition. Its soundtrack is
 | V1, September 27, 2026 | `/versions/classic/` |
 | V2, interactive sculpture | `/versions/sculpture/` |
 | V3, Cherry Valley | `/` |
-| Version directory | `/versions/` |
+| Version menu | `/versions/?from=latest` |
 
-The Wiki page loads its current catalog from the Vercel project's `/api/wiki/downloads`. Public downloads need no password. Entering the existing Wiki password lists the remaining documents and issues expiring, item-specific download links. The catalog uses repository attachments and published database notes.
+The Wiki page loads its current catalog from the Vercel project's `/api/wiki/downloads`. Public downloads need no password. Entering the existing Wiki password lists the remaining documents and issues expiring, item-specific download links. The catalogue opens each attachment at its exact GitHub file path. Notes stored only in the database use expiring downloads.
+
+The Card exhibit opens a same-origin editor with local single-letter export. To arrange online delivery, start separately on the dedicated Card site.
 
 `npm run dev` and `npm run build` recreate the base static collection and three-edition overlay from checked-in release files. Both are verified by SHA-256. Comments, the guestbook and the original APIs remain in the Next.js app. See [the exhibition authoring instructions](portfolio-source/starlit/README.md).
 

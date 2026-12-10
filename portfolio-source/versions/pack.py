@@ -33,7 +33,7 @@ def pack(public,base,out):
     # The public home and projects are derived only from already-public sources.
     # The downloadable-only Card Studio and the ZIP's gallery are never read.
     def excluded(name):
-        return name in ('index.html','projects/songyue-card-studio.html') or re.fullmatch(r'assets/views/project-gallery-[a-f0-9]{24}\.html',name)
+        return name.startswith('studio/') or name in ('index.html','projects/songyue-card-studio.html') or re.fullmatch(r'assets/views/project-gallery-[a-f0-9]{24}\.html',name)
     paths={p.relative_to(public).as_posix():p for p in public.rglob('*') if p.is_file() and not excluded(p.relative_to(public).as_posix())}
     with tempfile.TemporaryDirectory() as td:
         subprocess.run(['node',str(P/'scripts/build-portfolio-entrypoints.mjs'),td],check=True)
@@ -65,6 +65,13 @@ def pack(public,base,out):
             if raw.count(b'<head>')!=1:raise ValueError('Unknown classic HTML head: '+name)
             entry['classicHtml']={'bytes':len(raw),'sha256':sha}
             adapted=raw.replace(b'<head>',nav,1);entry['bytes']=len(adapted);entry['sha256']=digest(adapted)
+        if name=='versions/sculpture/index.html':
+            entry['sculptureHtml']={'bytes':len(raw),'sha256':sha}
+            for tag,file in [('script','catalog.js'),('style','catalog.css')]:
+                a=b'id="cm-wiki-download-'+tag.encode()+b'">'
+                at=raw.index(a)+len(a);end=raw.index(b'</'+tag.encode()+b'>',at)
+                raw=raw[:at]+(tracked/'wiki-downloads'/file).read_bytes()+raw[end:]
+            entry.update(bytes=len(raw),sha256=digest(raw))
         files.append(entry)
         if name.endswith('/index.html') or name=='index.html':
             alias='/'+name.removesuffix('index.html').rstrip('/');routes.append({'source':alias,'destination':'/editions/portfolio/'+name})
