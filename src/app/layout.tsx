@@ -6,6 +6,7 @@ import "@/components/spatial-motion.css";
 import "@/components/reference-design.css";
 import "@/components/theme-system.css";
 import "@/components/typography.css";
+import "@/components/viewport-layout.css";
 import { ProjectWindowsProvider } from "@/components/ProjectWindows";
 import Sidebar from "@/components/Sidebar";
 import MotionEffects from "@/components/MotionEffects";

@@ -13,7 +13,7 @@ const metadata = {
     old: 'index.html',
     sourceHash: '556fc01b5588f89ceba57002890d61a9218a555d9f58617f1ca9f98dfad49e66',
     path: 'index.html',
-    hash: '127378714d019916760144f3d06a826b378e8a7b14974e7dd9c9bf392029d4e5'
+    hash: '03887c989c309b647b92a19895a429b94df983c28e8422488b7f9f9c326fc410'
   },
   gallery: {
     old: 'assets/views/project-gallery-885e5f7a687c1d716cc32eba.html',
@@ -62,7 +62,7 @@ function home(page) {
   const css = text('public/wiki-downloads/catalog.css')+'\n'+text('portfolio-source/versions/card-dialog.css'), js = text('public/wiki-downloads/catalog.js');
   const versions = text('portfolio-source/versions/switcher.html')
                    .replaceAll('@SHORT@','latest').replaceAll('@LABEL@','樱花谷');
-  page = replace(page, '</head>', '<style id="cm-wiki-download-style">'+css+'</style><script id="cm-wiki-download-script">'+js+'</script>'+versions+'</head>');
+  page = replace(page, '</head>', '<style id="cm-wiki-download-style">'+css+'</style><script id="cm-wiki-download-script">'+js+'</script>'+versions+'<style id="cm-viewport-layout">'+text('src/components/viewport-layout.css')+'</style></head>');
   return replace(page, metadata.gallery.old, metadata.gallery.path);
 }
 

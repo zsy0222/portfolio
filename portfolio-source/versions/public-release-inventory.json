@@ -21,7 +21,7 @@
       "route": "/",
       "source": "Chenmu-Portfolio-本地星河配乐版.zip",
       "sourceZipSha256": "77834636bedd07b947f2bd33b251aa2e38719155d542a7302ec3ba66967bc20d",
-      "publishedIndexSha256": "127378714d019916760144f3d06a826b378e8a7b14974e7dd9c9bf392029d4e5",
+      "publishedIndexSha256": "03887c989c309b647b92a19895a429b94df983c28e8422488b7f9f9c326fc410",
       "zipIndexSha256": "b76517779c57c30e3eaf6cf2b5ac07891ad5e11a1a632eb34b4ce4beeb6057bb"
     }
   },
@@ -65,7 +65,7 @@
     "overlayFiles": 204,
     "compressedPieces": 18,
     "totalCompressedBytes": 4563217,
-    "runtimeManifestSha256": "8561b7113728afb8c73a5e9e0a2f1141bab0400bfb0b01e2a545bb4c513aadf0",
+    "runtimeManifestSha256": "ed3ef4b2aa3124d0522a86418d8630a1311b642a054334dc92a74e0d0856de57",
     "routeManifestSha256": "623d11f2d67bf93a96f50387aae01628a09c0a450c7b1f620b571904c5b36290",
     "staticZipSha256": "25d326cab476b32ef571fabe9e6d21e4051a579dc8ab734b04ee38616f895f88",
     "unexpectedFileTypes": [],
@@ -95,14 +95,15 @@
       "path": "index.html",
       "fromPublishedStarlit": "index.html",
       "sourceSha256": "556fc01b5588f89ceba57002890d61a9218a555d9f58617f1ca9f98dfad49e66",
-      "sha256": "127378714d019916760144f3d06a826b378e8a7b14974e7dd9c9bf392029d4e5",
+      "sha256": "03887c989c309b647b92a19895a429b94df983c28e8422488b7f9f9c326fc410",
       "gzipPieces": [],
       "textInputs": [
         "portfolio-source/starlit/sound/entry.html",
         "public/wiki-downloads/catalog.css",
         "public/wiki-downloads/catalog.js",
         "portfolio-source/versions/switcher.html",
-        "portfolio-source/versions/card-dialog.css"
+        "portfolio-source/versions/card-dialog.css",
+        "src/components/viewport-layout.css"
       ]
     },
     "gallery": {
