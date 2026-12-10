@@ -1,0 +1,527 @@
+[
+  {
+    "id": "f_1ce6684fc5f5be7bbe2e89bb",
+    "path": "calculus-1-notes/11预备知识.pdf",
+    "bytes": 2055070
+  },
+  {
+    "id": "f_f75f8aa138767615c891d409",
+    "path": "calculus-1-notes/12极限.pdf",
+    "bytes": 2889620
+  },
+  {
+    "id": "f_40508ac42ad1a7eb7b410e83",
+    "path": "calculus-1-notes/13连续函数.pdf",
+    "bytes": 2047338
+  },
+  {
+    "id": "f_bd354ebefc6dad56c5c1301d",
+    "path": "calculus-1-notes/21导数.pdf",
+    "bytes": 1522650
+  },
+  {
+    "id": "f_35e19bcbe381bcb4774ab904",
+    "path": "calculus-1-notes/22微分.pdf",
+    "bytes": 277895
+  },
+  {
+    "id": "f_e633c3aa7267b02f82c781f3",
+    "path": "calculus-1-notes/23微分中值定理.pdf",
+    "bytes": 2266695
+  },
+  {
+    "id": "f_b96ff0bd785f82bbb720f02f",
+    "path": "calculus-1-notes/31不定积分.pdf",
+    "bytes": 2665361
+  },
+  {
+    "id": "f_64714fcf73eb5b15ef91d848",
+    "path": "calculus-1-notes/32定积分.pdf",
+    "bytes": 2292546
+  },
+  {
+    "id": "f_c4aba196eae25e15746b9e84",
+    "path": "calculus-1-notes/33定积分的应用.pdf",
+    "bytes": 2646562
+  },
+  {
+    "id": "f_c745d48a84856fe98152d192",
+    "path": "calculus-1-notes/34广义积分.pdf",
+    "bytes": 985851
+  },
+  {
+    "id": "f_d2041f59ba48c76bd4560396",
+    "path": "calculus-1-notes/41向量代数与空间解析几何.pdf",
+    "bytes": 920995
+  },
+  {
+    "id": "f_69f37a4cd4e51463f52311be",
+    "path": "calculus-1-notes/42平面与直线.pdf",
+    "bytes": 2100662
+  },
+  {
+    "id": "f_0646e719d60299b656bfe35d",
+    "path": "calculus-1-notes/43空间曲面与空间曲线.pdf",
+    "bytes": 1426344
+  },
+  {
+    "id": "f_0504c0138321bc51c7cf5ca3",
+    "path": "calculus-1-notes/其他.pdf",
+    "bytes": 10739088
+  },
+  {
+    "id": "f_445334519772cfab204a2315",
+    "path": "calculus-2-notes/101微分方程的基本概念.pdf",
+    "bytes": 311625
+  },
+  {
+    "id": "f_2817a58796051ca8088b0aa9",
+    "path": "calculus-2-notes/102一阶微分方程的初等解法.pdf",
+    "bytes": 1488408
+  },
+  {
+    "id": "f_c23b33bb30984800913470f9",
+    "path": "calculus-2-notes/103一阶线性微分方程.pdf",
+    "bytes": 1251661
+  },
+  {
+    "id": "f_6fdc8d05ce1cec22f5c72068",
+    "path": "calculus-2-notes/104全微分方程与积分因子.pdf",
+    "bytes": 856610
+  },
+  {
+    "id": "f_1997908d70601361f0f4f5d4",
+    "path": "calculus-2-notes/106高阶微分方程.pdf",
+    "bytes": 3423717
+  },
+  {
+    "id": "f_8e60456e73d6846794692961",
+    "path": "calculus-2-notes/51多元函数的极限与连续性.pdf",
+    "bytes": 2363963
+  },
+  {
+    "id": "f_367f4e692205c67106c7eff6",
+    "path": "calculus-2-notes/52偏导数与全积分.pdf",
+    "bytes": 1131835
+  },
+  {
+    "id": "f_12b999a93442f33e33315ffe",
+    "path": "calculus-2-notes/53复合函数与隐函数的偏导数.pdf",
+    "bytes": 3165265
+  },
+  {
+    "id": "f_585e2c2d86f6eba256ef2ee6",
+    "path": "calculus-2-notes/54二元函数的泰勒公式.pdf",
+    "bytes": 778374
+  },
+  {
+    "id": "f_1af1073dbc060a9ffad864a2",
+    "path": "calculus-2-notes/56偏导数在几何上的应用.pdf",
+    "bytes": 1253738
+  },
+  {
+    "id": "f_211e2902e3c4befe54fca060",
+    "path": "calculus-2-notes/57极值与条件极值.pdf",
+    "bytes": 2731958
+  },
+  {
+    "id": "f_75b8c401722dd33096a2dfbe",
+    "path": "calculus-2-notes/58方向向量.pdf",
+    "bytes": 730229
+  },
+  {
+    "id": "f_2ef05f063dffabc99eaa8128",
+    "path": "calculus-2-notes/61二重积分的概念与性质.pdf",
+    "bytes": 688722
+  },
+  {
+    "id": "f_1f02375862000aebaced7edc",
+    "path": "calculus-2-notes/62二重积分的计算.pdf",
+    "bytes": 2818984
+  },
+  {
+    "id": "f_8ec6cfa5cffdd455bd3b316b",
+    "path": "calculus-2-notes/63三重积分.pdf",
+    "bytes": 3298285
+  },
+  {
+    "id": "f_4be556aeac1c550616dfed7e",
+    "path": "calculus-2-notes/64重积分的应用.pdf",
+    "bytes": 1980043
+  },
+  {
+    "id": "f_63c71c826bbcbff6c277a79a",
+    "path": "calculus-2-notes/65广义重积分简介.pdf",
+    "bytes": 702178
+  },
+  {
+    "id": "f_0374423029eb6cc05a9d6a84",
+    "path": "calculus-2-notes/71第一类曲线积分.pdf",
+    "bytes": 828689
+  },
+  {
+    "id": "f_0c203e69eb1dcc8393d8b661",
+    "path": "calculus-2-notes/72第二类曲线积分.pdf",
+    "bytes": 698030
+  },
+  {
+    "id": "f_1ac76259a75e7d7ff64d16c0",
+    "path": "calculus-2-notes/73格林公式及其应用.pdf",
+    "bytes": 2511218
+  },
+  {
+    "id": "f_2d03042f79248d4d7d270d34",
+    "path": "calculus-2-notes/74第一类曲面积分.pdf",
+    "bytes": 1293725
+  },
+  {
+    "id": "f_5977cc5e8b9688b46574a099",
+    "path": "calculus-2-notes/75第二类曲线积分.pdf",
+    "bytes": 1205200
+  },
+  {
+    "id": "f_fa90747d8685caa642312a72",
+    "path": "calculus-2-notes/76高斯公式与斯托克斯公式.pdf",
+    "bytes": 580345
+  },
+  {
+    "id": "f_7fa2c284a0c1d5ef6763a426",
+    "path": "calculus-2-notes/77场论初步.pdf",
+    "bytes": 24305
+  },
+  {
+    "id": "f_6e76611b987b495972ca37a6",
+    "path": "calculus-2-notes/81常数项级数.pdf",
+    "bytes": 862496
+  },
+  {
+    "id": "f_05cd5772d82a0713f60ddcbc",
+    "path": "calculus-2-notes/82正项级数.pdf",
+    "bytes": 1596617
+  },
+  {
+    "id": "f_e01bcb01e1d4a27687377eb2",
+    "path": "calculus-2-notes/83任意项级数.pdf",
+    "bytes": 1507213
+  },
+  {
+    "id": "f_e18eb0d58e0176980981a952",
+    "path": "calculus-2-notes/84函数项级数.pdf",
+    "bytes": 559826
+  },
+  {
+    "id": "f_54ec5426ce49c41dba94f2ce",
+    "path": "calculus-2-notes/85幂级数.pdf",
+    "bytes": 716053
+  },
+  {
+    "id": "f_8a36b17404d693c715daad1b",
+    "path": "calculus-2-notes/86泰勒级数.pdf",
+    "bytes": 1645724
+  },
+  {
+    "id": "f_f1e02ee71f719ea4690e086e",
+    "path": "calculus-2-notes/87广义积分的敛散性.pdf",
+    "bytes": 1121424
+  },
+  {
+    "id": "f_7bc2ca9c92b5d393b960e0f1",
+    "path": "calculus-2-notes/91三角级数-三角函数系正交性.pdf",
+    "bytes": 181200
+  },
+  {
+    "id": "f_ddc05bf91929b47bb13ee3e6",
+    "path": "calculus-2-notes/92函数展开成傅里叶级数.pdf",
+    "bytes": 1276884
+  },
+  {
+    "id": "f_7cbde1d52220e44f50601522",
+    "path": "calculus-2-notes/93任意周期的周期函数的傅里叶级数.pdf",
+    "bytes": 827600
+  },
+  {
+    "id": "f_6f534e279ae6ebabd556954e",
+    "path": "calculus-2-notes/其他.pdf",
+    "bytes": 9475250
+  },
+  {
+    "id": "f_2f8b5ce2cc440041ed63855a",
+    "path": "eng-listening/B1英语听说学习资料_Session1.1_2.4.pdf",
+    "bytes": 603775
+  },
+  {
+    "id": "f_ddab46db822d4739d31d63e4",
+    "path": "eng-listening/B2英语听说学习资料_Session2.1-3.4.pdf",
+    "bytes": 468706
+  },
+  {
+    "id": "f_f358a35599cfae746e2ffb74",
+    "path": "eng-vocab/AB级词汇.pdf",
+    "bytes": 906032
+  },
+  {
+    "id": "f_5f3ceb3b26cd64cce59b73bc",
+    "path": "macro-notes/lecture1A_Data_GDP.pdf",
+    "bytes": 7399970
+  },
+  {
+    "id": "f_95058aed83a1b03268855f60",
+    "path": "macro-notes/lecture1B_Data_Other.pdf",
+    "bytes": 5269013
+  },
+  {
+    "id": "f_2f97129096578befd6a765da",
+    "path": "macro-notes/lecture1C_Discount.pdf",
+    "bytes": 2592324
+  },
+  {
+    "id": "f_0238762b39359d5dc7bd8432",
+    "path": "macro-notes/lecture2A_Classical_Real.pdf",
+    "bytes": 4661488
+  },
+  {
+    "id": "f_6f216fbac0504135b544b11b",
+    "path": "macro-notes/lecture2B_Classical_Monetary.pdf",
+    "bytes": 6864851
+  },
+  {
+    "id": "f_11fb4e617e04be4356501b8b",
+    "path": "macro-notes/lecture2C_Classical_open.pdf",
+    "bytes": 3817109
+  },
+  {
+    "id": "f_1948bd0cffd0c9b27654d215",
+    "path": "macro-notes/lecture3_Growth.pdf",
+    "bytes": 7757201
+  },
+  {
+    "id": "f_bb05d769aaf7633dfe24a897",
+    "path": "macro-notes/lecture4A_BC_ISLM.pdf",
+    "bytes": 5463419
+  },
+  {
+    "id": "f_ee8114736a62014a795d9731",
+    "path": "macro-notes/lecture4B_BC_OpenISLM.pdf",
+    "bytes": 7033509
+  },
+  {
+    "id": "f_3dd2b3ce4518f2b3a3d5ef52",
+    "path": "macro-notes/lecture4C_BC_ASAD.pdf",
+    "bytes": 3862594
+  },
+  {
+    "id": "f_1bff14ff8e08ecb914273f09",
+    "path": "macro-problems/PS1_Detailed_Solutions_1.1-1.5.docx",
+    "bytes": 41496
+  },
+  {
+    "id": "f_30a7239e44139062f61b155d",
+    "path": "macro-problems/PS2_Detailed_Solutions_2.1-2.5.docx",
+    "bytes": 162592
+  },
+  {
+    "id": "f_968adb4169e7180f6a278df4",
+    "path": "macro-problems/PS3_Detailed_Solutions_3.1-3.15.docx",
+    "bytes": 550003
+  },
+  {
+    "id": "f_fa379da0b7172352db4bdd7a",
+    "path": "macro-problems/PS4_Detailed_Solutions_4.1-4.8.docx",
+    "bytes": 351473
+  },
+  {
+    "id": "f_d7030754b8d2bd9b3ecda733",
+    "path": "macro-problems/PS5_Detailed_Solutions_5.1-5.8.docx",
+    "bytes": 2598473
+  },
+  {
+    "id": "f_6e80807acd6d0c810701ba29",
+    "path": "micro-exam-type/microeconomics-final-review.docx",
+    "bytes": 70882
+  },
+  {
+    "id": "f_9ce24dea3c1e767dc55af56c",
+    "path": "micro-exam-type/期末题型参考.pdf",
+    "bytes": 176838
+  },
+  {
+    "id": "f_3de4559ae8f565499a98d09b",
+    "path": "micro-exam/微观经济学学习指导.pdf",
+    "bytes": 10190738
+  },
+  {
+    "id": "f_edf9efec604104a49f52945e",
+    "path": "micro-exam/微观经济学期末例题.doc",
+    "bytes": 333312
+  },
+  {
+    "id": "f_7882aa5ead4c43b31e52a30c",
+    "path": "micro-hw/第一次作业.pdf",
+    "bytes": 935897
+  },
+  {
+    "id": "f_45e9a937f4bdeefa0cf5aa63",
+    "path": "micro-hw/第三次作业.pdf",
+    "bytes": 836999
+  },
+  {
+    "id": "f_eb52c7b7f9cb36698cfdafab",
+    "path": "micro-hw/第二次作业.pdf",
+    "bytes": 1250756
+  },
+  {
+    "id": "f_cc28bb8850216a41b7c43dce",
+    "path": "micro-ppt/微经ppt.pdf",
+    "bytes": 6811457
+  },
+  {
+    "id": "f_192661694eedc2b2cd3a1f8a",
+    "path": "micro-review/微观经济学-精简框架.pdf",
+    "bytes": 2704791
+  },
+  {
+    "id": "f_a80747f8f12bde1b11b3afed",
+    "path": "micro-review/微观经济学-背诵版.pdf",
+    "bytes": 7265654
+  },
+  {
+    "id": "f_8ebaddd10946298c04b63b14",
+    "path": "micro-review/微观经济学-计算题专项.pdf",
+    "bytes": 1619618
+  },
+  {
+    "id": "f_3b99ab0dfbc5be35197ceec2",
+    "path": "micro-review/微观经济学-详细框架.pdf",
+    "bytes": 7524153
+  },
+  {
+    "id": "f_da17aa96fe508d1ad07348e9",
+    "path": "micro-textbook/西方经济学上册.pdf",
+    "bytes": 33622978
+  },
+  {
+    "id": "f_d21657741281a0bb6e82d2fd",
+    "path": "pe-exam/25级期末重点参考.pdf",
+    "bytes": 1569118
+  },
+  {
+    "id": "f_72c98f9357811b34b3d05be5",
+    "path": "pe-ppt/导论.pptx",
+    "bytes": 973260
+  },
+  {
+    "id": "f_34884285524c240c5d4a3109",
+    "path": "pe-ppt/第1章 商品.pptx",
+    "bytes": 853697
+  },
+  {
+    "id": "f_a56a55d20ef3e2a48db4662a",
+    "path": "pe-ppt/第2章 货币.pptx",
+    "bytes": 1431886
+  },
+  {
+    "id": "f_c31dee755673d15fa77f60f9",
+    "path": "pe-ppt/第3章 市场经济和价值规律.pptx",
+    "bytes": 837747
+  },
+  {
+    "id": "f_e8157453aa3bd7cc48d3bb6c",
+    "path": "pe-ppt/第5章 资本主义生产.pptx",
+    "bytes": 879237
+  },
+  {
+    "id": "f_97c9f62e2c4a8ba4f37ad0f8",
+    "path": "pe-ppt/第6章 资本主义流通.pptx",
+    "bytes": 880144
+  },
+  {
+    "id": "f_b4276c4f901640cc19668160",
+    "path": "pe-ppt/第7章 剩余价值的分配.pptx",
+    "bytes": 860292
+  },
+  {
+    "id": "f_76baecb186af848fbbeaae05",
+    "path": "pe-ppt/第8章 资本主义经济危机和历史趋势.pptx",
+    "bytes": 829820
+  },
+  {
+    "id": "f_ed3467c9027312a355c5396e",
+    "path": "pe-review/关于导论、商品、货币的若干整理.docx",
+    "bytes": 19114
+  },
+  {
+    "id": "f_e910c01d1d0f3b519fe9e6f0",
+    "path": "pe-review/关于生息资本的若干整理.docx",
+    "bytes": 20884
+  },
+  {
+    "id": "f_0ea9e8102b5753e213e7985d",
+    "path": "pe-review/剩余价值.pdf",
+    "bytes": 90506
+  },
+  {
+    "id": "f_22712ab49ef80d8af4547f9f",
+    "path": "pe-review/商品.pdf",
+    "bytes": 167815
+  },
+  {
+    "id": "f_70becc2bdd488953207b5aa6",
+    "path": "pe-review/导论笔记.pdf",
+    "bytes": 91122
+  },
+  {
+    "id": "f_16bb2390c6bbcb2a4ec7e556",
+    "path": "pe-review/市场经济和价值规律.pdf",
+    "bytes": 131571
+  },
+  {
+    "id": "f_e25c0a63bd5ad2e2bc7f262d",
+    "path": "pe-review/政治经济学期末重点.docm",
+    "bytes": 171201
+  },
+  {
+    "id": "f_7aa21a1b22ef66f2e21246d4",
+    "path": "pe-review/政经名词解释.docx",
+    "bytes": 19937
+  },
+  {
+    "id": "f_da787997a1d1fe7d455f04b3",
+    "path": "pe-review/政经期末复习.pdf",
+    "bytes": 3900198
+  },
+  {
+    "id": "f_474476376703552b6132bbb3",
+    "path": "pe-review/货币.pdf",
+    "bytes": 101612
+  },
+  {
+    "id": "f_05e942810a669fb571620a9f",
+    "path": "pe-review/资本主义经济危机和历史趋势.pdf",
+    "bytes": 295059
+  },
+  {
+    "id": "f_677e2ddf3c7977613b56b5d5",
+    "path": "pe-textbook/马克思主义政治经济学概论.pdf",
+    "bytes": 82723361
+  },
+  {
+    "id": "f_22d1aa2cc1141479e01fea9e",
+    "path": "pe-web/网络资源/1-政经背诵版.pdf",
+    "bytes": 5161019
+  },
+  {
+    "id": "f_51041fb5e9e3543ed4fc1f90",
+    "path": "pe-web/网络资源/2-政经其实很简单（通俗理解）.pdf",
+    "bytes": 5165551
+  },
+  {
+    "id": "f_a42f16d73c55321b5ceaae77",
+    "path": "pe-web/网络资源/3-必背知识点简明梳理.pdf",
+    "bytes": 881078
+  },
+  {
+    "id": "f_5d9f8db127b426ee7a5728ef",
+    "path": "pe-web/网络资源/政治经济学期末复习(1).docx",
+    "bytes": 15292
+  }
+]

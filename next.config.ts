@@ -23,10 +23,14 @@ const nextConfig: NextConfig = {
   },
   async headers() {
     // The embedded comment frame loads the site's theme and Songti fonts.
-    return ["/giscus-dark.css", "/giscus-light.css", "/fonts/songti/:path*"].map((source) => ({
+    return [
+      { source: "/files/:path*", has: [{type:"query",key:"wiki-download",value:"1"}],
+        headers: [{key:"Content-Disposition",value:"attachment"}, {key:"X-Content-Type-Options",value:"nosniff"}] },
+      ...["/giscus-dark.css", "/giscus-light.css", "/fonts/songti/:path*"].map((source) => ({
       source,
       headers: [{ key: "Access-Control-Allow-Origin", value: "https://giscus.app" }],
-    }));
+    })),
+    ];
   },
   images: {
     formats: ["image/avif", "image/webp"],
@@ -38,6 +42,7 @@ const nextConfig: NextConfig = {
 
 export default function configForPhase(phase: string): NextConfig {
   if (phase === PHASE_PRODUCTION_BUILD || phase === PHASE_DEVELOPMENT_SERVER) {
+    execFileSync(process.execPath, [join(process.cwd(), "scripts", "wiki-download-index.mjs")], { stdio: "inherit" });
     execFileSync(process.execPath, [join(process.cwd(), "scripts", "materialize-starlit.mjs")], { stdio: "inherit" });
   }
   return nextConfig;
