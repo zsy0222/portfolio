@@ -9,7 +9,7 @@ from playwright.sync_api import sync_playwright
 
 OBSERVE = """(()=>{
  if(window!==top){ // The autonomous landscape is independent from the sound contract.
-  // Keep its genuine first frame; do not continuously rerasterise the background under the entrance.
+  // Keep the genuine WebGL first frame while testing input on CPU-only runners.
   const raf=requestAnimationFrame.bind(window);let count=0;
   window.requestAnimationFrame=fn=>{if(document.getElementById('scene')?.dataset.state==='ready'&&++count>2)return 0;return raf(fn)};return;
  }
@@ -89,20 +89,64 @@ def event(p,kind,act):
     assert p.evaluate('k=>__cmSoundQA.wire.includes(k)',kind)
     assert p.evaluate('i=>__cmSoundQA.runs.slice(i).some(r=>r[1]==="running" && r[2]>.001)',b),p.evaluate('__cmSoundQA.runs')
     print(f'Web Audio: {kind}, actual node + PCM.',flush=True)
-def journey(p,url,audio_requests,providers,screenshot=None):
-    p.goto(url,wait_until='domcontentloaded',timeout=130000)
-    p.locator('#cm-enter').wait_for()
-    assert '所念皆星河' in p.locator('#cm-starlit-gate').inner_text()
-    p.locator('.studio-header').wait_for(state='attached',timeout=60000)
-    p.wait_for_timeout(450)
-    assert p.locator('#cm-score').evaluate('a=>a instanceof HTMLAudioElement && a.paused && a.currentTime===0 && a.readyState===0')
+def cherry(p):
+    p.locator('.studio-header').wait_for(state='visible',timeout=60000)
+    assert p.locator('#cm-starlit-gate,#cm-site-opening').count()==0
+    assert p.locator('#root').evaluate('r=>!r.inert')
+    view=p.locator('#landscape-home iframe[title="Cherry Valley"]')
+    view.wait_for(state='attached',timeout=60000)
+    f=view.element_handle().content_frame()
+    if f is None:raise AssertionError('Missing Cherry Valley browsing context')
+    f.locator('#frame[aria-label="樱花谷"] #scene[data-state="ready"] canvas').first.wait_for(timeout=65000)
+    return f
+
+def click_valley(p,f,touch=False):
+    # Hit the genuine canvas at a clear spot with native mouse or touchscreen input.
+    # The original model uses pointer-events:none and lets its #frame receive the hit.
+    box=f.locator('#scene canvas').first.bounding_box()
+    assert box and box['width']>100 and box['height']>100
+    x=round(box['x']+box['width']*.68);y=round(box['y']+box['height']*.54)
+    dims=p.evaluate('({width:innerWidth,height:innerHeight})')
+    assert 0<x<dims['width'] and 0<y<dims['height'],(x,y,box,dims)
+    assert f.locator('#frame').evaluate('e=>e.contains(e.ownerDocument.elementFromPoint(e.clientWidth*.68,e.clientHeight*.54))')
+    f.evaluate("""()=>{window.__cmValleyHits=[];window.addEventListener('pointerdown',e=>window.__cmValleyHits.push([e.isTrusted,e.target.id,e.pointerType]),{capture:true,once:true})}""")
+    if touch:p.touchscreen.tap(x,y)
+    else:p.mouse.click(x,y)
+    hits=f.evaluate('window.__cmValleyHits')
+    assert hits and hits[0][0] and hits[0][1] in ('frame','scene',''),hits
+    return hits[0]
+
+def begin_valley(p,audio_requests,providers,screenshot):
+    f=cherry(p)
+    assert 'Cherry Valley' in p.locator('#landscape-home .current').inner_text()
+    assert p.locator('#cm-score').evaluate('a=>a instanceof HTMLAudioElement && a.paused && a.currentTime===0')
     assert not audio_requests and not providers,(audio_requests,providers)
     assert not p.evaluate('cmSoundState().entered || !!document.fullscreenElement')
     if screenshot:
         screenshot.parent.mkdir(parents=True,exist_ok=True)
         p.screenshot(path=str(screenshot),type='jpeg',quality=88,timeout=30000)
     header=p.locator('.studio-header').evaluate('e=>({height:e.offsetHeight,width:e.offsetWidth,gutter:getComputedStyle(e).paddingLeft})')
-    p.locator('#cm-enter').click();chk_full(p,True)
+    picker=p.locator('#landscape-home .current')
+    picker.click();assert picker.get_attribute('aria-expanded')=='true'
+    picker.click();assert not p.evaluate('cmSoundState().entered || !!document.fullscreenElement')
+    hit=click_valley(p,f);chk_full(p,True)
+    assert not p.locator('#landscape-home #tour').evaluate("e=>e.classList.contains('exploring')"),'First click advanced the original tour'
+    print(f'Original Cherry Valley canvas received trusted {hit[2]} input. Browser put the top document in fullscreen.',flush=True)
+    return header
+
+def entry_case(p,url,requests,providers,screenshot=None):
+    p.goto(url,wait_until='domcontentloaded',timeout=130000)
+    begin_valley(p,requests,providers,screenshot)
+    pref(p,'#cm-full-toggle');chk_full(p,False);close_settings(p)
+    click_valley(p,cherry(p))
+    p.wait_for_function("document.querySelector('#landscape-home').shadowRoot.querySelector('#tour').classList.contains('exploring')")
+    chk_full(p,False)
+    assert p.evaluate('__cmSoundQA.full.filter(Boolean).length===1')
+    print('Original first title remained after entering fullscreen. Second scene click advanced the real tour in a window.',flush=True)
+
+def journey(p,url,audio_requests,providers,screenshot=None):
+    p.goto(url,wait_until='domcontentloaded',timeout=130000)
+    header=begin_valley(p,audio_requests,providers,screenshot)
     if url.startswith('http'):
         from urllib.parse import parse_qs
         off=p.locator('iframe#cm-original-audio');off.wait_for(state='attached')
@@ -119,7 +163,7 @@ def journey(p,url,audio_requests,providers,screenshot=None):
         print('HTTP: the visible official CMJ player used track 1384026889 only after entry, disappeared on leaving Home, and was removed before the locally composed score started. Third-party stream intentionally not contacted.',flush=True)
     audio_running(p)
     assert p.evaluate('cmSoundState().entered && cmSoundState().home && cmSoundState().music && cmSoundState().effects')
-    assert not p.locator('#cm-starlit-gate').is_visible()
+    assert p.locator('#cm-starlit-gate,#cm-site-opening').count()==0
     a=p.locator('#cm-score');duration=a.evaluate('a=>a.duration');assert 15<duration and duration<600,duration
     # Continuous, repeating music should be quiet and deliberately enabled.
     assert a.evaluate('a=>a.loop && !a.muted && a.volume>0 && a.volume<=1')
@@ -131,6 +175,9 @@ def journey(p,url,audio_requests,providers,screenshot=None):
     # Sending an Escape key in Chromium's headless window cannot invoke a browser chrome accelerator.
     # The actual fullscreen control above exercises native fullscreenchange and the same exit lifecycle.
     p.keyboard.press('Escape');chk_full(p,False)
+    click_valley(p,cherry(p));p.wait_for_timeout(200);chk_full(p,False)
+    assert p.evaluate('__cmSoundQA.full.filter(Boolean).length===1')
+    assert p.locator('#landscape-home #tour').evaluate("e=>e.classList.contains('exploring')"),'Second click should advance the original tour'
     pref(p,'#cm-score-toggle');p.wait_for_function("document.querySelector('#cm-score').paused")
     pref(p,'#cm-score-toggle');audio_running(p);close_settings(p)
     print('Exit fullscreen and independent music toggle worked.',flush=True)
@@ -154,23 +201,77 @@ def journey(p,url,audio_requests,providers,screenshot=None):
     nav(p,'Home');audio_running(p);chk_full(p,False)
     print('Walk/run, lamp and album/page actions each produced a real running Web Audio node. Muted SFX and route-only music passed. Shared header size and fullscreen exit preserved.',flush=True)
 
-def quiet_case(p,url,reject):
-    p.goto(url,wait_until='domcontentloaded',timeout=130000);p.locator('#cm-enter-quiet').wait_for();p.locator('#cm-enter-quiet').focus()
-    p.keyboard.press('Enter')
-    p.wait_for_function('cmSoundState().entered && !cmSoundState().effects && !cmSoundState().music')
-    assert not p.locator('#cm-starlit-gate').is_visible()
+def slow_case(p,url,requests,providers):
+    # Withhold only the original 3D document. The production valley poster loads
+    # normally and is clicked before the iframe has received any content.
+    pending=[]
+    p.route('**/assets/views/scene-3-*.html',lambda route:pending.append(route))
+    p.goto(url,wait_until='commit',timeout=130000)
+    still=p.locator('#landscape-home #tour .still')
+    still.wait_for(timeout=60000)
+    p.wait_for_function("getComputedStyle(document.querySelector('#landscape-home').shadowRoot.querySelector('iframe')).pointerEvents==='none'")
+    assert pending and still.evaluate("e=>getComputedStyle(e).backgroundImage.includes('url(')")
+    p.wait_for_function("""()=>{const r=document.querySelector('#landscape-home').shadowRoot;
+      const bg=getComputedStyle(r.querySelector('.still')).backgroundImage;
+      return performance.getEntriesByType('resource').some(e=>e.responseEnd>0 && bg.includes(e.name))}""")
+    assert p.locator('#cm-starlit-gate,#cm-site-opening').count()==0
+    assert not requests and not providers
+    try:
+        still.click(position={'x':240,'y':210})
+        chk_full(p,True)
+        assert p.evaluate('cmSoundState().entered')
+        assert p.locator('#landscape-home iframe').evaluate("e=>!e.classList.contains('loaded') && getComputedStyle(e).pointerEvents!=='none'")
+        assert p.locator('#landscape-home #tour').evaluate("e=>!e.classList.contains('exploring')")
+    finally:
+        for route in pending:route.continue_()
+    f=cherry(p)
+    assert p.locator('#landscape-home iframe').evaluate("e=>getComputedStyle(e).pointerEvents!=='none'")
+    click_valley(p,f)
+    p.wait_for_function("document.querySelector('#landscape-home').shadowRoot.querySelector('#tour').classList.contains('exploring')")
+    assert p.evaluate('__cmSoundQA.full.filter(Boolean).length===1')
+    print('The original poster accepted fullscreen while the WebGL document was withheld. The same scene became interactive after loading.',flush=True)
+
+def quiet_case(p,url,requests,providers,deny=False):
+    p.goto(url,wait_until='domcontentloaded',timeout=130000)
+    f=cherry(p)
+    assert p.evaluate('innerWidth===390 && document.documentElement.scrollWidth<=innerWidth')
+    if deny:
+        pref(p,'#cm-enter-quiet')
+    else:
+        pref(p,'#cm-score-toggle');pref(p,'#cm-sfx-toggle');close_settings(p)
+        assert not p.evaluate('cmSoundState().music || cmSoundState().effects || !!document.fullscreenElement')
+        hit=click_valley(p,f,touch=True)
+        assert hit[2]=='touch'
+    p.wait_for_function('cmSoundState().entered && !cmSoundState().music && !cmSoundState().effects')
+    chk_full(p,not deny)
+    if deny:assert p.evaluate('document.fullscreenEnabled===false')
     assert p.locator('#cm-score').evaluate('a=>a.paused&&a.currentTime===0')
-    chk_full(p,not reject)
-    if reject:assert p.evaluate('document.fullscreenEnabled===false')
-    assert p.evaluate("location.hash==='#/wiki'")
-    p.locator('.wiki-subject-group').first.wait_for()
-    print(f'Keyboard quiet entry to Wiki retained the deep link; {("native permissions refusal gracefully continued" if reject else "native fullscreen succeeded")}.',flush=True)
+    assert not requests and not providers,(requests,providers)
+    print('390px: Cherry Valley, muted before entry, '+('native fullscreen refusal and graceful fallback.' if deny else 'real touchscreen tap into root fullscreen.'),flush=True)
+
+def deep_case(p,url,requests,providers):
+    p.goto(url,wait_until='domcontentloaded',timeout=130000)
+    p.locator('.journal-index').wait_for(timeout=60000)
+    assert p.locator('#cm-starlit-gate,#cm-site-opening,#landscape-home').count()==0
+    assert p.locator('#root').evaluate('r=>!r.inert')
+    chk_full(p,False)
+    box=p.locator('.vesper-frame');box.wait_for(state='attached',timeout=45000)
+    p.wait_for_function("document.querySelector('.vesper-frame')?.src.startsWith('blob:')")
+    f=box.element_handle().content_frame()
+    f.wait_for_function("document.querySelector('#boot')?.hidden && !failed && renderer.info.render.frame>0",timeout=90000)
+    f.locator('#world').focus()
+    event(p,'lamp-off',lambda:p.keyboard.press('g'))
+    chk_full(p,False)
+    nav(p,'Wiki');p.locator('.wiki-subject-group').first.wait_for()
+    assert not requests and not providers,(requests,providers)
+    chk_full(p,False)
+    print('Direct Blog and its first lamp gesture work without homepage entry, music or fullscreen. Global navigation opens Wiki.',flush=True)
 
 def run(pw,url,case,chromium,screenshot=None):
     b=pw.chromium.launch(executable_path=chromium,args=FLAGS)
     requests=[];error=[];bad=[];providers=[]
     try:
-        ctx=b.new_context(viewport={'width':1050,'height':670},reduced_motion='reduce',service_workers='block')
+        compact=case in ('quiet','denied');ctx=b.new_context(viewport={'width':390 if compact else (525 if case=='deep' else 1050),'height':844 if compact else (405 if case=='deep' else 670)},has_touch=compact,reduced_motion='reduce',service_workers='block')
         def restrict(route):
             n=urlsplit(route.request.url)
             if n.scheme in ('file','data','blob','about') or n.hostname in (None,'127.0.0.1'):return route.continue_()
@@ -183,11 +284,14 @@ def run(pw,url,case,chromium,screenshot=None):
         ctx.on('request',count_req);ctx.on('response',lambda r:bad.append((r.status,r.url[:120])) if r.status>=400 and urlsplit(r.url).hostname=='127.0.0.1' else None)
         p=ctx.new_page();p.set_default_timeout(50000);p.on('pageerror',lambda e:error.append(str(e)))
         if case=='normal':journey(p,url,requests,providers,screenshot)
-        else:quiet_case(p,url,case=='denied')
+        elif case=='deep':deep_case(p,url,requests,providers)
+        elif case=='slow':slow_case(p,url,requests,providers)
+        elif case=='entry':entry_case(p,url,requests,providers,screenshot)
+        else:quiet_case(p,url,requests,providers,case=='denied')
         assert not bad and not error,(bad,error)
     except Exception:
         try:
-            print('failure context:',p.url,p.evaluate('''()=>({elements:['.studio-header','.journal-index','.vesper-frame','#cm-enter'].map(s=>[s,document.querySelectorAll(s).length]),text:document.body.innerText.slice(0,600)})'''),error,bad,flush=True)
+            print('failure context:',p.url,p.evaluate('''()=>({elements:['.studio-header','.journal-index','.vesper-frame','#landscape-home'].map(s=>[s,document.querySelectorAll(s).length]),text:document.body.innerText.slice(0,600)})'''),error,bad,flush=True)
         except Exception:pass
         raise
     finally:b.close()
@@ -195,15 +299,15 @@ def run(pw,url,case,chromium,screenshot=None):
 def main():
     q=argparse.ArgumentParser(description=__doc__)
     q.add_argument('source',type=Path,help='A production public directory or standalone site HTML')
-    q.add_argument('--case',choices=['normal','quiet','denied','all'],default='all')
+    q.add_argument('--case',choices=['entry','normal','quiet','denied','deep','slow','all'],default='all')
     q.add_argument('--chromium',default=os.getenv('CHROMIUM_BINARY','/tmp/chromium'));q.add_argument('--screenshot',type=Path)
     a=q.parse_args();d=a.source.resolve()
     with sync_playwright() as pw:
         with (serving(d) if d.is_dir() else contextlib.nullcontext(d.as_uri())) as url:
-            cases=([a.case] if a.case!='all' else ['normal','quiet']+(['denied'] if d.is_dir() else []))
+            cases=([a.case] if a.case!='all' else ['normal','quiet','deep']+(['denied','slow'] if d.is_dir() else []))
             for c in cases:
-                if c=='denied' and not d.is_dir():q.error('A real HTTP Permissions-Policy requires a public directory')
-                where=url+(('?qa-no-fullscreen=1' if c=='denied' else '')+'#/wiki' if c!='normal' else '')
-                run(pw,where,c,a.chromium,a.screenshot if c=='normal' else None)
+                if c in ('slow','denied') and not d.is_dir():q.error('A slow HTTP response or real Permissions-Policy requires a public directory')
+                where=url+('?qa-no-fullscreen=1' if c=='denied' else '#/blog' if c=='deep' else '')
+                run(pw,where,c,a.chromium,a.screenshot if c in ('entry','normal') else None)
     print('PASS genuine browser fullscreen and audio interaction checks.',flush=True)
 if __name__=='__main__':main()

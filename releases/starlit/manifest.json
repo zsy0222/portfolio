@@ -3,8 +3,8 @@
   "edition": "starlit",
   "archive": {
     "format": "zip",
-    "bytes": 69041994,
-    "sha256": "768fc4c596ee295b59f8759517234870cc02e1fb9ada352a7ec9c5216316f009",
+    "bytes": 69040295,
+    "sha256": "7f841b26de034a62af65a4ce1860f820920cb0fdcbd6503a863e5f819385df8d",
     "parts": [
       {
         "name": "part-001.bin",
@@ -223,8 +223,8 @@
       },
       {
         "name": "part-044.bin",
-        "bytes": 1408842,
-        "sha256": "015e21b32679591ee01e450e36db4506019cff85dcd38f9c50cf7993f3d31149"
+        "bytes": 1407143,
+        "sha256": "d3ffc23312865c50c00e85dad2a6bd60c6d718d201ff087cb8286483835a7464"
       }
     ]
   },
@@ -3156,8 +3156,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 1674645,
-      "sha256": "ec8cb55015cd5c998f00c17d230f9a05ac4702bab37fa407da6975507ef26161"
+      "bytes": 1668443,
+      "sha256": "556fc01b5588f89ceba57002890d61a9218a555d9f58617f1ca9f98dfad49e66"
     },
     {
       "path": "robots.txt",

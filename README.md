@@ -2,7 +2,7 @@
 
 ## Current production edition
 
-The root page serves the Starlit edition, including the full-screen entrance, optional homepage music, navigable gallery and two-page photo books. The active Next.js application continues to serve its existing Wiki, comment, guestbook and API routes.
+The root page serves the Starlit edition, with the original interactive Cherry Valley as its opening scene. A first click on the landscape enters full screen and starts optional homepage music. The edition also includes the navigable gallery and two-page photo books. The active Next.js application continues to serve its existing Wiki, comment, guestbook and API routes.
 
 Run `npm run dev` or `npm run build` as before. The Next.js configuration invokes `node scripts/materialize-starlit.mjs` to reconstruct the published assets from the verified files under `releases/starlit/`. The release needs no remote asset downloads. To check an existing extraction, run `node scripts/materialize-starlit.mjs --verify`. Edit or rebuild the exhibition with the instructions in [the Starlit authoring directory](portfolio-source/starlit/README.md).
 

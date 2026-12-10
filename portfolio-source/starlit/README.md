@@ -1,10 +1,12 @@
 # 陈沐作品集 · 星河声景版
 
+首页直接显示原有的 3D 樱花谷。首次点场景可进入全屏并启动首页配乐，打开导航或文章深链接不会触发全屏。
+
 这里保留艺术版前端的可编辑代码。线上 Next.js 项目在构建时展开 `releases/starlit/` 的已验证发布包，Wiki、评论、附件等服务继续使用项目原来的路由。修改本目录后，需要重新生成并更新发布包，网站才会采用修改。
 
 | 文件 | 管理的部分 |
 | --- | --- |
-| `sound/entry.html`、`sound/official.js` | 入场星图、全屏与静音开关、官方播放器和本地配乐切换 |
+| `sound/entry.html`、`sound/official.js` | 樱花谷首页的首次点击、全屏与静音开关、官方播放器和本地配乐切换 |
 | `sound/make_score.py`、`sound/sfx_engine.js`、`sound/hall_audio.py` | 原创钢琴曲及脚步、提灯、翻书的声音和触发条件 |
 | `gallery/actor.js`、`gallery/gallery.js`、`gallery/play.js` | 程序建模、人物步态、展厅结构和游览操作 |
 | `gallery/portal.html`、`gallery/portal.css`、`gallery/portal.js` | 等宽双页、原片、页码、放大与底片索引 |
