@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>暮钟回廊 · The Vesper Gallery</title>
+<script>(()=>{if(parent===window)return;addEventListener('message',e=>{if(e.source===parent&&e.data?.type==='vesper:theme'&&typeof e.data.night==='boolean')document.documentElement.dataset.galleryTheme=e.data.night?'night':'day'});try{const host=parent.document.documentElement;
+ const apply=()=>{document.documentElement.dataset.galleryTheme=host.classList.contains('dark')?'night':'day'};apply();
+ const watch=new MutationObserver(apply);watch.observe(host,{attributes:true,attributeFilter:['class']});addEventListener('pagehide',()=>watch.disconnect(),{once:true});
+}catch{/* A sandboxed frame follows the system’s colour preference. */}})();</script><style>
+:root{color-scheme:dark;--gold:#e7c489;--milk:#fff2d6;--line:#dcbc805e;--veil:rgba(25,20,25,.84);--serif:"Noto Serif CJK SC","Songti SC",SimSun,Georgia,serif}*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#19171c;color:var(--milk);font:14px/1.5 system-ui,sans-serif;user-select:none;-webkit-user-select:none;touch-action:none}button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation;padding:0}button:hover{color:#ffdf99}button:focus-visible{outline:1px solid var(--gold);outline-offset:4px}#world{display:block;outline:0;width:100%;height:100%;touch-action:none;cursor:grab}#world:active{cursor:grabbing}#veil{position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 46%,#150d1a25 74%,#0f0a12b8 120%),linear-gradient(#15111996,transparent 19%,transparent 79%,#100f17b8);pointer-events:none}#interface{position:absolute;inset:max(22px,env(safe-area-inset-top)) max(30px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(30px,env(safe-area-inset-left));pointer-events:none;text-shadow:0 2px 7px #09070a}#interface button{pointer-events:auto;text-shadow:inherit}#title{position:absolute;top:0;left:0;display:flex;gap:12px;align-items:center}#crest{width:39px;height:52px;fill:none;stroke:var(--gold);stroke-width:1.05}h1,h2,h3,p{margin:0;font-weight:400}h1{font:500 24px/1.35 var(--serif);letter-spacing:.2em}.eyebrow{font:10px/1.6 Georgia,serif;letter-spacing:.21em;color:var(--gold);text-transform:uppercase}#tools{position:absolute;right:0;top:4px;display:flex;align-items:center;gap:10px}#tools button,.hud{border:1px solid var(--line);background:linear-gradient(135deg,#211c21bf,#211c2388);height:35px;min-width:35px;display:inline-flex;align-items:center;justify-content:center;gap:7px;box-shadow:inset 0 0 0 3px #1d15172c}#tools #catalog{padding:0 13px;font-size:13px;letter-spacing:.1em}#tools svg{width:16px;fill:none;stroke:currentColor;stroke-width:1.4}#tools button:hover,.hud:hover,.hud.active{background:#4b352ade;border-color:#e1bc80}#nav{position:absolute;left:0;bottom:0;display:flex;align-items:center;gap:11px}.nums{font:italic 23px Georgia,serif;color:var(--gold)}.nums i{font:12px Georgia;color:#e9d3b4}#nearest{margin:1px 0;font:17px var(--serif);letter-spacing:.08em}#interact{margin-left:5px;font-size:12px;padding:0 12px}.keys{font:10px Georgia;border:1px solid var(--line);min-width:16px;display:inline-block;padding:3px 4px;text-align:center;color:var(--gold)}#right{position:absolute;bottom:0;right:0;display:flex;gap:5px}#right button{font-size:12px;min-width:40px;padding:0 10px}#pace{margin-right:5px}#hint{position:absolute;left:50%;bottom:3px;transform:translateX(-50%);white-space:nowrap;font-size:11px;color:#efe1cc;letter-spacing:.09em;transition:opacity .6s}#rail{position:absolute;bottom:53px;left:0;display:flex;align-items:center;gap:5px}#rail i{width:11px;height:2px;background:#ffedbc69}#rail i.here{background:var(--gold);box-shadow:0 0 5px #825736}#rail i.seen{height:3px;background:#bd9459}#rail i.here{background:#fff0cc}#toast{position:absolute;left:50%;top:4%;transform:translateX(-50%);padding:7px 17px;border-inline:1px solid var(--line);background:linear-gradient(90deg,transparent,#0f111bd9 14%,#0f111bd9 86%,transparent);white-space:nowrap;transition:opacity .3s;font-size:12px;color:#f1d8a7}#joy{display:none;position:absolute;bottom:0;left:0;border:1px solid #e5c08c6e;width:102px;height:102px;border-radius:50%;pointer-events:auto;touch-action:none;background:radial-gradient(circle,#19192126,#2a202777);box-shadow:inset 0 0 0 6px #0b0c1a33}#joy:before,#joy:after{content:'';position:absolute;left:50%;top:14%;bottom:14%;width:1px;background:#ffe8b54a}#joy:after{transform:rotate(90deg)}#stick{position:absolute;background:#e3c18f9e;inset:33%;border-radius:50%;border:1px solid #fce4ad;box-shadow:0 2px 12px #0006}
+dialog{color:var(--milk);background:#191b21f7;border:1px solid #9d855a;padding:clamp(18px,3vw,36px);width:min(920px,94vw);max-height:91dvh;box-shadow:0 20px 80px #0009,inset 0 0 0 5px #181514,inset 0 0 0 6px #c9a76052;overscroll-behavior:contain;touch-action:pan-y}dialog::backdrop{background:#0c0b14c4}dialog *{touch-action:pan-y}.modalhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}.modalhead h2{font:24px var(--serif);letter-spacing:.1em}.dismiss{font-size:27px;color:var(--gold);width:36px;height:36px}.cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:17px 15px}.cards button{font:15px var(--serif);text-align:left}.cards button img{display:block;width:100%;aspect-ratio:3/4;margin:0 0 7px;border:1px solid var(--line);padding:4px;background:#272128}.cards button:hover img{border-color:var(--gold)}.cards i{font:italic 13px Georgia;color:var(--gold);margin-right:9px}.tip{font-size:12px;color:#c1b69b;margin-top:17px}#guide{max-width:540px}#guide p{margin:14px 0;line-height:1.85;font-size:14px;color:#e4d7be}#guide strong{font-weight:400;color:var(--gold);margin-right:10px}.row{display:flex;align-items:center;justify-content:space-between;gap:12px}#focus{position:absolute;bottom:4.2%;left:50%;transform:translateX(-50%);white-space:nowrap;text-align:center;display:flex;gap:8px;align-items:center;padding:5px;background:#14161acd;border:1px solid var(--line);box-shadow:0 0 28px #0006}#focus button{font-size:13px;min-height:36px;padding:4px 12px}#focus span{font:16px var(--serif);color:var(--gold)}#focus #exitLook{background:#e1ba80;color:#2d1c1a;text-shadow:none}#viewprint{width:fit-content;padding:14px 18px;max-height:97dvh}#viewprint img{display:block;height:auto;max-width:85vw;max-height:79dvh;margin:0 auto}#viewprint .row{margin-top:8px}#viewprint button{padding:6px 8px}#boot{position:absolute;inset:0;background:#17171e;display:grid;place-content:center;text-align:center;z-index:3}#boot p{font-size:13px;color:var(--gold);margin-top:16px}#boot button{margin:20px auto}#fallback{display:none}#boot.fault #fallback{display:block}[hidden],body.inspecting #nav,body.inspecting #rail,body.inspecting #hint,body.inspecting #right,body.inspecting #joy,body.inspecting #tools,body.inspecting #title{display:none!important}
+@media(pointer:coarse),(max-width:860px){#joy{display:block}#hint,.keys{display:none}#interface{inset:max(14px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}#title{gap:6px}h1{font-size:19px}#crest{width:29px;height:39px}.eyebrow{font-size:8px}#tools{top:0;gap:6px}#nav{top:63px;bottom:auto}#rail{top:54px;bottom:auto}#toast{top:23%}#right{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}#right button{height:40px;padding:0 7px}#right #pace{grid-column:3;margin:0}#leftLook{grid-column:1}#nearest{font-size:15px}#interact{height:32px}.nums{font-size:20px}.cards{gap:11px}.cards button{font-size:13px}#focus{bottom:2%;gap:3px}#focus button{padding:3px 8px;font-size:12px}#focus span{font-size:14px}}
+@media(max-width:610px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}#tools #catalog{font-size:12px;padding:0 9px}#tools #catalog svg{display:none}#tools button{min-width:32px;height:32px}#rail i{width:9px}#joy{width:94px;height:94px}#nav{gap:4px}#interact{margin:0 0 0 5px;padding:0 7px}#tools #full{display:none}#focus span{max-width:78px;white-space:normal}#focus{width:max-content;max-width:96vw}#focus button{padding:3px 6px}#right button{min-width:39px}#right{gap:4px}}@media(max-height:490px){#nav{top:58px}#rail{top:48px}#joy{height:84px;width:84px}.cards img{max-height:145px;object-fit:contain}#focus{bottom:1.5%}#focus button{min-height:28px}}
+#tools #lantern[aria-pressed="true"]{color:#f4d49a;border-color:#be975f;background:linear-gradient(135deg,#5a442dc9,#282022a8)}#tools #lantern svg{height:21px;width:21px}
+@media(max-width:610px),(pointer:coarse){#tools #lock{display:none}}@media(max-width:345px){#tools{gap:3px}#tools button{min-width:28px}#crest{display:none}}
+/* The half-title of the photographic album, printed on the same paper as the book. */
+#boot{--press-stock:#e9e2d0;--press-field:#f4efdf;--press-ink:#273e33;--press-brass:#957541;--press-rule:#b5a489;--press-soft:#665f4c;--press-speck:#826d5121;--press-fiber:#584d4110;--press-shadow:#5b4d3915;
+ position:absolute;inset:0;z-index:3;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);place-content:stretch;place-items:center;overflow:auto;overscroll-behavior:contain;text-align:center;font-family:var(--serif);color:var(--press-ink);background-color:var(--press-stock);
+ background-image:radial-gradient(ellipse at 45% 32%,var(--press-field),transparent 65%),radial-gradient(var(--press-speck) .45px,transparent .75px),repeating-linear-gradient(108deg,transparent 0 7px,var(--press-fiber) 7.5px,transparent 8.5px 50px);
+ background-size:100% 100%,4px 5px,119px 101px;padding:max(13px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(13px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}
+@media(prefers-color-scheme:dark){html:not([data-gallery-theme=day]) #boot{--press-stock:#172822;--press-field:#23352d;--press-ink:#ebe0c7;--press-brass:#cbab70;--press-rule:#766c50;--press-soft:#c7baa0;--press-speck:#f3e7bc13;--press-fiber:#f3dca006;--press-shadow:#0003}}
+html[data-gallery-theme=night] #boot{--press-stock:#172822;--press-field:#23352d;--press-ink:#ebe0c7;--press-brass:#cbab70;--press-rule:#766c50;--press-soft:#c7baa0;--press-speck:#f3e7bc13;--press-fiber:#f3dca006;--press-shadow:#0003}
+.press-sheet{position:relative;width:min(100%,730px);height:min(100%,530px);min-height:0;display:grid;grid-template-rows:auto 1fr auto;border:1px solid var(--press-rule);padding:clamp(9px,2.3vh,23px) clamp(12px,3.7vw,43px);box-shadow:0 4px 23px var(--press-shadow);background-color:transparent}
+.press-sheet:before,.press-sheet:after{content:"";position:absolute;pointer-events:none;width:21px;height:21px;border:1px solid var(--press-brass)}
+.press-sheet:before{top:4px;left:4px;border-right:0;border-bottom:0}.press-sheet:after{bottom:4px;right:4px;border-left:0;border-top:0}
+.press-run{display:flex;align-items:center;justify-content:space-between;gap:12px;color:var(--press-soft);font:10px/1.3 Georgia,serif;letter-spacing:.14em;text-transform:uppercase}
+.press-run .imprint{font:11px/1.3 var(--serif);letter-spacing:.14em}.press-run svg{width:29px;height:13px;fill:none;stroke:var(--press-brass);stroke-width:1.1}
+.press-core{align-self:center;justify-self:center;display:grid;justify-items:center;gap:0;width:min(100%,430px);padding-block:clamp(4px,1.4vh,11px)}
+.press-emblem{width:auto;height:clamp(62px,21vh,144px);max-width:40vw;display:block;overflow:visible;color:var(--press-ink);margin:0 0 1px}
+.press-emblem .engrave{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}.press-emblem .gold{color:var(--press-brass)}.press-emblem .paper{fill:var(--press-field)}
+#boot .press-title{font:500 clamp(27px,5.5vw,41px)/1.3 var(--serif);letter-spacing:.18em;text-indent:.18em;color:var(--press-ink);margin:0}
+.press-english{font:italic clamp(11px,2.4vw,15px)/1.6 Georgia,serif;letter-spacing:.06em;color:var(--press-soft)}
+.press-dash{display:flex;align-items:center;gap:6px;color:var(--press-brass);margin:clamp(6px,1.8vh,15px) 0 5px}.press-dash:before,.press-dash:after{content:"";width:27px;height:1px;background:var(--press-rule)}.press-dash i{width:4px;height:4px;transform:rotate(45deg);background:var(--press-brass)}
+#boot #status,#boot .press-nojs{color:var(--press-soft);font:13px/1.6 system-ui,sans-serif;letter-spacing:.045em;margin:0;max-width:32ch;text-wrap:balance}
+#boot #fallback{display:none;min-height:42px;padding:0 18px;margin:12px 0 0;border:1px solid var(--press-ink);border-radius:0;background:var(--press-ink);color:var(--press-field);box-shadow:none;font:13px/1.2 var(--serif);letter-spacing:.08em}
+#boot.fault #fallback{display:inline-flex}#boot #fallback:hover{background:transparent;color:var(--press-ink)}#boot #fallback:focus-visible{outline:2px solid var(--press-ink);outline-offset:4px}
+.press-foot{display:flex;justify-content:center;align-items:center;gap:8px;color:var(--press-soft);font:10px/1.2 Georgia,serif;letter-spacing:.14em}.press-foot:before,.press-foot:after{content:"";width:15px;height:1px;background:var(--press-rule)}#boot.fault .press-foot{visibility:hidden}
+@media(max-width:340px){.press-run{font-size:9px;letter-spacing:.07em}.press-run .imprint{font-size:10px}.press-sheet{padding-inline:12px}}
+@media(max-height:340px) and (min-width:420px){.press-core{grid-template-columns:auto auto;grid-template-rows:auto auto auto auto;column-gap:16px;align-items:center;justify-content:center}.press-emblem{grid-column:1;grid-row:1 / span 5;height:85px}.press-title,.press-english,.press-dash,#boot #status,#boot #fallback{grid-column:2}.press-dash{margin:2px 0}.press-core{padding-block:2px}#boot.fault #fallback{margin-top:5px}}
+@media(max-height:300px){.press-foot{display:none}.press-sheet{grid-template-rows:auto 1fr}.press-emblem{height:53px}.press-dash{margin:1px 0}.press-core{padding-block:2px}#boot.fault #fallback{margin-top:4px}}
+@media(prefers-reduced-motion:reduce){#boot,#boot *{transition:none!important;animation:none!important}}
+@media(forced-colors:active){#boot{background:Canvas;color:CanvasText}.press-sheet{border-color:CanvasText}.press-emblem{color:CanvasText}.press-sheet:before,.press-sheet:after{border-color:CanvasText}#boot #fallback{border-color:ButtonText}}
+
+@@PORTALCSS@@</style></head><body>
+<canvas id="world" inert aria-busy="true" tabindex="0" aria-label="可漫游的 3D 展廊。WASD 或方向键行走，同方向连按两次并按住奔跑，G 提灯，F 进入目的地，H 查看帮助。"></canvas><div id="veil"></div>
+<div id="interface" inert>
+<div id="title"><svg id="crest" viewBox="0 0 40 54"><path d="M20 1 37 15v22L20 52 3 37V15Z M20 5 33 17v18L20 47 7 35V17Z M20 11v31M8 26h24M20 15l3 8 7 3-7 3-3 8-3-8-7-3 7-3Z"/><circle cx="20" cy="26" r="3" fill="#efcc90"/></svg><div><h1>暮钟回廊</h1><p class="eyebrow">The Vesper Gallery</p></div></div>
+<div id="tools"><button id="lantern" aria-label="提灯" aria-pressed="true" title="收起提灯 · G"><svg viewBox="0 0 24 26" aria-hidden="true"><path d="M9 7V5.3a3 3 0 0 1 6 0V7m-7 5 1.6 9h4.8l1.6-9M7 12l1.5-3.2h7L17 12Zm2.5 9H15l.9 2H8.4z"/><path d="M12 14q-3.5 4 0 5 2.4-.5 0-5z" fill="currentColor" stroke-width=".5"/></svg></button><button id="portrait" aria-label="查看人物全身" aria-pressed="false" title="全身像 / 返回 · C"><svg viewBox="0 0 22 22"><circle cx="11" cy="7" r="4"/><path d="M3 20v-2c0-8 16-8 16 0v2Z"/></svg></button><button id="lock" title="锁定鼠标 · L" aria-pressed="false">锁鼠</button><button id="catalog"><svg viewBox="0 0 20 20"><path d="M2 3h6v6H2ZM12 3h6v6h-6ZM2 12h6v6H2ZM12 12h6v6h-6Z"/></svg>画册</button><button id="help" aria-label="操作说明">?</button><button id="full" aria-label="切换全屏"><svg viewBox="0 0 20 20"><path d="M3 8V3h5M12 3h5v5M17 12v5h-5M8 17H3v-5"/></svg></button></div>
+<div id="rail"></div><div id="nav"><span class="nums" id="count"></span><div id="nearest"></div><button class="hud" id="interact"><span class="keys">F</span>进入</button></div>
+<div id="hint">鼠标上下看画　·　双击方向键奔跑　·　G 提灯</div>
+<div id="joy" aria-label="移动摇杆"><div id="stick"></div></div><div id="right"><button class="hud" id="pace" aria-pressed="false">跑步</button><button class="hud" id="leftLook" aria-label="向左看">↶ 左</button><button class="hud" id="centerLook">回正</button><button class="hud" id="rightLook" aria-label="向右看">右 ↷</button></div>
+<div id="toast" role="status" style="opacity:0"></div>
+<div id="focus" hidden><button id="prev" aria-label="上一幅">←</button><span id="work"></span><button id="next" aria-label="下一幅">→</button><button id="enterArt">进入</button><button id="source">原海报 ↗</button><button id="exitLook">回到展廊</button></div>
+</div>
+<div id="boot" role="region" aria-labelledby="press-title" data-stage="index">
+ <div class="press-sheet">
+  <div class="press-run" aria-hidden="true"><span class="imprint">陈沐 · 旅行摄影</span><svg viewBox="0 0 30 14"><path d="M1 7h8l6-4 6 4h8M9 7l6 4 6-4m-6-6v12"/></svg><span>Frontispiece</span></div>
+  <div class="press-core">
+   <svg class="press-emblem" viewBox="0 0 176 150" aria-hidden="true" focusable="false">
+    <defs><pattern id="presshatch" patternUnits="userSpaceOnUse" width="3.7" height="3.7" patternTransform="rotate(23)"><path d="M.5 0v3.7" stroke="currentColor" stroke-width=".55"/></pattern></defs>
+    <g class="engrave gold" stroke-width=".72"><path d="M19 74h12m-8-4 5 1m-6 8 6-1m116-4h12m-10-4 5-1m-4 9 5 1M33 49l11 5m-8-10 4 3m94 7 10-6m-4-5-5 4M52 32l6 9m-1-14 3 7m58 8 6-10m-1-5-3 7"/>
+     <path d="M37 138c12-1 21 1 29 0m47 1c11-1 20 0 27-1m-83 4c22 1 54 1 70-1M61 135l-13 1m76-1 12 1"/></g>
+    <g class="engrave" stroke-width="1.14">
+     <path d="M62 64c-.3-14 0-27 6-38 5-11 12-16 22-16 16 1 26 20 23 50l-2 9m-45-4c-1-12 0-25 4-36 5-10 12-16 20-16 14 1 23 18 20 46l-1 8"/>
+     <path class="paper" d="M59 60c2-5 8-9 18-11l3-4 2-10 5-3 6 3 2 10 4 4c9 1 16 5 19 11l-3 4-22 2-29-2Z"/>
+     <path fill="url(#presshatch)" d="M89 33l4 3 2 9 4 4 9 3 5 4-17-4-6-5-1-14Zm-28 26 15 2 17 1 22-3-2 5-22 2-27-2Z" stroke-width=".65"/>
+     <path d="M80 44q7 3 15 0m-19 6q12 5 24-1m-34 11q24 5 47-1M78 54l5 .8m2-.5h6m2 .1 6-.4M83 38l.7 5m3-6v6m3-6 .8 6"/>
+     <path class="paper" d="M66 66q21 4 43-.1l2 8c1 7 2 18-.2 24-1 7-5 12-13 15H78c-9-4-13-9-15-16-2-8-1-18 3-31Z"/>
+     <path d="M68 69q-6 22 .3 30m3-26c-2 7-3 13-2 18m37-21c2 10 3 19 0 27m-5-21 1 6M66 98q4 8 11 11m29-10-5 7"/>
+     <path fill="url(#presshatch)" d="M64 71c-4 16-4 30 9 39l4 1-6-9-3-13 .6-13Zm43 1 2 17-3 15 4-6 2-12-2-14Z" stroke-width=".45"/>
+     <path d="M80 104q8 3 16-.4l3 4-3 5H81l-4-4 3-5Z M81 110q8 2 15-.2"/>
+     <path class="gold" fill="currentColor" stroke-width=".55" d="M88 103c-8-3-4-8-2-11 2-3 2-7 1-10 5 5 8 9 7 14-1 4-3 6-6 7Z"/>
+     <path class="paper" stroke="none" d="M88 99q-2-3 .1-6 2 3 1 5Z"/>
+     <path d="M57 62c-.9 12-.2 33 5 45l8 8 3-1-5-8c-5-11-7-26-7-41m56-2c4 18 1 35-4 44l-8 8-3-1 5-9c5-8 7-26 7-39"/>
+     <path class="paper" d="M68 115q19 4 37-.5l4 3 1 5-6 2 7 4 2 5q-23 5-49 0l2-5 8-4-7-2 1-7Z"/>
+     <path fill="url(#presshatch)" d="M90 119l16-2 3 2 .3 4-12 2 9 3 5 4-22 3-3-2 13-3-9-5 1-6Z" stroke-width=".65"/>
+     <path d="M69 120q17 3 39-.6m-32 4q13 2 26-.1m-31 7q19 2 36-.8M72 117l2 2m2-2 2 2m2-2 2 2m4-1 1.3 2"/>
+     <circle cx="59.3" cy="62.6" r="2.6"/><circle cx="116.3" cy="62.5" r="2.5"/>
+    </g>
+   </svg>
+   <h2 id="press-title" class="press-title">暮钟回廊</h2><span class="press-english" lang="en">The Vesper Gallery</span>
+   <div class="press-dash" aria-hidden="true"><i></i></div><p id="status" role="status" aria-live="polite" aria-atomic="true">正在读取海报目录</p>
+   <button id="fallback" class="hud" type="button">打开十幅原海报</button><noscript><p class="press-nojs">请启用 JavaScript 查看展览。</p></noscript>
+  </div><div class="press-foot" aria-hidden="true"><span id="press-folio">PLATES &nbsp; I — X</span></div>
+ </div>
+</div>
+<dialog id="list" aria-label="画册"><div class="modalhead"><div><p class="eyebrow">Archive / 01 — 10</p><h2>旅行海报</h2></div><button class="dismiss" aria-label="关闭画册">×</button></div><div class="cards"></div><p class="tip">选择海报进入对应目的地，按 V 可在展廊正面看画。</p></dialog>
+<dialog id="guide" aria-label="操作说明"><div class="modalhead"><h2>如何逛展</h2><button class="dismiss" aria-label="关闭操作说明">×</button></div><p><strong>移动</strong>WASD 或方向键行走。同一方向轻点一次，随即再按住即可奔跑，松开即停。也可按住 Shift，或点「跑步」切换。手机摇杆向同一方向快拨两次，第二次保持即可奔跑。移动方向跟随镜头。普通模式也可点地面行走。</p><p><strong>看四周</strong>电脑左右移动鼠标转身，上移抬头，下移低头，无需按住。停下鼠标，视角就会保持，可以瞄准高处的画。光标停在左右边缘中段会连续转身，移回中央停止。手机在画面上滑动即可环视。I / K 或 PageUp / PageDown 也可抬头、低头。Q / E 看侧墙，空格回正。L 锁定鼠标，Esc 释放。C 查看摄影师全身，再按一次返回。</p><p><strong>提灯</strong>按 G 或点右上角的提灯图标，可以举灯、收灯。</p><p><strong>看海报</strong>点击墙上海报或按 F 进入目的地。左右翻页，Esc 返回。按 V 保留原展框近看，方向键换画。</p><p class="tip">如画面卡顿，按 P 切换轻量画质。按 H 随时打开说明。</p></dialog>
+<dialog id="viewprint" aria-label="查看原海报"><img id="fullprint" alt=""><div class="row"><button id="before">←</button><span id="caption"></span><button id="after">→</button><button class="dismiss" aria-label="关闭原海报">×</button></div></dialog>
+<script>const plates=@@PLATES@@, $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];let failed=false,peek=0;
+// Boot state follows real work. The disabled gallery beneath the title page
+// cannot steal the keyboard; entering the rendered scene has no transition.
+const loadingCopy={index:'正在读取海报目录',scene:'正在构建三维回廊',plates:'正在准备展览海报',drawing:'正在绘制回廊首帧',fault:'未能显示三维回廊。你仍可翻看十幅原海报。'};
+function bootStage(stage){
+ const b=$('#boot');if(b.classList.contains('fault')&&stage!=='fault')return;
+ b.dataset.stage=stage;$('#status').textContent=loadingCopy[stage];
+}
+function bootAvailability(available){
+ $('#interface').inert=!available;$('#world').inert=!available;
+ $('#world').setAttribute('aria-busy',available?'false':'true');
+}
+function openGallery(){
+ const b=$('#boot');b.classList.remove('fault');b.dataset.stage='ready';b.hidden=true;
+ bootAvailability(true);
+}
+function fail(){
+ failed=true;const b=$('#boot'),active=document.activeElement,wasInside=active===$('#world')||$('#interface').contains(active);
+ b.hidden=false;b.classList.add('fault');bootStage('fault');bootAvailability(false);$('#world').setAttribute('aria-busy','false');
+ $('.tip').textContent='选择一幅海报查看原图。';
+ if(wasInside&&!document.querySelector('dialog[open]'))$('#fallback').focus({preventScroll:true});
+}
+// There is no minimum dwell time. In a visible window, give the title leaf a
+// paint opportunity before the synchronous WebGL build. MessageChannel resumes
+// on the next available task. Hidden documents may start without waiting for rAF.
+function beginRoom(){
+ const source=document.getElementById('press-program'),script=document.createElement('script');
+ script.text=source.textContent;source.replaceWith(script);
+}
+function scheduleRoom(){
+ bootStage('scene');
+ if(document.hidden||typeof requestAnimationFrame!=='function'){beginRoom();return}
+ const channel=new MessageChannel();let posted=false,frame=0;
+ const enqueue=()=>{if(posted)return;posted=true;cancelAnimationFrame(frame);document.removeEventListener('visibilitychange',visibility);channel.port2.postMessage(0)};
+ const visibility=()=>{if(document.hidden)enqueue()};
+ channel.port1.onmessage=()=>{channel.port1.close();channel.port2.close();beginRoom()};
+ document.addEventListener('visibilitychange',visibility);frame=requestAnimationFrame(enqueue);
+}
+
+function original(i){peek=(i+10)%10;let p=plates[peek];$('#fullprint').src=p.src;$('#fullprint').alt=p.name;$('#caption').textContent=(peek+1)+' / 10　'+p.name;if(!$('#viewprint').open)$('#viewprint').showModal()}
+$('#fallback').onclick=()=>$('#list').showModal();$('#before').onclick=()=>original(peek-1);$('#after').onclick=()=>original(peek+1);
+for(let [i,p] of plates.entries()){let b=document.createElement('button');b.innerHTML='<img alt="" src="'+p.src+'"><i>'+String(i+1).padStart(2,'0')+'</i>'+p.name;b.onclick=()=>{if(failed){original(i);return}$('#list').close();visit(i)};$('.cards').append(b);$('#rail').append(document.createElement('i'))}
+all('dialog').forEach(d=>{d.querySelector('.dismiss').onclick=()=>d.close();d.addEventListener('click',e=>{if(e.target===d){let r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()}})});
+window.addEventListener('error',e=>{if(!$('#boot').hidden)fail()});</script><script>@@LIB@@</script><script type="application/json" id="books">@@ALBUMS@@</script>@@PORTAL@@<script id="press-program" type="text/plain">@@CODE@@</script><script>scheduleRoom()</script></body></html>

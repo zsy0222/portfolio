@@ -12,7 +12,12 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // These classic-script fragments are built and tested as a separate standalone app.
+    "portfolio-source/starlit/gallery/**",
+    "portfolio-source/starlit/sound/**",
+    "public/editions/starlit/**",
   ]),
 ]);
 
 export default eslintConfig;
+

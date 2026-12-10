@@ -1,0 +1,20 @@
+"""Small, self-contained title page while the original site shell is booting."""
+STYLE='''<style id="cm-opening-type">
+#cm-site-opening{--paper:#ede7d8;--ink:#25382f;--rule:#9c8351;--muted:#655c49;position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;box-sizing:border-box;padding:24px;isolation:isolate;color:var(--ink);background:radial-gradient(ellipse at 52% 33%,#fcf7eaaa,transparent 63%),var(--paper);text-align:center;font-family:Georgia,"Songti SC","Noto Serif CJK SC",serif}
+#cm-site-opening[data-mode=dark]{--paper:#242820;--ink:#eee6d4;--rule:#c4a26a;--muted:#c0b69b;background:radial-gradient(ellipse at 48% 33%,#423c2d99,transparent 65%),var(--paper)}
+#cm-site-opening::after{content:"";pointer-events:none;position:absolute;inset:clamp(10px,2vw,25px);border:1px solid color-mix(in srgb,var(--rule) 45%,transparent);outline:1px solid color-mix(in srgb,var(--rule) 20%,transparent);outline-offset:-5px}
+.cm-open-sign{width:min(92%,400px);margin:auto;position:relative}.cm-open-sign svg{display:block;width:clamp(108px,17vw,164px);margin:0 auto 10px;fill:none;stroke:currentColor;stroke-width:1.1;stroke-linejoin:round;stroke-linecap:round}.cm-open-sign .crease{stroke:var(--rule)}.cm-open-sign .grain{stroke-width:.7;opacity:.55}.cm-open-sign small,.cm-open-sign .opening-legend{display:block;font:500 11px/1.5 system-ui,sans-serif;letter-spacing:.22em;color:var(--muted);text-transform:uppercase}.cm-open-sign strong{display:block;margin:6px 0 7px;font:500 clamp(30px,6vw,57px)/1.2 Georgia,"Songti SC",serif;letter-spacing:.105em}.cm-open-sign .opening-legend{letter-spacing:.11em;font-size:13px}.cm-open-sign .crease{stroke-dasharray:190;stroke-dashoffset:0;animation:cm-fold-in .95s ease-out both}@keyframes cm-fold-in{from{stroke-dashoffset:190}to{stroke-dashoffset:0}}@media(prefers-reduced-motion:reduce){.cm-open-sign .crease{animation:none}}@media(max-height:370px){.cm-open-sign svg{width:80px;margin-bottom:2px}.cm-open-sign strong{font-size:27px}.cm-open-sign small{font-size:10px}}
+</style>'''
+LEAF='''<div id="cm-site-opening" role="status" aria-live="polite" aria-label="正在打开陈沐作品集"><div class="cm-open-sign">
+<svg viewBox="0 0 176 100" aria-hidden="true"><path class="grain" d="M17 80c21-3 43-2 69 5 23-6 48-9 73-7M27 82c20-1 36 1 51 4m20-.5c18-4 34-5 48-6M23 85h15m92-2h19"/><path d="m11 67 62-17 16 12 15-12 61 13-11 10-58 8-7 4-10-4-58-5z"/><path d="m19 71 57-12 13 8 14-9 55 9M20 74l57-11 12 8 14-9 52 8m-70 9 4 2 6-3"/><path class="crease" d="M17 59l55-25 17 23 15-20 54 16-7 15-52 4-10 8-12-8-53-4z"/><path d="m72 34 6 33 11 13 15-43M24 64l47-19m-41 21 40-14m35 1 41 10m-39-6 34 8"/><path class="grain" d="m74 42 3 16m25-10-2 14m27-37 11-5m-9 10 6-1M34 29l12 6m-7-11 5 5"/><g class="crease"><path d="m88 7 2.6 9.6L100 20l-9.4 2.9L88 32l-2.9-9.1L76 20l9.1-3.4z"/><path d="M87.9 13v14M80 20h16"/></g></svg>
+<small>Portfolio &nbsp;·&nbsp; Collected Works</small><strong>CHENMU</strong><span class="opening-legend">正在翻开作品集</span>
+</div></div><noscript><style>#cm-site-opening{display:none}</style><p>请启用 JavaScript 以打开互动作品集。</p></noscript>
+<script>(()=>{const sheet=document.getElementById('cm-site-opening');try{const theme=localStorage.getItem('theme');sheet.dataset.mode=theme==='light'?'light':'dark'}catch{sheet.dataset.mode='dark'}
+let root,w;function done(){if(!root||!root.querySelector('.studio-header')||!root.querySelector('main'))return false;w?.disconnect();sheet.remove();return true}
+function watchRoot(){root=document.getElementById('root');if(!root)return;w?.disconnect();if(done())return;w=new MutationObserver(done);w.observe(root,{childList:true,subtree:true})}
+w=new MutationObserver(watchRoot);w.observe(document.body,{childList:true});watchRoot();
+addEventListener('error',()=>{if(sheet.isConnected)sheet.querySelector('.opening-legend').textContent='如未能打开，请重新载入此文件。'},{once:true})
+})();</script>'''
+def apply(page):
+ assert b'cm-opening-type' not in page and page.count(b'<body>')==1
+ return page.replace(b'</head>',STYLE.encode()+b'</head>',1).replace(b'<body>',b'<body>'+LEAF.encode(),1)

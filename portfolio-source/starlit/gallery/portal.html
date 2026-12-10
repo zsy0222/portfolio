@@ -1,0 +1,53 @@
+<div id="reticle" hidden></div><div id="aimName" hidden></div>
+<dialog id="trip" aria-labelledby="place">
+  <div class="bindery">
+    <header class="bookBar">
+      <div class="bookImprint"><span class="pressMark" aria-hidden="true"><i></i></span><div class="spreadTitle"><small>TRAVEL ARCHIVE <span aria-hidden="true">/</span> VOL. <b id="volMark">01</b></small><div class="atlasTitle"><h2 id="place">旅行影像志</h2><i id="enName"></i></div></div></div>
+      <label class="numplate destinationSwitch"><span>换卷</span><b id="folioID"></b><span aria-hidden="true">⌄</span><select id="changeBook" aria-label="切换目的地"></select></label>
+      <div class="utility">
+        <button id="thumbnails" aria-expanded="false" aria-controls="film">底片</button>
+        <button id="zoom" aria-haspopup="dialog">全幅看图</button>
+        <button id="closeTrip">← 返回回廊</button>
+      </div>
+    </header>
+    <div class="bookCradle">
+      <div class="folio" aria-label="左右等幅书页">
+        <section class="verso" aria-label="左页">
+          <div class="leafKicker"><span>旅行影像志 <b class="kickerEnglish">FIELD NOTES</b></span><small id="leftPlateMark">PLATE</small></div>
+          <div class="photoDeck"><div class="picStage">
+            <button type="button" class="printSeat" id="leftPhoto" aria-label="放大左页实拍照片" aria-haspopup="dialog"><i></i><i></i><i></i><i></i><img id="leftImage" alt="" draggable="false"></button>
+            <div class="leafBlank" id="leftEmpty" hidden><span class="blindRule" aria-hidden="true">✧</span><small>图版装订中</small></div>
+          </div></div>
+          <div class="coverStage">
+            <div class="paperInlay" aria-hidden="true"></div>
+            <div class="popMount">
+               <i class="popBrace" aria-hidden="true"></i>
+               <button id="mini" title="查看目的地封面" aria-label="查看目的地封面"><img id="coverArt" alt="目的地封面" draggable="false"><i></i><i></i><i></i><i></i></button>
+               <i class="popHinge" aria-hidden="true"></i>
+            </div>
+          </div>
+          <div class="leafFoot versoFoot"><strong class="leafNumber" id="leftCounter"></strong><span class="leafCaption" id="leftCaption"></span></div>
+        </section>
+        <section class="recto" aria-label="右页">
+          <div class="leafKicker"><span id="leafKind">实拍图版</span><small id="plateMark">PLATE</small></div>
+          <div class="photoDeck"><div class="picStage">
+            <button type="button" class="printSeat" id="rightPhoto" aria-label="放大右页实拍照片" aria-haspopup="dialog"><i></i><i></i><i></i><i></i><img id="plateImage" alt="" draggable="false"></button>
+            <div class="leafBlank" id="rightEmpty" hidden><span class="blindRule" aria-hidden="true">✧</span><small>本卷完</small></div>
+          </div></div>
+          <div class="leafFoot rectoFoot"><span class="leafCaption" id="plateCaption"></span><strong class="leafNumber" id="counter"></strong></div>
+        </section>
+        <div class="gutterSilk" aria-hidden="true"></div>
+      </div>
+    </div>
+    <footer class="bookTools">
+      <div class="tabs" aria-label="图版类型"><button data-kind="photos">实拍</button><button data-kind="ticket">票根</button><button data-kind="poster">海报</button></div>
+      <div class="pagination"><button class="turn" id="prevFrame" aria-label="上一组书页">←</button><span id="turnStatus"></span><button class="turn" id="nextFrame" aria-label="下一组书页">→</button></div>
+    </footer>
+    <div id="film" aria-label="底片索引"></div><div id="legend" class="a11y" aria-live="polite"></div>
+  </div>
+</dialog>
+<dialog id="paperLightbox" aria-label="全幅图版">
+  <div class="loupeHead"><span id="loupeTitle"></span><button id="loupeZoom" aria-pressed="false">放大细看</button><button id="closeZoom">返回书册</button></div>
+  <div class="loupeStage"><img id="loupeImage" alt="" draggable="false"></div>
+  <div class="loupeFoot"><button id="loupePrev" aria-label="上一张图版">←</button><span id="loupeCounter"></span><button id="loupeNext" aria-label="下一张图版">→</button></div>
+</dialog>

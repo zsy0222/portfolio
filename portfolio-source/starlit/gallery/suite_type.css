@@ -1,0 +1,244 @@
+/* @part tokens */
+:root {
+  --cm-sans:"DM Sans","PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Chenmu Songti",Arial,sans-serif;
+  --cm-roman:"Playroom Roman","Chenmu Songti","Songti SC",STSong,Georgia,"Times New Roman",serif;
+  --cm-reading:"DM Sans","Chenmu Songti","Songti SC",STSong,Georgia,serif;
+  --cm-paper:#f4f1e8; --cm-stock:#faf7ed; --cm-ink:#25352e; --cm-text:#39473e; --cm-muted:#576458;
+  --cm-green:#345847; --cm-copper:#815335; --cm-rule:#c5c7b8; --cm-wash:#e5e8dc; --cm-on-green:#fff9ec;
+  --cm-gutter:clamp(24px,5.2vw,76px);
+  --cm-body-size:clamp(16px,1.05vw + 3px,19px);
+  --cm-label-size:clamp(11px,.75vw + 2px,13px);
+}
+:root.dark,:root[data-theme="dark"] {
+  --cm-paper:#201f1a; --cm-stock:#2c2d25; --cm-ink:#f1eadd; --cm-text:#dddccf; --cm-muted:#b6b9a9;
+  --cm-green:#a7c0a5; --cm-copper:#d0aa80; --cm-rule:#54594a; --cm-wash:#353c30; --cm-on-green:#202a21;
+}
+
+/* @part shell */
+/* The shell supplies paper and ink to standard site panels. Page-specific engravings
+   still declare their own local colours, and no image or canvas is recoloured. */
+:root body {background-color:var(--cm-paper)}
+:root .site-shell {
+  --theme-base:var(--cm-paper);--theme-card:var(--cm-stock);--theme-ink:var(--cm-ink);--theme-body:var(--cm-text);
+  --theme-lead:var(--cm-text);--theme-muted:var(--cm-muted);--theme-accent:var(--cm-copper);--theme-line:var(--cm-rule);
+  --color-bg:var(--cm-paper);--color-card:var(--cm-stock);--color-ink:var(--cm-ink);--color-body:var(--cm-text);
+  --color-lead:var(--cm-text);--color-muted:var(--cm-muted);--color-accent:var(--cm-copper);--color-line:var(--cm-rule);
+  background-color:var(--cm-paper);
+}
+/* Preserve the original header dimensions, control sizes and brand wordmark. */
+:root .site-shell > :is(.studio-header,.navigation-dialog) {
+  --color-bg:var(--cm-paper); --theme-base:var(--cm-paper); --color-ink:var(--cm-ink);
+  --color-body:var(--cm-text); --color-lead:var(--cm-text); --color-muted:var(--cm-muted);
+  --color-accent:var(--cm-copper); --theme-accent:var(--cm-copper);
+  --color-line:var(--cm-rule); --theme-line:var(--cm-rule); --color-card:var(--cm-stock);
+  background-color:var(--cm-paper); border-color:var(--cm-rule);
+}
+.studio-header .desktop-navigation a,.navigation-dialog nav a {font-family:var(--cm-sans)}
+:root .studio-header .desktop-navigation a[aria-current="page"] {color:var(--cm-green)}
+:root .studio-header .desktop-navigation a::after {background-color:var(--cm-copper)}
+/* A footer is emitted by the individual React route and is normally under main.
+   Remove both the full-panel gradient and the pointer-following pseudo-element. */
+:root .site-shell footer.studio-footer {
+  --theme-body:var(--cm-text);--theme-muted:var(--cm-muted);--theme-ink:var(--cm-ink);
+  --theme-line:var(--cm-rule);--theme-accent:var(--cm-copper);--color-ink:var(--cm-ink);
+  color:var(--cm-text);background:var(--cm-stock);border-color:var(--cm-rule);box-shadow:none;
+}
+:root .site-shell footer.studio-footer::before {
+  content:none;background:none;box-shadow:none;pointer-events:none;
+}
+:root .site-shell .studio-footer .footer-title {
+  color:var(--cm-green);background:var(--cm-stock);
+  font-family:var(--cm-roman);font-weight:400;
+  -webkit-text-fill-color:currentColor;background-clip:border-box;text-shadow:none;
+}
+:root .site-shell .studio-footer .footer-title em {
+  color:var(--cm-copper);background:none;background-clip:border-box;
+  -webkit-text-fill-color:currentColor;font-family:var(--cm-roman);
+}
+:root .site-shell .studio-footer .footer-title:is(:hover,:focus-visible) {
+  background:var(--cm-wash);color:var(--cm-ink);
+  text-decoration:underline;text-decoration-color:var(--cm-copper);text-decoration-thickness:1px;text-underline-offset:.13em;
+}
+:root .site-shell .studio-footer .footer-title:is(:hover,:focus-visible) em {
+  color:var(--cm-copper);background:none;-webkit-text-fill-color:currentColor;
+}
+:root .site-shell .studio-footer :is(.section-label,.footer-bottom,.footer-availability) {
+  font-family:var(--cm-sans);font-size:var(--cm-label-size);line-height:1.5;color:var(--cm-muted);
+}
+:root .site-shell .studio-footer .footer-bottom :is(a,button) {color:var(--cm-green);background:none}
+:root .site-shell .studio-footer .footer-bottom :is(a,button):is(:hover,:focus-visible) {
+  color:var(--cm-ink);background:var(--cm-wash);text-decoration:underline;text-underline-offset:.18em;
+}
+:root .site-shell .studio-footer :is(a,button):focus-visible,
+:root .site-shell .navigation-dialog-foot a[href^="mailto:"]:focus-visible {
+  outline:2px solid var(--cm-copper);outline-offset:4px;
+}
+:root .site-shell .navigation-dialog-foot a[href^="mailto:"] {color:var(--cm-green);background:none}
+:root .site-shell .navigation-dialog-foot a[href^="mailto:"]:is(:hover,:focus-visible) {color:var(--cm-ink);background:var(--cm-wash)}
+@media(forced-colors:active) {
+  :root .site-shell footer.studio-footer,:root .site-shell footer.studio-footer .footer-title {color:CanvasText;background:Canvas}
+  :root .site-shell footer.studio-footer .footer-title em {color:LinkText}
+}
+/* The catalogue and the journal take their colours from editorial tokens. The three
+   separately commissioned engravings keep their own pigment and figure lettering. */
+:root[data-reading="blog"],:root[data-reading="blog"] .site-shell {
+  --ed-wall:var(--cm-paper); --ed-stock:var(--cm-stock); --ed-ink:var(--cm-ink); --ed-text:var(--cm-text);
+  --ed-muted:var(--cm-muted); --ed-accent:var(--cm-copper); --ed-rule:var(--cm-rule); --ed-wash:var(--cm-wash);
+  --editorial-face:var(--cm-roman);
+}
+:root[data-reading="blog"] :is(.journal-intro .page-title,.journal-article-header h1,.journal-entry-copy h2) {
+  font-family:var(--cm-roman);color:var(--cm-ink);letter-spacing:-.025em;
+}
+:root[data-reading="blog"] :is(.journal-article-header h1,.journal-entry-copy h2) {line-height:1.28;overflow-wrap:anywhere}
+:root[data-reading="blog"] .journal-intro .page-description,
+:root[data-reading="blog"] .journal-entry-copy p,
+:root .site-main :where(.preview-lead,.wiki-document-body .article-reader p) {
+  font:400 var(--cm-body-size)/1.75 var(--cm-reading);text-wrap:pretty;overflow-wrap:break-word;
+}
+:root[data-reading="blog"] .journal-prose :where(p,li,blockquote) {
+  font-family:var(--cm-reading);font-size:clamp(17px,.95vw + 6px,21px);line-height:1.78;
+  overflow-wrap:break-word;color:var(--cm-text);
+}
+:root[data-reading="blog"] .journal-prose :where(h2,h3,h4) {
+  font-family:var(--cm-roman);font-weight:400;line-height:1.28;color:var(--cm-ink);text-wrap:balance;
+}
+:root[data-reading="blog"] :is(.journal-entry-meta,.journal-article-meta,.journal-tags a,.journal-categories a,.journal-back-link,.page-kicker) {
+  font-family:var(--cm-sans);font-size:var(--cm-label-size);line-height:1.45;
+}
+:root .site-main :is(.vesper-wrap .ta-entry a,.ta-shell .ta-entry a) {
+  font:500 clamp(13px,.85vw + 3px,15px)/1.45 var(--cm-sans);color:var(--cm-muted);
+}
+:root .site-main .ta-entry a[aria-current="page"] {color:var(--cm-green);border-color:var(--cm-copper)}
+:root .site-main .vesper-meta {font-family:var(--cm-sans);font-size:clamp(12px,.8vw + 3px,14px);color:var(--cm-muted);line-height:1.55}
+:root .site-main .vesper-meta a {color:var(--cm-green);text-underline-offset:.2em}
+:root .site-main :where(.knowledge-intro .preview-utility-title) {font-family:var(--cm-roman);line-height:1.08}
+:root :where(.wiki-index-page,.rss-page,.about-archive,.about-intro) {
+  --font-sans:var(--cm-sans);--font-editorial:var(--cm-roman);--font-cjk:"Chenmu Songti","Songti SC",STSong,serif;
+}
+
+/* Ordinary explanatory text on the illustrated pages uses the common reading face.
+   Their title sizes, CJK directory scale, SVG text and bookplate keep local art direction. */
+:root .cm-bio-intro .page-description,:root .cm-bio .education-description,
+:root .wiki-index-page .knowledge-intro>p:first-of-type,:root .rss-page.cm-rss-art .knowledge-intro>p {
+  font-family:var(--cm-reading);
+}
+
+/* Printed section and entry names. Small folio numbers, UI labels, code and SVG
+   lettering keep their own styles. Preserve each artist's chosen type scale. */
+:root .cm-bio .about-section-heading h2,:root .cm-bio .education-title,:root .cm-bio .archive-timeline-phase-heading h3,
+:root .cm-bio .archive-timeline-copy h4,:root .cm-bio .bio-slot-name,
+:root .wiki-index-page .cm-wiki-heading,:root .wiki-index-page .wiki-readme-toggle h2,
+:root .wiki-index-page .wiki-subject-group [class~="py-2.5"]>:is(a,.cursor-default),
+:root .rss-page.cm-rss-art .rss-readers>a>span:first-child,:root .ta-shell .ta-book h3 {
+  font-family:var(--cm-roman);font-weight:400;
+}
+:root .wiki-index-page .wiki-subject-group [class~="py-2.5"]>:is(a,.cursor-default) {
+  letter-spacing:normal;line-height:1.6;overflow-wrap:anywhere;
+}
+
+/* @part home */
+/* The shadow host inherits the parent palette and fonts. The inner interactive
+   landscape is a separate work. Only its portfolio caption and controls are styled. */
+:host {--edge:var(--page-gutter,clamp(24px,5.2vw,76px));--serif:var(--cm-roman)}
+#tour .title h1,#tour .story h2 {font-family:var(--cm-roman)}
+#tour .story p {font-family:var(--cm-roman);line-height:1.35;text-wrap:pretty}
+#tour :is(.advance span,.free span,.current,.options button,.name,.cta,.restore) {font-family:var(--cm-sans)}
+#tour .name {font-size:clamp(11px,.78vw + 2px,15px)}
+#tour :is(.cta,.restore) {font-size:clamp(14px,.85vw + 4px,17px);line-height:1.45}
+#tour .current,#tour .options button {font-size:clamp(13px,.88vw + 3px,16px);line-height:1.4}
+#tour h1 span {color:#e7cfaa}
+
+/* A solid label keeps the correspondence entrance legible over moving scenery. */
+#tour .story .cta[href="#/contact"] {
+  background:var(--cm-stock);color:var(--cm-green);border:1px solid var(--cm-rule);
+  padding:7px 11px;font-family:var(--cm-roman);font-size:clamp(17px,1.1vw + 4px,22px);
+  text-shadow:none;text-decoration:none;
+}
+#tour .story .cta[href="#/contact"]::after {content:none;background:none}
+#tour .story .cta[href="#/contact"]:is(:hover,:focus-visible) {
+  color:var(--cm-ink);background:var(--cm-wash);border-color:var(--cm-copper);text-decoration:underline;
+  text-decoration-thickness:1px;text-underline-offset:.18em;
+}
+#tour .story .cta[href="#/contact"]:focus-visible {outline:2px solid var(--cm-copper);outline-offset:3px}
+
+/* @part work */
+/* The book spines, printed leaves, handwritten headings and artwork stay untouched. */
+html[data-theme] {
+  --studio-bg:var(--cm-paper);--studio-ink:var(--cm-ink);--studio-lead:var(--cm-text);--studio-muted:var(--cm-muted);
+  --studio-accent:var(--cm-copper);--studio-line:var(--cm-rule);--studio-card:var(--cm-stock);--studio-patch:var(--cm-wash);
+  --gutter:var(--cm-gutter);
+}
+.folio-wrap {padding-inline:var(--cm-gutter)}
+.folio-wrap .work-intro h1,#register.wi-register #wi-title {font-family:var(--cm-roman);letter-spacing:-.026em;line-height:1.06}
+.folio-wrap .work-intro h1 em,#register #wi-title i {font-family:var(--cm-roman);color:var(--cm-copper)}
+.folio-wrap .work-guide p,#register.wi-register .wi-context {font:400 var(--cm-body-size)/1.72 var(--cm-reading);color:var(--cm-text);text-wrap:pretty}
+.folio-wrap :is(.work-kicker,.catalogue-range),#register.wi-register :is(.wi-label,.wi-columns) {
+  font-family:var(--cm-sans);font-size:var(--cm-label-size);line-height:1.5;
+}
+.folio-wrap .work-guide a {font:500 clamp(14px,.87vw + 4px,17px)/1.5 var(--cm-sans);color:var(--cm-green)}
+
+#register.wi-register .wi-name {
+  font-family:var(--cm-roman);font-weight:400;line-height:1.4;letter-spacing:normal;
+}
+/* The mail action belongs to the reader toolbar, outside the printed leaves. */
+#folio-reader .fr-controls button#fr-mail {
+  background:var(--cm-stock);color:var(--cm-green);box-shadow:none;border:1px solid var(--cm-rule);
+  font:400 clamp(15px,1vw + 4px,18px)/1.4 var(--cm-roman);padding:4px 8px;
+}
+#folio-reader .fr-controls button#fr-mail:is(:hover,:focus-visible) {
+  background:var(--cm-wash);color:var(--cm-ink);border-color:var(--cm-copper);
+  text-decoration:underline;text-underline-offset:.2em;
+}
+#folio-reader .fr-controls button#fr-mail:focus-visible {outline:2px solid var(--cm-copper);outline-offset:3px}
+
+/* @part contact */
+/* Colour the surrounding contact page and its interactive form. The drawing, envelope,
+   postal markings, stamp and signature keep their original artwork and lettering. */
+html[data-theme] {
+  --base:var(--cm-paper);--ink:var(--cm-ink);--lead:var(--cm-text);--muted:var(--cm-muted);
+  --rule:var(--cm-rule);--surface:var(--cm-stock);--wash:var(--cm-wash);--accent:var(--cm-copper);
+  --button:var(--cm-green);--button-ink:var(--cm-on-green);--press:var(--cm-copper);
+}
+.contact .inner {width:100%;padding-inline:var(--cm-gutter)}
+.contact .intro-copy h1,.contact .address-title h2 {font-family:var(--cm-roman);letter-spacing:-.026em;line-height:1.04}
+.contact .intro-copy h1 em,.contact .address-title h2 em {font-family:var(--cm-roman);color:var(--cm-copper)}
+.contact .intro-copy .lead,.contact .address-title>p:not(.section-label) {font:400 var(--cm-body-size)/1.72 var(--cm-reading);text-wrap:pretty}
+.contact :is(.section-label,.availability,.copy-feedback,.channels dt) {font-family:var(--cm-sans);font-size:var(--cm-label-size);line-height:1.5}
+.contact .channels dd {font-family:var(--cm-sans);line-height:1.5;overflow-wrap:anywhere}
+.dialog-actions button,.fields :is(input,textarea,select) {font-family:var(--cm-sans);line-height:1.5}
+
+/* The original opening is a radial wash; the mail drawing lives in a separate
+   .still-life. Remove only the surrounding wash, never the drawing's inks. */
+.contact .opening {background:var(--cm-paper)}
+.contact .intro-copy h1#heading {color:var(--cm-green);background:none;-webkit-text-fill-color:currentColor}
+.contact .intro-copy h1#heading em {color:var(--cm-copper);background:none;-webkit-text-fill-color:currentColor}
+.contact .intro-copy button.primary.write,dialog .dialog-actions :is(button.primary,a.primary) {
+  color:var(--cm-on-green);background:var(--cm-green);text-shadow:none;
+}
+.contact .intro-copy button.primary.write:is(:hover,:focus-visible),
+dialog .dialog-actions :is(button.primary,a.primary):is(:hover,:focus-visible) {
+  background:var(--cm-copper);color:var(--cm-on-green);
+}
+.contact .intro-copy button.primary.write:focus-visible,dialog .dialog-actions :is(button.primary,a.primary):focus-visible {
+  outline:2px solid var(--cm-copper);outline-offset:3px;
+}
+.contact .channels a[href^="mailto:"] {color:var(--cm-green);background:none}
+.contact .channels a[href^="mailto:"]:is(:hover,:focus-visible) {color:var(--cm-ink);background:var(--cm-wash)}
+dialog .dialog-head h2 {font-family:var(--cm-roman);font-weight:400}
+
+/* @part projects */
+/* Only the gallery's first-party typography and controls. No styles cross into a
+   launchable work, reproduced plate or the nested game iframe. */
+html .playroom-page,html.dark .playroom-page {
+  --playroom-bg:var(--cm-paper);--playroom-ink:var(--cm-ink);--playroom-lead:var(--cm-text);
+  --playroom-accent:var(--cm-copper);--playroom-paper:var(--cm-stock);--playroom-line:var(--cm-rule);
+  --playroom-serif:var(--cm-roman);
+  padding-inline:var(--cm-gutter);
+}
+.playroom-page :is(.playroom-heading,.playroom-gallery) {max-width:none}
+.playroom-page .playroom-heading h1,.playroom-page .playroom-caption h2 {font-family:var(--cm-roman);letter-spacing:-.025em;line-height:1.06}
+.playroom-page .playroom-intro,.playroom-page .playroom-description {font:400 var(--cm-body-size)/1.72 var(--cm-reading);text-wrap:pretty}
+.playroom-page .playroom-medium {font:550 var(--cm-label-size)/1.45 var(--cm-sans)}
+.playroom-page .playroom-launch,.playroom-viewer-bar :is(a,button) {font-family:var(--cm-sans);font-size:clamp(13px,.76vw + 5px,16px);line-height:1.5}
+
+.playroom-viewer-bar h2 {font-family:var(--cm-roman);font-weight:400;line-height:1.25}

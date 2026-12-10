@@ -1,0 +1,229 @@
+/* Wiki index. All measurements sit inside the original .knowledge-page width. */
+.wiki-index-page {
+  --wi-paper:#f4f1e8; --wi-ink:#2a322e; --wi-copy:#454d45; --wi-note:#5e655b;
+  --wi-accent:#824534; --wi-green:#335349; --wi-hair:#c3c4b6; --wi-light:#dadacd;
+  --wi-serif:'Playroom Roman',Georgia,'Chenmu Songti','Songti SC',serif;
+  --wi-mono:var(--font-mono,monospace);
+  --wi-subject-size:clamp(32px,calc(23px + 2.25vw),58px);
+  --wi-subtopic-size:clamp(17px,calc(15.5px + .38vw),21px);
+  --wi-entry-size:clamp(16px,calc(14.5px + .39vw),20px);
+  --wi-prose-size:clamp(18px,calc(16.5px + .45vw),23px);
+  --wi-note-size:clamp(14px,calc(13px + .23vw),16px);
+  color:var(--wi-copy);
+  background:radial-gradient(ellipse at 87% 110px,color-mix(in srgb,var(--wi-green) 6%, transparent),transparent 30rem),var(--wi-paper);
+}
+.dark .wiki-index-page {
+  --wi-paper:#202522; --wi-ink:#ede8d9; --wi-copy:#d0d0c1; --wi-note:#adb1a3;
+  --wi-accent:#efa58a; --wi-green:#aabfac; --wi-hair:#535e53; --wi-light:#414a40;
+}
+.wiki-index-page .knowledge-intro {
+  position:relative; isolation:isolate; text-align:left;
+  padding-block:clamp(40px,5.8vw,80px) clamp(22px,3vw,42px);
+}
+.wiki-index-page .knowledge-intro > div:first-child {
+  display:flex; align-items:center; gap:12px; color:var(--wi-accent);
+  font:600 var(--wi-note-size)/1.48 var(--wi-mono); letter-spacing:.14em; margin-bottom:17px;
+}
+.wiki-index-page .knowledge-intro > div:first-child::before {
+  content:""; width:24px; height:6px; border-top:2px solid; border-bottom:1px solid;
+}
+.wiki-index-page .knowledge-intro h1 {
+  margin:0 0 18px; width:70%; color:var(--wi-ink); font:400 clamp(49px,6vw,86px)/1.04 var(--wi-serif);
+  letter-spacing:-.055em;
+}
+.wiki-index-page .knowledge-intro h1 .text-accent { color:var(--wi-green); font-family:inherit; }
+.wiki-index-page .knowledge-intro > p {
+  width:min(64%,580px); margin-inline:0; color:var(--wi-copy);
+  font-size:var(--wi-prose-size); line-height:1.65; font-weight:400;
+}
+.wiki-index-page .knowledge-intro a {
+  color:var(--wi-accent); text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:.19em;
+}
+.wiki-index-page .knowledge-intro > p + p { margin-top:12px; color:var(--wi-note); font:var(--wi-note-size)/1.55 var(--wi-mono); }
+.wiki-index-page .cm-wiki-plate {
+  position:absolute; inset:14px 0 6px auto; margin:0; width:30%; max-width:270px; pointer-events:none;
+  display:flex; align-items:center; color:var(--wi-green); contain:layout;
+}
+.wiki-index-page .cm-wiki-plate svg { display:block; width:100%; height:auto; max-height:100%; overflow:visible; }
+.wiki-index-page .cm-wiki-plate text { fill:currentColor; stroke:none; font:8px var(--wi-mono); letter-spacing:.08em; }
+.wiki-index-page .cm-wiki-plate .cm-wi-cap { font:italic 12px var(--wi-serif); letter-spacing:0; }
+.wiki-index-page .cm-wiki-plate .cm-wi-etched { fill:var(--wi-paper); stroke:var(--wi-ink); }
+.wiki-index-page .cm-wiki-plate .cm-wi-lead { stroke:var(--wi-accent); }
+.wiki-index-page .knowledge-gate { padding-block:0 clamp(20px,2vw,30px); }
+.wiki-index-page .knowledge-gate .pill-link {
+  gap:1rem; padding:0; border-radius:0; color:var(--wi-green); background:transparent;
+  min-height:36px; font:500 var(--wi-entry-size)/1.5 system-ui,sans-serif; text-decoration:none;
+}
+.wiki-index-page .knowledge-gate .pill-link > span {
+  width:25px; height:25px; border-radius:0; border:1px solid var(--wi-hair);
+  transition:color .18s,border-color .18s,transform .18s;
+}
+.wiki-index-page .knowledge-gate .pill-link:is(:hover,:focus-visible) { color:var(--wi-accent); transform:none; }
+.wiki-index-page .knowledge-gate .pill-link:is(:hover,:focus-visible) > span { border-color:currentColor; transform:translate(1px,-1px); }
+.wiki-index-page > .knowledge-section { border-color:var(--wi-hair); }
+.wiki-index-page .cm-wiki-section { padding-block-start:0; }
+.wiki-index-page .cm-wiki-register {
+  display:flex; justify-content:space-between; align-items:baseline; gap:16px;
+  padding:12px 0; margin-block:0 clamp(27px,3.25vw,44px); border-bottom:1px solid var(--wi-hair);
+}
+.wiki-index-page .cm-wiki-register-title {
+  color:var(--wi-note); flex:none; font:var(--wi-note-size)/1.5 var(--wi-mono); letter-spacing:.06em;
+}
+.wiki-index-page .cm-wiki-tabs { display:flex; flex-wrap:wrap; min-width:0; max-width:100%; gap:5px clamp(10px,1.55vw,21px); }
+.wiki-index-page .cm-wiki-tabs button {
+  position:relative; display:inline-flex; align-items:baseline; gap:.42em; max-width:100%; white-space:normal; text-align:start;
+  padding:6px 0; color:var(--wi-copy); border:0; background:transparent; cursor:pointer;
+  font:500 var(--wi-entry-size)/1.45 system-ui,sans-serif;
+}
+.wiki-index-page .cm-wiki-tabs small { flex:none; font:italic var(--wi-note-size)/1.15 var(--wi-serif); color:var(--wi-note); }
+.wiki-index-page .cm-wiki-tabs button::after {
+  content:""; position:absolute; inset:auto 0 1px; height:1px; background:currentColor; transform:scaleX(0);
+  transform-origin:left; transition:transform .22s;
+}
+.wiki-index-page .cm-wiki-tabs button:is(:hover,:focus-visible,[aria-current="location"]) { color:var(--wi-accent); }
+.wiki-index-page .cm-wiki-tabs button:is(:hover,:focus-visible,[aria-current="location"])::after { transform:scaleX(1); }
+.wiki-index-page .cm-wiki-subject { position:relative; --wi-indent:clamp(40px,5.3vw,76px); }
+.wiki-index-page .cm-wiki-folio {
+  position:absolute; inset:4px auto auto 0; color:var(--wi-accent); padding:4px 0;
+  width:clamp(25px,3vw,40px); border-top:1px solid var(--wi-accent);
+  font:italic clamp(18px,1.78vw,26px)/1.12 var(--wi-serif); letter-spacing:.025em;
+}
+.wiki-index-page .cm-wiki-heading {
+  margin:0 0 3px var(--wi-indent); color:var(--wi-ink);
+  min-width:0; font:400 var(--wi-subject-size)/1.13 var(--wi-serif); letter-spacing:-.032em;
+  white-space:normal; overflow-wrap:anywhere; text-wrap:balance;
+  scroll-margin-block-start:1.1rem;
+}
+.wiki-index-page .cm-wiki-language {
+  margin:0 0 clamp(16px,2vw,24px) var(--wi-indent); color:var(--wi-note);
+  font:400 var(--wi-subtopic-size)/1.62 'Chenmu Songti','Songti SC',serif; letter-spacing:.07em;
+}
+.wiki-index-page .wiki-subject-group {
+  position:relative; border:0; min-width:0; margin-left:calc(var(--wi-indent,44px) - 16px); padding-left:16px;
+}
+.wiki-index-page .wiki-subject-group::before,
+.wiki-index-page .wiki-subject-group::after {
+  content:""; position:absolute; top:2px; bottom:0; left:0; pointer-events:none;
+}
+.wiki-index-page .wiki-subject-group::before {
+  width:6px; border-left:1px solid var(--wi-light);
+  background:repeating-linear-gradient(to bottom,var(--wi-hair) 0 1px,transparent 1px 22px) left top/4px 100% no-repeat;
+}
+.wiki-index-page .wiki-subject-group::after {
+  width:1px; background:var(--wi-accent); transform-origin:top; transform:scaleY(var(--cm-wi-read,0)); opacity:.75;
+}
+.wiki-index-page .wiki-subject-group [class~="tracking-[0.1em]"] {
+  min-width:0; flex-wrap:wrap; align-items:baseline; column-gap:.48em; row-gap:0; overflow-wrap:anywhere;
+  color:var(--wi-green); font:600 var(--wi-subtopic-size)/1.48 system-ui,sans-serif; letter-spacing:.025em;
+}
+.wiki-index-page .wiki-subject-group [class~="tracking-[0.1em]"] > span { color:var(--wi-note); font:var(--wi-note-size)/1.4 var(--wi-mono); font-variant-numeric:tabular-nums; }
+.wiki-index-page .wiki-subject-group div[class~="py-2.5"] {
+  position:relative; min-width:0; border-color:var(--wi-light); padding-block:8px;
+  white-space:normal; overflow-wrap:anywhere;
+}
+.wiki-index-page .wiki-subject-group div[class~="py-2.5"] > .cursor-default {
+  color:var(--wi-note); font:400 var(--wi-entry-size)/1.62 var(--wi-mono);
+  font-variant-numeric:tabular-nums; white-space:normal; overflow-wrap:anywhere;
+}
+.wiki-index-page .wiki-subject-group a { color:var(--wi-ink); font-size:var(--wi-prose-size); line-height:1.65; overflow-wrap:anywhere; }
+/* Existing course sections, study guides and discussion retain their real headings and links. */
+.wiki-index-page .wiki-subject-group button > [class~="text-[24px]"] {
+  color:var(--wi-ink); font:400 clamp(26px,calc(23px + .65vw),33px)/1.38 var(--wi-serif); overflow-wrap:anywhere;
+}
+.wiki-index-page .wiki-subject-group button [class~="tracking-[0.14em]"],
+.wiki-index-page .wiki-subject-group button [class~="tracking-[0.1em]"] {
+  font:500 var(--wi-subtopic-size)/1.4 system-ui,sans-serif; letter-spacing:.04em; color:var(--wi-green);
+}
+.wiki-index-page .wiki-subject-group [class~="text-[20px]"].font-semibold {
+  color:var(--wi-ink); font:500 clamp(23px,calc(20px + .55vw),29px)/1.35 var(--wi-serif);
+}
+.wiki-index-page .wiki-subject-group [class~="text-[16px]"].mb-5,
+.wiki-index-page .wiki-subject-group [class~="text-[18px]"].italic {
+  color:var(--wi-note); font-size:clamp(18px,calc(17px + .22vw),20px); line-height:1.6;
+}
+.wiki-index-page .wiki-readme-toggle > span:first-child,
+.wiki-index-page .knowledge-section > .section-label { font-size:var(--wi-note-size); line-height:1.5; }
+.wiki-index-page :is(.wiki-subject-group,.wiki-readme-body) :is(p,li) {
+  font-size:var(--wi-prose-size); line-height:1.75; overflow-wrap:anywhere;
+}
+.wiki-index-page :is(.wiki-subject-group,.wiki-readme-body) table { font-size:clamp(17px,calc(16px + .25vw),20px); line-height:1.6; }
+.wiki-index-page .knowledge-section > .preview-subtitle {
+  color:var(--wi-ink); font:400 clamp(33px,4.1vw,51px)/1.18 var(--wi-serif);
+}
+.wiki-index-page .knowledge-section > .preview-lead {
+  font-size:clamp(18px,calc(16px + .65vw),25px); line-height:1.65; color:var(--wi-copy);
+}
+.wiki-index-page .knowledge-section > .understated-link {
+  font-size:var(--wi-entry-size); line-height:1.5; white-space:normal;
+}
+.wiki-index-page .wiki-subject-group :is(a,button):is(:hover,:focus-visible) { color:var(--wi-accent); }
+.wiki-index-page .wiki-subject-group div[class~="py-2.5"]::before {
+  content:""; position:absolute; left:-16px; top:50%; width:9px; height:2px; background:var(--wi-accent);
+  transform:scaleX(0); transform-origin:left; transition:transform .17s;
+}
+.wiki-index-page .wiki-subject-group div[class~="py-2.5"]:has(a:is(:hover,:focus-visible))::before { transform:scaleX(1); }
+.wiki-index-page :is(.cm-wiki-tabs button,.knowledge-intro a,.knowledge-gate a,.wiki-readme-toggle,.wiki-subject-group a,.wiki-subject-group button,.cm-wiki-heading):focus-visible {
+  outline:2px solid var(--wi-accent); outline-offset:3px;
+}
+@media(prefers-reduced-motion:no-preference) {
+  .wiki-index-page .cm-wiki-folio.cm-art-watch { opacity:.55; transition:opacity .42s,letter-spacing .42s; letter-spacing:.13em; }
+  .wiki-index-page .cm-wiki-folio.cm-art-seen { opacity:1; letter-spacing:.025em; }
+  .wiki-index-page .cm-wi-drawing { stroke-dasharray:1; animation:cm-wi-trace 1.2s cubic-bezier(.22,.66,.3,1) both; }
+  .wiki-index-page .cm-wi-drawing:nth-child(2) { animation-delay:.12s; }
+  .wiki-index-page .cm-wi-drawing:nth-child(3) { animation-delay:.23s; }
+  @keyframes cm-wi-trace { from {stroke-dashoffset:1} to {stroke-dashoffset:0} }
+}
+@media(max-width:760px) {
+  .wiki-index-page .cm-wiki-register { align-items:flex-start; flex-direction:column; gap:4px; }
+  .wiki-index-page .cm-wiki-tabs { gap:2px 15px; }
+  .wiki-index-page .cm-wiki-tabs button { min-height:40px; }
+}
+@media(max-width:620px) {
+  .wiki-index-page .knowledge-intro { padding-block:40px 20px; }
+  .wiki-index-page .knowledge-intro > div:first-child { margin-bottom:22px; }
+  .wiki-index-page .knowledge-intro h1 { width:100%; font-size:clamp(44px,9vw,56px); }
+  .wiki-index-page .knowledge-intro > p { width:100%; }
+  .wiki-index-page .cm-wiki-plate { display:flex; width:75px; height:64px; inset:2px 2px auto auto; }
+  .wiki-index-page .cm-wiki-plate text { display:none; }
+  .wiki-index-page .cm-wiki-subject { --wi-indent:36px; }
+  .wiki-index-page .wiki-subject-group { margin-left:8px; padding-left:28px; }
+  .wiki-index-page .wiki-subject-group div[class~="py-2.5"]::before { left:-28px; width:13px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .wiki-index-page .wiki-subject-group::after { transform:scaleY(1); opacity:.4; }
+  .wiki-index-page .knowledge-gate .pill-link > span { transition:none; }
+  .wiki-index-page .cm-wiki-tabs button::after,.wiki-index-page .wiki-subject-group div[class~="py-2.5"]::before { transition:none; }
+}
+
+/* The chapter mark is a thin folded paper slip tucked under the printed
+   numeral. It is silent, non-interactive and never alters the title's box. */
+.wiki-index-page .cm-wiki-page-slip {
+  position:absolute;inset:calc(100% + 2px) auto auto 1px;
+  display:block;width:clamp(16px,1.8vw,22px);aspect-ratio:23/33;
+  transform-origin:12% 6%;pointer-events:none;user-select:none;
+  --wi-slip-face:color-mix(in srgb,var(--wi-accent) 66%,var(--wi-paper));
+  --wi-slip-back:color-mix(in srgb,var(--wi-accent) 87%,var(--wi-ink));
+}
+.wiki-index-page .cm-wiki-page-slip[hidden] {display:none}
+.wiki-index-page .cm-wiki-page-slip svg {display:block;width:100%;height:auto;overflow:visible}
+.wiki-index-page .cm-wiki-slip-shadow {fill:var(--wi-ink);opacity:.17}
+.wiki-index-page .cm-wiki-slip-face {fill:var(--wi-slip-face)}
+.wiki-index-page .cm-wiki-slip-back {fill:var(--wi-slip-back)}
+.wiki-index-page .cm-wiki-slip-edge,.wiki-index-page .cm-wiki-slip-ink {
+  fill:none;stroke:var(--wi-paper);stroke-linecap:round;stroke-width:.8;
+}
+.wiki-index-page .cm-wiki-slip-edge {opacity:.67}
+.wiki-index-page .cm-wiki-slip-ink {stroke-dasharray:1;stroke-dashoffset:0}
+.wiki-index-page .cm-wiki-tabs small {position:relative}
+.wiki-index-page .cm-wiki-tabs small::before {
+  content:"";position:absolute;left:0;right:0;bottom:-.24em;height:3px;
+  pointer-events:none;background:var(--wi-accent);transform:scaleX(0);transform-origin:left;
+  clip-path:polygon(0 0,100% 0,calc(100% - 2px) 100%,0 100%);
+}
+.wiki-index-page .cm-wiki-tabs button:is(:focus-visible,:active) small::before {transform:scaleX(1)}
+@media (hover:hover) and (pointer:fine) {
+  .wiki-index-page .cm-wiki-tabs button:hover small::before {transform:scaleX(1)}
+}
+@media (prefers-reduced-motion:no-preference) {
+  .wiki-index-page .cm-wiki-tabs small::before {transition:transform .16s ease-out}
+}

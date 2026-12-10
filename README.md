@@ -1,5 +1,11 @@
 # Personal Portfolio Website
 
+## Current production edition
+
+The root page serves the Starlit edition, including the full-screen entrance, optional homepage music, navigable gallery and two-page photo books. The active Next.js application continues to serve its existing Wiki, comment, guestbook and API routes.
+
+Run `npm run dev` or `npm run build` as before. The Next.js configuration invokes `node scripts/materialize-starlit.mjs` to reconstruct the published assets from the verified files under `releases/starlit/`. The release needs no remote asset downloads. To check an existing extraction, run `node scripts/materialize-starlit.mjs --verify`. Edit or rebuild the exhibition with the instructions in [the Starlit authoring directory](portfolio-source/starlit/README.md).
+
 A minimalist personal portfolio built with Next.js, React, TypeScript, and Tailwind CSS v4.
 
 ## Design

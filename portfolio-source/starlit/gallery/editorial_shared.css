@@ -1,0 +1,10 @@
+/* Print-inspired art stays inside the document body. The navigation retains its original width, colour and spacing. */
+html[data-cm-editorial] main{position:relative;isolation:isolate}
+html[data-cm-editorial] main :where(a,button):focus-visible{outline:2px solid currentColor;outline-offset:4px}
+html[data-cm-editorial] main :where(svg[aria-hidden=true]){user-select:none}
+@media(prefers-reduced-motion:reduce){
+ html[data-cm-editorial] main *,html[data-cm-editorial] main *::before,html[data-cm-editorial] main *::after {
+   scroll-behavior:auto!important;animation-duration:.01ms!important;animation-delay:0s!important;
+   animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important
+ }
+}

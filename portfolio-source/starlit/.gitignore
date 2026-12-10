@@ -1,0 +1,13 @@
+__pycache__/
+revision/
+public-next/
+gallery/albums.json
+gallery/posters.json
+gallery/node_modules/
+gallery/暮钟回廊.html
+gallery/Chenmu-Portfolio-Explore.html
+gallery/feed.xml
+sound/assets/
+sound/river.jpg
+sound/Chenmu-Portfolio-Starlit.html
+sound/*.zip

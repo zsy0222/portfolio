@@ -1,0 +1,1397 @@
+{
+ "albums": {
+  "taiwan": {
+   "name": "台湾",
+   "photos": [
+    {
+     "asset": "assets/media/3e57e94a0804e2cd2dde415f.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "3e57e94a0804e2cd2dde415f35d40c7c520eee1ee1d79ab84e6794a9755f6a6c"
+    },
+    {
+     "asset": "assets/media/fe7d1f02fac5cc99efeb161d.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "fe7d1f02fac5cc99efeb161db11931cac1f4d02c93b7c038643e3c1b9024caf3"
+    },
+    {
+     "asset": "assets/media/8daaa9b2676d724104ab76d8.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "8daaa9b2676d724104ab76d8c45b1c1acdf11190922719c926a85c15a60a9a98"
+    },
+    {
+     "asset": "assets/media/4344b79fc87f7dc492ec893d.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "4344b79fc87f7dc492ec893d0ba8404fdb5b06e09339a0f518a1f25d9e4cfe84"
+    },
+    {
+     "asset": "assets/media/66265da2fd00bff54b7c9551.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "66265da2fd00bff54b7c9551a597118de5742a1fdd5e4e6677fdf009d0fcd430"
+    }
+   ],
+   "ticket": {
+    "asset": "assets/media/2ce49f11b3819c6706f8c8fb.webp",
+    "uriPrefix": "data:image/webp;base64,",
+    "sha256": "2ce49f11b3819c6706f8c8fb44e0aaffb9b498ebc1531df08afa32dab0b12ed9"
+   }
+  },
+  "wuxi": {
+   "name": "无锡",
+   "photos": [
+    {
+     "asset": "assets/media/37dc7f74453201fbe14c7873.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "37dc7f74453201fbe14c7873777b1e233f984a654d733e9fb2420961459277d3"
+    },
+    {
+     "asset": "assets/media/55cebb3cdaa4f7548853f7d0.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "55cebb3cdaa4f7548853f7d004291d5516b8835e6f3d7ed4ef1023f29fc3ef0c"
+    },
+    {
+     "asset": "assets/media/b7820974cc70fe4844a6afa8.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "b7820974cc70fe4844a6afa8e3ccc6916de8714ed6b0e69d246441c60066ed75"
+    },
+    {
+     "asset": "assets/media/c3f8be9be5ef63b2008eab7d.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "c3f8be9be5ef63b2008eab7d2c97b84fbfa581a333bebf799df6ffc80e1d2a50"
+    },
+    {
+     "asset": "assets/media/39b339b0045ca3a3bc854224.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "39b339b0045ca3a3bc854224ed08d3a37dc0909f6e46d253c5b39a0e3cb525b4"
+    },
+    {
+     "asset": "assets/media/bba6f0989b00bf3aeb3b9442.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "bba6f0989b00bf3aeb3b9442621f1695d366bfdd2c44d314153dedee572de002"
+    },
+    {
+     "asset": "assets/media/3d0aebec89bec2c210d297bb.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "3d0aebec89bec2c210d297bbcf6111985a05beca373ead88c9eaa772c597d1c9"
+    },
+    {
+     "asset": "assets/media/3f165f8d7dd8f32282b739c2.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "3f165f8d7dd8f32282b739c2bb650733f0252d7a4d7abb2f4aabee0fa4e0a7f5"
+    },
+    {
+     "asset": "assets/media/8b9e2ea3048520c2fff697b9.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "8b9e2ea3048520c2fff697b95be000fb0bcf2d6caabe836090e4c4f8149fc5a7"
+    },
+    {
+     "asset": "assets/media/cc2ec2c8f29ed97894b5e051.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "cc2ec2c8f29ed97894b5e051c1e59ab34a7da6be7350b486d5bdc0ac8f7c35f8"
+    },
+    {
+     "asset": "assets/media/125410f2001bb5fded8be195.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "125410f2001bb5fded8be19503ff1db249f19eecc8690ba8fe4b702998b97ef6"
+    },
+    {
+     "asset": "assets/media/7a38dc7da9c3dd42fefb9a00.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "7a38dc7da9c3dd42fefb9a00e460753b759c5f0fdd750b407944bd58b5192c12"
+    },
+    {
+     "asset": "assets/media/47a046f5d5b4f44cc8f9118d.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "47a046f5d5b4f44cc8f9118da807126f236a506d66c757b99014ef75b2dd74d2"
+    },
+    {
+     "asset": "assets/media/756088f0a0198fc05d3f7b4b.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "756088f0a0198fc05d3f7b4ba32b19a19eda66833f637da1e125fb217473d62a"
+    },
+    {
+     "asset": "assets/media/f847fa25eafd9cc27a8fec55.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "f847fa25eafd9cc27a8fec5552a0dca31fd80ff2996dcd12c24225690ab386b4"
+    },
+    {
+     "asset": "assets/media/4024eb8d6356fa2ff36da8fb.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "4024eb8d6356fa2ff36da8fbb9c322d96221be773c989fb6cc28b14284efed1d"
+    },
+    {
+     "asset": "assets/media/2e1df0d74d149f357f38a7bd.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "2e1df0d74d149f357f38a7bd998321205f0861090777f057b5887b7b08c11e72"
+    },
+    {
+     "asset": "assets/media/359cf7b64c81d70e87e4346b.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "359cf7b64c81d70e87e4346bc59ed029eb6205620fe7d9a8e10307a14121473b"
+    },
+    {
+     "asset": "assets/media/dbaab9ebd071d937d4fdefa7.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "dbaab9ebd071d937d4fdefa74b058c3116967011c5c76fe07439e8aa0a9f373e"
+    },
+    {
+     "asset": "assets/media/3b97d76db9b1ac3680b3b044.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "3b97d76db9b1ac3680b3b04431710dadf181476cc8afa0530f96620e15ea5fac"
+    },
+    {
+     "asset": "assets/media/0f8d1138aea02140383b36e4.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "0f8d1138aea02140383b36e4c357cb2dd360085079f3596c7a02bd8ae4161fbe"
+    },
+    {
+     "asset": "assets/media/967200b3f5267985a25cd68e.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "967200b3f5267985a25cd68e79366d961883340bf03fe96ea531cae3fb639762"
+    },
+    {
+     "asset": "assets/media/fcdcbd036be5acddcac42441.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "fcdcbd036be5acddcac42441c1fbf24e1fd6c1add59851fa0c2c223922b728bc"
+    },
+    {
+     "asset": "assets/media/2926cbaf46c352e7846f53c7.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "2926cbaf46c352e7846f53c75516f1474fe06face6dbf3f730b5c78c0ff3204e"
+    },
+    {
+     "asset": "assets/media/fd085ca0e5f579e4f1bcf4f9.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "fd085ca0e5f579e4f1bcf4f9577028f4880ba138ac0dbdad54dc69c02dd00fe6"
+    },
+    {
+     "asset": "assets/media/78939ff40a7e096687af17a2.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "78939ff40a7e096687af17a23eec7a1ff0fd564959f04e7518d47c576ab1c6f9"
+    },
+    {
+     "asset": "assets/media/02c85a9302fa9bbc0e817232.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "02c85a9302fa9bbc0e81723202eb4df728d0f222e8a093a19a7afb2359065ded"
+    },
+    {
+     "asset": "assets/media/96ddfab220407237ba374353.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "96ddfab220407237ba374353b835e9f185e630f7c0bdfa1cdee3eb0bc8d1c609"
+    },
+    {
+     "asset": "assets/media/705e8a13b608da4060289c04.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "705e8a13b608da4060289c0488f80cace1313afc6c6a12ecb3a285ec36b9a2ec"
+    },
+    {
+     "asset": "assets/media/814d4ba4c72f2bda53ccc188.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "814d4ba4c72f2bda53ccc1886db05fd2f79a545f6b879f15f1ff9321d99a32e6"
+    }
+   ],
+   "ticket": {
+    "asset": "assets/media/3d92446af8a69f36d552d55e.webp",
+    "uriPrefix": "data:image/webp;base64,",
+    "sha256": "3d92446af8a69f36d552d55e857797e47ad5c2cc46fe51aa80465ca655ca634d"
+   }
+  },
+  "wenzhou": {
+   "name": "温州",
+   "photos": [
+    {
+     "asset": "assets/media/740e91e350455444ffe0fd04.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "740e91e350455444ffe0fd0444156c0db834c55c56ec9034be975000163f89cb"
+    },
+    {
+     "asset": "assets/media/6061e72581f0f02cb0db3f74.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "6061e72581f0f02cb0db3f74d97fa5f092b441c2caf38200c6e407f86448caaa"
+    },
+    {
+     "asset": "assets/media/800739f283583ea3fda351a1.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "800739f283583ea3fda351a1980ea9fce9ef755b35369aa0b293ee49298747d2"
+    },
+    {
+     "asset": "assets/media/42a065c537edb23c927af3d4.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "42a065c537edb23c927af3d49dfe5ea75b99f2dfa6909e3abc3342f6c0f89d17"
+    },
+    {
+     "asset": "assets/media/aaaab9792cc012e2393dc70c.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "aaaab9792cc012e2393dc70cb03e252bf1f0c7189dde6189a1c21cf989c05929"
+    }
+   ],
+   "ticket": {
+    "asset": "assets/media/b7b58a14c7473eed8fb7dfc1.webp",
+    "uriPrefix": "data:image/webp;base64,",
+    "sha256": "b7b58a14c7473eed8fb7dfc1d9fe7c6919d273fab165bcd2b22fcfe36e7c6d0e"
+   }
+  },
+  "hulunbuir": {
+   "name": "呼伦贝尔",
+   "photos": [
+    {
+     "asset": "assets/media/2e5c5db1ce4c5cc23e922e7d.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "2e5c5db1ce4c5cc23e922e7d55a888f61b5c6f3b41b771b813b684f8bc464b83"
+    },
+    {
+     "asset": "assets/media/8df8a07a98a75cb657d55faf.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "8df8a07a98a75cb657d55faf3266fa665e864cd078b7978f3d114f7b17c43c45"
+    },
+    {
+     "asset": "assets/media/415127aba19148f9399460f6.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "415127aba19148f9399460f65db1ede7fdc7f800e1fdc35fe155105618053642"
+    },
+    {
+     "asset": "assets/media/37c0220beae19877c1d81338.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "37c0220beae19877c1d81338debda37d9204e42a88e6cce0b1cc5a85260e6c16"
+    },
+    {
+     "asset": "assets/media/8005aebed64a83d4b0048694.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "8005aebed64a83d4b0048694f36c87beb34d1aae167ac4b73e479619f8af4902"
+    },
+    {
+     "asset": "assets/media/4fe721947e4733ad3a4462e9.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "4fe721947e4733ad3a4462e9d4692716db5b94620fc7689ba94f08713340e065"
+    },
+    {
+     "asset": "assets/media/9d1b2b07a989c736700f4c06.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "9d1b2b07a989c736700f4c06e6336b373f114edc980913a7f9d5a15deba96666"
+    },
+    {
+     "asset": "assets/media/940fedf557b6c30d83d3f610.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "940fedf557b6c30d83d3f61026eb7fbd99e77b31673bb8376aa96fe08a7eadf8"
+    },
+    {
+     "asset": "assets/media/cadb5b61128a194d05b1cce3.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "cadb5b61128a194d05b1cce35badd4ea831b721d7bfb669bcb8240e05550c34e"
+    },
+    {
+     "asset": "assets/media/5f8d464103d73b3a913704cb.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "5f8d464103d73b3a913704cb07d7a74b1fcad4080d60d5b4e47c5b22fb4a4db5"
+    },
+    {
+     "asset": "assets/media/9b2283e9f51b5d4d3cede6dc.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "9b2283e9f51b5d4d3cede6dc04c8c95cdf9ddc472a8aee77f615573984d8ebde"
+    },
+    {
+     "asset": "assets/media/dccae5d2693b135814911eba.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "dccae5d2693b135814911ebad31b66d15b03fe7568aedce2e225eaaa7a9c8adb"
+    },
+    {
+     "asset": "assets/media/d154b9e0c859af82d6412a61.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "d154b9e0c859af82d6412a618f93942e8ca7d2eebfa04f1da88ea5b7be28bb95"
+    },
+    {
+     "asset": "assets/media/899c0ce696883e359824401e.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "899c0ce696883e359824401e59668cc4bbc40f0e6c6536b9cd8715213ec7fd7d"
+    },
+    {
+     "asset": "assets/media/b0d67dda8acedd9784775d21.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "b0d67dda8acedd9784775d21596e1afb6b27451469ca7bc8174665e4c09612a3"
+    },
+    {
+     "asset": "assets/media/d22eb8a636d4fb0301c14df5.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "d22eb8a636d4fb0301c14df55f29af0bf27e8cd77d341f498230af28c7b8fbe4"
+    },
+    {
+     "asset": "assets/media/832b5dd8022cf808d8b14253.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "832b5dd8022cf808d8b14253055fdea594d4af5d013b602e6236af0d14b83328"
+    },
+    {
+     "asset": "assets/media/58302fbc11209ae24ac33612.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "58302fbc11209ae24ac33612521ce399763a9de641eda10fd294605ce3f631bb"
+    },
+    {
+     "asset": "assets/media/1bedcbbdacc23a922a99eb45.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "1bedcbbdacc23a922a99eb450f292e8ed72442e7a472a4d5778877137e748d0a"
+    },
+    {
+     "asset": "assets/media/5a537211abae63ed200e32a8.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "5a537211abae63ed200e32a873baf46881058436db002c66f32e4acc67110cbf"
+    },
+    {
+     "asset": "assets/media/e09756ab122c1560f6060df9.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "e09756ab122c1560f6060df9f84b19d15fa8f4e40d18897d9481a4cd2bad4727"
+    },
+    {
+     "asset": "assets/media/e8fd2cffc5dc6eb9e2d9674f.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "e8fd2cffc5dc6eb9e2d9674f9afaf397a4463912a1f1d90f1d1e0d339ec2b1dd"
+    },
+    {
+     "asset": "assets/media/6b6b3d0dc921d7674a514ca6.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "6b6b3d0dc921d7674a514ca68014f9929e80117549c8aff65abb60d8adacf582"
+    },
+    {
+     "asset": "assets/media/42880f123fe96b655e842565.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "42880f123fe96b655e84256596711d8df0604128cdd73f4e8a2f3e7d2dfe1bae"
+    },
+    {
+     "asset": "assets/media/8d3fec9605a79c7fdf2e89f2.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "8d3fec9605a79c7fdf2e89f2db44672f065aaa768cf33e710f40257f2681acb8"
+    },
+    {
+     "asset": "assets/media/9e116abeeb895de74c6867ce.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "9e116abeeb895de74c6867ce1c24ecd287c1e3336a58a9f8cc84202513008d82"
+    },
+    {
+     "asset": "assets/media/76c6f96cac7478b4517f8165.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "76c6f96cac7478b4517f8165689f02abc997eb6d16041484d86991e8e94522a6"
+    },
+    {
+     "asset": "assets/media/ca15160d29fbd645aec8d31a.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "ca15160d29fbd645aec8d31a9b775fa61729318e0b3da458a172037484a46752"
+    },
+    {
+     "asset": "assets/media/30d9a8f7b1a30ed2f32317e9.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "30d9a8f7b1a30ed2f32317e9ac7bbce2d8beab178365d70d3d2ee6b117ea1f3f"
+    },
+    {
+     "asset": "assets/media/2afd9e0c2b83d1c19ae2953b.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "2afd9e0c2b83d1c19ae2953bbdc173b97fc1330cb0c6f14d0e6458a51dc90577"
+    },
+    {
+     "asset": "assets/media/f2233cdd376982a5b57f6c68.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "f2233cdd376982a5b57f6c68dd22dfe601249f25c54cd72689033b6d6ceee757"
+    }
+   ],
+   "ticket": {
+    "asset": "assets/media/81ef23f766ce39be74bdcdef.webp",
+    "uriPrefix": "data:image/webp;base64,",
+    "sha256": "81ef23f766ce39be74bdcdefb1dca28eb140028d65d43d370708eec6c2628813"
+   }
+  },
+  "chongqing": {
+   "name": "重庆",
+   "photos": [
+    {
+     "asset": "assets/media/53926c9d754acdc9bd78fd20.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "53926c9d754acdc9bd78fd20a294bad3c9c7f3b80957b9062435c4d3152682ce"
+    },
+    {
+     "asset": "assets/media/111d7022a463daa0ee4e1cc1.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "111d7022a463daa0ee4e1cc18b1e3f606826d9125d38e159fa40d0ab304954aa"
+    },
+    {
+     "asset": "assets/media/5270c753ca4f972a771c3098.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "5270c753ca4f972a771c30989b343912bd631d548009cbde5c1cb9b632a47520"
+    },
+    {
+     "asset": "assets/media/edcac70323ca1726e80e0ee2.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "edcac70323ca1726e80e0ee26d3a35c8d7dc825854667617db15b422be8da78a"
+    },
+    {
+     "asset": "assets/media/396c70c524905156740aee2e.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "396c70c524905156740aee2e2769a26e7db8e892bc436a136b5519b6527f511e"
+    },
+    {
+     "asset": "assets/media/cbec0ab0093ead70dd0ce7d1.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "cbec0ab0093ead70dd0ce7d121c72804e77d37da67fb358834be2129a4097a18"
+    },
+    {
+     "asset": "assets/media/6cfa81dc634076a86803d44e.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "6cfa81dc634076a86803d44e0003213466ed5820683286d455fed6be3ef9daa1"
+    },
+    {
+     "asset": "assets/media/7f23527319b823ab537c0a15.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "7f23527319b823ab537c0a1526602612c7d77ee21dbe754aec94be27d4165a9a"
+    },
+    {
+     "asset": "assets/media/0beb5c0995943291ef96c635.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "0beb5c0995943291ef96c635072451cf8606f04a0c6aa8c5a417b0880a35445b"
+    },
+    {
+     "asset": "assets/media/d810e892a04cb4c958779aca.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "d810e892a04cb4c958779acafe307e775d1f3d4dfac625eebfa9b701de32e5ac"
+    },
+    {
+     "asset": "assets/media/07f2923196e8ef28785de130.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "07f2923196e8ef28785de130d3027bdec16716f6e62d76d7aeaea95bc65105da"
+    },
+    {
+     "asset": "assets/media/f24c3e077651e9b9d33d11d0.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "f24c3e077651e9b9d33d11d0f633be93455e43c1703c84466c16a788a7be4e26"
+    },
+    {
+     "asset": "assets/media/715bb3658249ce0b362bb24a.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "715bb3658249ce0b362bb24a3cacf1b2c8344820dc64e6d8f7f6fef073c8371b"
+    },
+    {
+     "asset": "assets/media/d4a763c6c02bc6a19f2e537d.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "d4a763c6c02bc6a19f2e537d727eb74f0fbda819513637292689c8afdff0ba0e"
+    },
+    {
+     "asset": "assets/media/c5823cb5744195dd595d98e7.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "c5823cb5744195dd595d98e705dd322c9894ff886c3e273fa4690026d8c7c04d"
+    },
+    {
+     "asset": "assets/media/57f432d6ebd454e9c11d8ec5.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "57f432d6ebd454e9c11d8ec5e7e659a12e78e0b492c665e6958d7afadaa8e998"
+    },
+    {
+     "asset": "assets/media/0f871a97768f75bdb68c9e85.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "0f871a97768f75bdb68c9e85028f37c72993a364c7a6e77dac80d71dc850ff8a"
+    },
+    {
+     "asset": "assets/media/582d7577cc75f25e6254ab7b.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "582d7577cc75f25e6254ab7bd69001c7d201f30b760ac1353b1729693aeab6ed"
+    },
+    {
+     "asset": "assets/media/ed9dfd04589075cfdcf0450b.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "ed9dfd04589075cfdcf0450bbb888a497d56d8fd23294904718ceeb3dd57ccc8"
+    },
+    {
+     "asset": "assets/media/5d9569589091a794e9065f23.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "5d9569589091a794e9065f2366d2bf6d9c0202e215ee4f3dd06cc6593c96341e"
+    },
+    {
+     "asset": "assets/media/b347b2ee29ce06885e255ac2.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "b347b2ee29ce06885e255ac2bcef425e3a0f443df647335dca9cb2600673c630"
+    },
+    {
+     "asset": "assets/media/fb940ba97c7a1e5621809120.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "fb940ba97c7a1e5621809120930a41f526ca75e98b076230ad363a0cf7c61cd7"
+    },
+    {
+     "asset": "assets/media/ffc906383a1aefd19c02bed8.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "ffc906383a1aefd19c02bed8cf2e6bed946e6685964e5b4797bba8f482732f87"
+    },
+    {
+     "asset": "assets/media/4f1813e665de7f84e25a2dc4.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "4f1813e665de7f84e25a2dc49928e8d5a376d038df777777fbfc37b0407ae3cf"
+    },
+    {
+     "asset": "assets/media/3cbb7582323e0e7253b68048.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "3cbb7582323e0e7253b6804897a2d9557780bd38a74aef3f1123bc3f96cd6fde"
+    },
+    {
+     "asset": "assets/media/ada2c730fc4aa7b96884d2b9.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "ada2c730fc4aa7b96884d2b9fb1a8f6f7ca224df1b4cdce23761754e31dd6946"
+    },
+    {
+     "asset": "assets/media/3712c8494c5de417ef857193.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "3712c8494c5de417ef857193aa68f661fb86d661e2bda8295f91aa923dd32525"
+    },
+    {
+     "asset": "assets/media/4b6922bfb98a11fc47156923.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "4b6922bfb98a11fc47156923da100600f2cf8c5ec82b5c7df4452a65d97ef223"
+    }
+   ],
+   "ticket": {
+    "asset": "assets/media/b8828f7923f4496b383c28c6.webp",
+    "uriPrefix": "data:image/webp;base64,",
+    "sha256": "b8828f7923f4496b383c28c6c22b9845cc59b3109cee623f0661cab8b2bc54a1"
+   }
+  },
+  "harbin": {
+   "name": "哈尔滨",
+   "photos": [
+    {
+     "asset": "assets/media/796aba411dd30a34c1140cf7.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "796aba411dd30a34c1140cf7eef1160d013a125f7d0289b80fc5473398765fa1"
+    },
+    {
+     "asset": "assets/media/c0a1ee95706944b791f5d20c.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "c0a1ee95706944b791f5d20c42b99e1a4df26a74f1d844703cab4435bd11c57e"
+    },
+    {
+     "asset": "assets/media/01085a2a7cb28ff440c586d2.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "01085a2a7cb28ff440c586d2e840873639a34d0bcb827e79ca71fb4332bc067d"
+    },
+    {
+     "asset": "assets/media/ec7c6e1b6d4a6997894e9a07.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "ec7c6e1b6d4a6997894e9a07cc030548803714ace104ce6c1b2ab4882a8c50b9"
+    },
+    {
+     "asset": "assets/media/8d93bbbdd12cdf936ef3eac4.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "8d93bbbdd12cdf936ef3eac48a297d56e4a7c75c2429411aecf46f45992da72d"
+    },
+    {
+     "asset": "assets/media/0bc00d83a8e82d1d374d6d9d.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "0bc00d83a8e82d1d374d6d9d9f8428b66f076b2f892b77cc5028da480479844d"
+    },
+    {
+     "asset": "assets/media/0beb139c20dacd12ea435786.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "0beb139c20dacd12ea4357863196cbfd87302dfe197d51d07c38a9e1ebfd4197"
+    },
+    {
+     "asset": "assets/media/5260dcae2806c2208d427d65.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "5260dcae2806c2208d427d65e42edb6e4f3100937457c24e26dce9ad07368f98"
+    },
+    {
+     "asset": "assets/media/ddb7af1260c41c431e686e94.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "ddb7af1260c41c431e686e94b86a31d56e8d422ca47d714ad55c9875a5e30c05"
+    },
+    {
+     "asset": "assets/media/8104be87201480d60236b3bf.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "8104be87201480d60236b3bf599881b912b3a74bebbb8525838f228471c7c838"
+    },
+    {
+     "asset": "assets/media/ea4de71c7d2c70fff843cbe3.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "ea4de71c7d2c70fff843cbe3eeeba090762363e290dd10a662b0dc8d4ce431ea"
+    },
+    {
+     "asset": "assets/media/91ae4cfe8153a65a86775898.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "91ae4cfe8153a65a8677589875d26cf42bb188a7784f9ad5f7ab750af4cdc107"
+    },
+    {
+     "asset": "assets/media/a5079a4cb48af9f3963b8487.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "a5079a4cb48af9f3963b848767e263d43f211a60b455e0cc4c42ba276c402c54"
+    },
+    {
+     "asset": "assets/media/4f27d9cce937afc6d3a59ea5.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "4f27d9cce937afc6d3a59ea5cc7744b9744fab6839e0bbc416acd326d8624cff"
+    },
+    {
+     "asset": "assets/media/67c635bba9d25ca8e15bfc82.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "67c635bba9d25ca8e15bfc8238eb30c0aebdd926e0dc6ddd846324dd378d1b73"
+    },
+    {
+     "asset": "assets/media/8437beb98e62537c308b18e6.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "8437beb98e62537c308b18e679ceabc721176c5db91a077d4c617408a2eb6a3f"
+    },
+    {
+     "asset": "assets/media/617859117e671a743c5f5eeb.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "617859117e671a743c5f5eeb1b6700166cef538e23dd5bd2bc0bd9363730e156"
+    },
+    {
+     "asset": "assets/media/9774b782c1597c4746fb9ea1.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "9774b782c1597c4746fb9ea14edf1bc463144f610b83a3d9359d1354a0f4e881"
+    },
+    {
+     "asset": "assets/media/eccbd93fff6449b959196029.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "eccbd93fff6449b95919602921e7452d9ee1d14ba409ba89a2bfa4455bc7682f"
+    },
+    {
+     "asset": "assets/media/afd2f30cb08ec15f597ef82f.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "afd2f30cb08ec15f597ef82feae49c01ad4d4158ac51449c9fc768d73caa6584"
+    },
+    {
+     "asset": "assets/media/ad3ce735b3e8c2b1457aa2da.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "ad3ce735b3e8c2b1457aa2da826913f36577583bd0788d2f8bf029c71bbe19c4"
+    },
+    {
+     "asset": "assets/media/7837964f0264690a13f62e41.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "7837964f0264690a13f62e41da142625959ac6c156c92d8fc6d4cb31d9957c84"
+    },
+    {
+     "asset": "assets/media/dcfbc0ecfb640775eece9245.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "dcfbc0ecfb640775eece92455cc91cd62d15e1f020f1af719b2f16f52cd73798"
+    },
+    {
+     "asset": "assets/media/433abfd96b8d08d9c6489764.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "433abfd96b8d08d9c648976452cb00a2593f0da9b9864086540d1685b0d28732"
+    },
+    {
+     "asset": "assets/media/32f58a1b2733d96a9761a99e.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "32f58a1b2733d96a9761a99e999727050b07b98c53031f9ae35d21f0c5416494"
+    },
+    {
+     "asset": "assets/media/9dc0485a4133bffc32c5ef4b.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "9dc0485a4133bffc32c5ef4bb2f3f48540903b0ff7d6afe8753ad21344917fc2"
+    },
+    {
+     "asset": "assets/media/c412261e0c5254706ab2f53d.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "c412261e0c5254706ab2f53d5115e9ce869fbf285bed146a56b5a8dc1775ef2e"
+    },
+    {
+     "asset": "assets/media/9f8840269f84fa0a66fa39ff.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "9f8840269f84fa0a66fa39ffc0d92e50e3507e306858eb6b5e85e267c93cd81d"
+    },
+    {
+     "asset": "assets/media/404369c9b65a0116a73d6a88.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "404369c9b65a0116a73d6a8823055469959b42f8d2aacdf09e4d7304dc854689"
+    },
+    {
+     "asset": "assets/media/84c10860c30368a5366d6fdc.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "84c10860c30368a5366d6fdcb054bfbf69cc5c7eaf38e9a77b72671779aaa510"
+    },
+    {
+     "asset": "assets/media/8a9b7df90e896fecf5d3b731.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "8a9b7df90e896fecf5d3b731e9d2ccdceb887b2df5e21480c4fe39a10198a924"
+    },
+    {
+     "asset": "assets/media/0933444be9ce4b9b2cfa992b.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "0933444be9ce4b9b2cfa992b5c9c70989bc977649fca768a5c837a0855f1ab4d"
+    },
+    {
+     "asset": "assets/media/82f9a0f46ff6f68590484de4.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "82f9a0f46ff6f68590484de4877c044f24c27a7a68dd78f02d9c86334a3f69c6"
+    },
+    {
+     "asset": "assets/media/72046cb22bb3571c30187027.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "72046cb22bb3571c30187027d86802842c286bb5debed02b5845b2bda4bfeb8f"
+    },
+    {
+     "asset": "assets/media/bbe19fdb74def41c90b0ea96.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "bbe19fdb74def41c90b0ea964ad4c196311d44461d8a1bb5b9ee2e960c3c5e02"
+    },
+    {
+     "asset": "assets/media/86532a22e1a6187db9ac4a18.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "86532a22e1a6187db9ac4a18fa13197817b0ee82d457e85201e3b81ebb14d66a"
+    },
+    {
+     "asset": "assets/media/5ce6b20f29c5a2fde042be61.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "5ce6b20f29c5a2fde042be614b7aa90c648230c5913c868674edf1c18e9fdaea"
+    },
+    {
+     "asset": "assets/media/9253282c554f643ccf13255f.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "9253282c554f643ccf13255fc7186bf14871c2edcec64a73a62103386a9eda1f"
+    },
+    {
+     "asset": "assets/media/671fb5b6dd4e3a5339f161e1.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "671fb5b6dd4e3a5339f161e10d848861ea0898d537f65fa1de2a23748e8fa5f7"
+    },
+    {
+     "asset": "assets/media/a1a264352a6ebe979911504d.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "a1a264352a6ebe979911504d6a20e861a5b48c47e017ae0abfe16fa399163047"
+    },
+    {
+     "asset": "assets/media/aa4213630ed2f085c229573f.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "aa4213630ed2f085c229573f3c2c7a34cbfafa1696349ed2266284768466e0c0"
+    },
+    {
+     "asset": "assets/media/4edf6197d9679f2d7fafe630.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "4edf6197d9679f2d7fafe63046f052909afff7376cd7ccd09096ae5a508e8be3"
+    },
+    {
+     "asset": "assets/media/696f9713ae789d00361bbd45.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "696f9713ae789d00361bbd455059c9248b4cbae88621f186f24938175334563f"
+    },
+    {
+     "asset": "assets/media/f0644f322d38a4e2c7eb963b.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "f0644f322d38a4e2c7eb963b221ba3e06f95d1f535fb0eb7187bf7f10fc0dc50"
+    },
+    {
+     "asset": "assets/media/bc8ea7b3038708bd8f3ca362.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "bc8ea7b3038708bd8f3ca362fd44f2ac5632f45e125f30cb77adcab83c9f8fec"
+    },
+    {
+     "asset": "assets/media/ca4da8b62caddd64b90dfb65.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "ca4da8b62caddd64b90dfb65f721c9001255c27c332e9698fa1d1b2ca5f61bc7"
+    },
+    {
+     "asset": "assets/media/48c07b43252b109e0ac22226.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "48c07b43252b109e0ac2222675c615127f3d89fd983f89a1f2fc9c51f166ac6e"
+    },
+    {
+     "asset": "assets/media/b1cdbb1cb3ec1ea82b7c3cae.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "b1cdbb1cb3ec1ea82b7c3caef14745822a7802c881ee38d64dcc5ae97b6a49c8"
+    },
+    {
+     "asset": "assets/media/5e206fc3862561fb3180268d.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "5e206fc3862561fb3180268dcc878cc6749a81e242cb7fe655b2f050cc6998e4"
+    },
+    {
+     "asset": "assets/media/0fc69e2a92efc8542ca028b5.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "0fc69e2a92efc8542ca028b54f9faa0c93dc0eba9ca55e54d0797d1bb35bd24c"
+    },
+    {
+     "asset": "assets/media/ae3ac6b0015717bb70c0eec8.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "ae3ac6b0015717bb70c0eec84e9e1d343079902f689b2636300cadbd20521e64"
+    },
+    {
+     "asset": "assets/media/a7dec814cb632fb216bbaa68.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "a7dec814cb632fb216bbaa68fb930b7862085880390acb1c201bc1f9483e609b"
+    }
+   ],
+   "ticket": {
+    "asset": "assets/media/28ec75a1d3e6dcafcc74e1ca.webp",
+    "uriPrefix": "data:image/webp;base64,",
+    "sha256": "28ec75a1d3e6dcafcc74e1ca6638711aebf1bf8cdec31181edeb8892ac3210ba"
+   }
+  },
+  "xian": {
+   "name": "西安",
+   "photos": [
+    {
+     "asset": "assets/media/b0a893040abc18a552798bc2.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "b0a893040abc18a552798bc2c424c8d3caaefe6486cb36d3f4790e7b68e72def"
+    },
+    {
+     "asset": "assets/media/ac9fae9a808742a844ab8481.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "ac9fae9a808742a844ab848138e6c49dac4db8022806b38c49d738475e691dca"
+    },
+    {
+     "asset": "assets/media/3139550ecd674732823f4f93.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "3139550ecd674732823f4f93e614329c7bcc0ccbec0f21bb0e511642789c3b9a"
+    },
+    {
+     "asset": "assets/media/b3f2c74fbb09e8199ef11c99.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "b3f2c74fbb09e8199ef11c99677934bf5e46ca8e93e3bae84586f90755a178e9"
+    },
+    {
+     "asset": "assets/media/6bd1825c33622a6e03ee7cfa.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "6bd1825c33622a6e03ee7cfa678a6a11f9fc4818a3b5e645c2bc43699ecad8be"
+    }
+   ],
+   "ticket": {
+    "asset": "assets/media/71aa429ba021e3489f7aaf7e.webp",
+    "uriPrefix": "data:image/webp;base64,",
+    "sha256": "71aa429ba021e3489f7aaf7ec544d0e9010d5e5b3a8ab9fe4bee0d17b0e98494"
+   }
+  },
+  "qinghai-gansu": {
+   "name": "甘青环线",
+   "photos": [
+    {
+     "asset": "assets/media/42cbe41e28f669cead8e368b.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "42cbe41e28f669cead8e368bcfb565314994fb1167d8cabb25a9cba0fd241c5d"
+    },
+    {
+     "asset": "assets/media/7745df18b3e55a13c5c4f967.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "7745df18b3e55a13c5c4f967bbfc9f7c91623ed661eb8c563b8196ea843b3e59"
+    },
+    {
+     "asset": "assets/media/b657e0a00ffbca18577dd014.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "b657e0a00ffbca18577dd014ff5775f62a470a5a1baaf32c972c50ef09a85a04"
+    },
+    {
+     "asset": "assets/media/a3e19a32221eae4611a5e795.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "a3e19a32221eae4611a5e7950bf9701a454cbe3c0aaae5a060c506b402b92824"
+    },
+    {
+     "asset": "assets/media/ea026065c1f5714946632ef5.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "ea026065c1f5714946632ef5071b81bfbab361abb0843a67264e26386f322425"
+    },
+    {
+     "asset": "assets/media/4777cd23fd03b575c360d1d1.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "4777cd23fd03b575c360d1d1bbbf222b9e61dd6ba9c98322f6022c1ab1f16ee7"
+    },
+    {
+     "asset": "assets/media/1517017254ab08bc1c7f9693.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "1517017254ab08bc1c7f9693f5a5a678cf77cc3db6ae9447d078c9cd35f64a5b"
+    },
+    {
+     "asset": "assets/media/174db85264a680fd2f5f2a14.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "174db85264a680fd2f5f2a14f22449c4125e7ed4dd941e29966ce9833e6077e6"
+    },
+    {
+     "asset": "assets/media/50e11a019f13172b6362e576.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "50e11a019f13172b6362e5763a874bfcb270fc73089a9a029a10af55fc26daa5"
+    },
+    {
+     "asset": "assets/media/14e82354f69c484f30cf59a7.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "14e82354f69c484f30cf59a7f154fa7c5a58e0991ca02c006ef0d4784b2113f2"
+    },
+    {
+     "asset": "assets/media/62cd5bc55539df7448c6bc1a.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "62cd5bc55539df7448c6bc1af69c500d8c85c1a78e795ea3754d3d03e46a450a"
+    },
+    {
+     "asset": "assets/media/31443147ff85561f22fb7815.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "31443147ff85561f22fb78152a37a55a716072b9d2c10aa5b7bcb30e20c439e5"
+    },
+    {
+     "asset": "assets/media/290fe0da41863cfa37e0c24b.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "290fe0da41863cfa37e0c24b009bd06537e82eb1c3b2f63f3747ce6930196f61"
+    },
+    {
+     "asset": "assets/media/b0b8de6c5e12f9b536f53c52.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "b0b8de6c5e12f9b536f53c5200abee199c00be5d218e71836d81f3e7ddec3fd3"
+    },
+    {
+     "asset": "assets/media/6eb26dd56a2ca3f3086510ef.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "6eb26dd56a2ca3f3086510ef4e3b21c769505838e18fc28b6166fa59af6df0e6"
+    },
+    {
+     "asset": "assets/media/7987110a95a9eb98973cf2ee.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "7987110a95a9eb98973cf2ee8cbc86c81efb159b0ade4cba2aebe19ad03758aa"
+    },
+    {
+     "asset": "assets/media/7bef2885a6647c41fac3de7c.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "7bef2885a6647c41fac3de7c2c79956c89d7935e6be6050779d7a78fb598a8d2"
+    },
+    {
+     "asset": "assets/media/08079c3935188f216d875f50.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "08079c3935188f216d875f50be35739f003f4adfdc3414c212edeb34c9cdddb2"
+    },
+    {
+     "asset": "assets/media/9930277c09275f6df5ee2684.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "9930277c09275f6df5ee2684e0183f36f70c39ff39bd38b41d9082f6c265dafd"
+    },
+    {
+     "asset": "assets/media/790af24357f51f3248c875c7.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "790af24357f51f3248c875c7971419ad9ff1d05e9572d6f37ffef9ae184c7ad0"
+    },
+    {
+     "asset": "assets/media/fbda9b6f5169a36930e34d7c.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "fbda9b6f5169a36930e34d7cbed0bec090729ff5a178b7c90cd3fbba626aab48"
+    },
+    {
+     "asset": "assets/media/1499f0c4009c914f877b4a15.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "1499f0c4009c914f877b4a157ca2ffbd625eda5b7cf560191198a31b7419d061"
+    },
+    {
+     "asset": "assets/media/b45d748f173e230794144d3b.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "b45d748f173e230794144d3b75c3d482357a5705007724ca260ef184fbcc0c27"
+    },
+    {
+     "asset": "assets/media/c3806cf0dbcb1f9ee5ce31a5.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "c3806cf0dbcb1f9ee5ce31a5f9f33d6949e5bbaff027978a90e8bd8913501bdf"
+    },
+    {
+     "asset": "assets/media/6256338b8e36efa236c3bcac.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "6256338b8e36efa236c3bcace16ef4b9066bd756384f8060ecfb65719fc042d9"
+    },
+    {
+     "asset": "assets/media/371714046710d6b5381e369e.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "371714046710d6b5381e369ee90f1b01224286f5f2119d5f43413f1a0b5e872e"
+    },
+    {
+     "asset": "assets/media/c6d3730c29ab8ccd358490ac.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "c6d3730c29ab8ccd358490ac4b23cf4a295c765316a49c067b1d779d2df99ef3"
+    },
+    {
+     "asset": "assets/media/e97d0cefb478714780883304.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "e97d0cefb478714780883304f69aa14213a4988ef3416dada00bbc6cf0498a82"
+    },
+    {
+     "asset": "assets/media/e5c8ded50a4bd081c0626e6f.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "e5c8ded50a4bd081c0626e6f8254470534c7dc00f7b6f02136442ed506a1bc72"
+    },
+    {
+     "asset": "assets/media/571807097a5b338c34a859c7.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "571807097a5b338c34a859c7d0dabc48fbbb3f7ce7eb6049a0900bdf7407a04d"
+    },
+    {
+     "asset": "assets/media/baef0ad2ced5e1d635840027.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "baef0ad2ced5e1d6358400278fd291b6dbc28e6a04761f586fd43f4b94441188"
+    },
+    {
+     "asset": "assets/media/3ba8dff0f40033666fbbbca5.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "3ba8dff0f40033666fbbbca53e8ffc231e0824c208cfb23f1dc226b0618130cb"
+    },
+    {
+     "asset": "assets/media/164df991dee79d1aa6e72a6a.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "164df991dee79d1aa6e72a6a8598c95bcf60985f072e85bff9ec93faba940c48"
+    },
+    {
+     "asset": "assets/media/02a68c2d3908eb71d9769912.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "02a68c2d3908eb71d97699127ad2e7c180b40303d1db743ec7283c39d911e909"
+    },
+    {
+     "asset": "assets/media/b42c93c7a8b1bc6b10a49d86.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "b42c93c7a8b1bc6b10a49d8627d0f28e061515c872ecb79ddd62397e557a9a1c"
+    },
+    {
+     "asset": "assets/media/8e6c3886f43e6c4a1a255d53.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "8e6c3886f43e6c4a1a255d538146aaefe6ba46915886130637d23a073dfd8dc9"
+    },
+    {
+     "asset": "assets/media/0ca6d7bc6e642ebaa1cbd661.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "0ca6d7bc6e642ebaa1cbd6617d54b2215903b881c6f226b619a88f7245da0c5a"
+    },
+    {
+     "asset": "assets/media/be8d58ad8aabbe1fc38f569f.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "be8d58ad8aabbe1fc38f569f0139502e3bd808c0a5043d38d24db0f0586bd078"
+    },
+    {
+     "asset": "assets/media/f0c27c403a1f5d70e14f4c26.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "f0c27c403a1f5d70e14f4c268845341d9a50dbafb163e9fc396476d6e63428da"
+    },
+    {
+     "asset": "assets/media/8b3bd536a30e32369bd8e390.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "8b3bd536a30e32369bd8e390a57816a21d0ee9da25a0b94cc50d0463e12c8c3b"
+    }
+   ],
+   "ticket": {
+    "asset": "assets/media/b7300341426301c41716246a.webp",
+    "uriPrefix": "data:image/webp;base64,",
+    "sha256": "b7300341426301c41716246aae22cf5c3e510592159fe92a75138ccc84dd9c76"
+   }
+  },
+  "malaysia": {
+   "name": "马来西亚",
+   "photos": [
+    {
+     "asset": "assets/media/f1993a18d66281a778c0335d.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "f1993a18d66281a778c0335d15c32e3d5e4a98a68d4b688934dc3806fbbe717e"
+    },
+    {
+     "asset": "assets/media/0b3974f1c67dea52172dd6a8.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "0b3974f1c67dea52172dd6a89aa7a9dbe174f25bd6a5e4d12910ab58795b1121"
+    },
+    {
+     "asset": "assets/media/febacb0b1a89803da0ac26ba.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "febacb0b1a89803da0ac26baeb6010ebc8f16fda963597eaecbeb3dfea04a34b"
+    },
+    {
+     "asset": "assets/media/2d244d73b50fb55b267b2cc9.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "2d244d73b50fb55b267b2cc940941cfbb9116e05b6dd03eef7dd95ea062810fa"
+    },
+    {
+     "asset": "assets/media/548ffdb83befd180e29acb1b.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "548ffdb83befd180e29acb1b2b7cd04e0a1853b9d0acfb1cf3f21ea278211fb2"
+    },
+    {
+     "asset": "assets/media/a28b137364cd1e4e170741a7.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "a28b137364cd1e4e170741a7131cf64f1c80a2f00773a845cf7c09534727f6a3"
+    },
+    {
+     "asset": "assets/media/eac62c55755964cbc5a4cb57.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "eac62c55755964cbc5a4cb57d3641d42a930c2ba5f50b241b6f6d050729d6776"
+    },
+    {
+     "asset": "assets/media/d69abe72dfb2fd7210867cf4.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "d69abe72dfb2fd7210867cf400cc6918098f3964eae6b58ced41ab2a1a81befd"
+    },
+    {
+     "asset": "assets/media/9383ebc969451391f1a109f2.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "9383ebc969451391f1a109f25669212e629390f359992cfe6dcc2d7160a02a47"
+    },
+    {
+     "asset": "assets/media/e5523236903670a0627a1c70.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "e5523236903670a0627a1c70354cef62591197317ba3d0542413ce9e0b599eb8"
+    },
+    {
+     "asset": "assets/media/0d178fee33c0d493a1c0b77e.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "0d178fee33c0d493a1c0b77e14c5e3dee66fc730a91c8a828014f9709ad64b09"
+    },
+    {
+     "asset": "assets/media/173d8707c3c126372aec87d2.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "173d8707c3c126372aec87d2aa2b83ca96d2a2cd1f0ab558a4e2b3f9e80d3e0f"
+    },
+    {
+     "asset": "assets/media/b26ef94b3f6e5ae226343c1a.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "b26ef94b3f6e5ae226343c1af35a217d27692cdf89a6cba773a3bd1aa895f547"
+    },
+    {
+     "asset": "assets/media/1a673fa5c900c22edbcdc1fe.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "1a673fa5c900c22edbcdc1feb7a5faecc8e83ac08a4d0fda244f1c51df52b198"
+    },
+    {
+     "asset": "assets/media/88bf425471761dbbc9474a33.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "88bf425471761dbbc9474a336c2988f15c96c1e7e2d567640e5e49783a1fe207"
+    },
+    {
+     "asset": "assets/media/a1bf68a51aae05924ad90651.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "a1bf68a51aae05924ad90651c8081bab83f89b410b6563383810fb5609eb9ec5"
+    },
+    {
+     "asset": "assets/media/58ecaa90038803f43710db92.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "58ecaa90038803f43710db9283a5f8c5ee41b5b6c6045b985cbf0df60fb47b86"
+    },
+    {
+     "asset": "assets/media/7177f69645836fa2c016241a.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "7177f69645836fa2c016241a1a14e3cfb7c4223bf5ba031118d60dcc30964839"
+    },
+    {
+     "asset": "assets/media/9e323d796b8e2bc4fbb962c7.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "9e323d796b8e2bc4fbb962c7fa95f434e87ae34d5425ed863be3e5d42f679898"
+    },
+    {
+     "asset": "assets/media/fe719fa3dd55a734e2459bbe.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "fe719fa3dd55a734e2459bbe3f715eeb34994bfed1d001145bc4f2b7077ba033"
+    },
+    {
+     "asset": "assets/media/277422e8f899da239a8486b2.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "277422e8f899da239a8486b2916074a3d2bbf3bbac69cf9d5bd06e20ba3b9cc8"
+    },
+    {
+     "asset": "assets/media/3d1190e2b93fcdd44fa1979f.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "3d1190e2b93fcdd44fa1979f165f158394d40c58a49500b6997f82505af9b35b"
+    },
+    {
+     "asset": "assets/media/8823499a70bde5981ac87db5.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "8823499a70bde5981ac87db5e0a4e5a12df098eec22c2f77a93bcb2b47d12799"
+    },
+    {
+     "asset": "assets/media/59a1dc55dd6b02f2972ffa3a.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "59a1dc55dd6b02f2972ffa3ad7b2d4f766213b3c0e76a1a626173b94250b1ad5"
+    },
+    {
+     "asset": "assets/media/b1de5b466b9aa0bc65f092c7.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "b1de5b466b9aa0bc65f092c757ed162106372dbe1204f82bdee5588e301fa7b1"
+    },
+    {
+     "asset": "assets/media/fc01a863adf0a57cf93581d4.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "fc01a863adf0a57cf93581d432351e3675b4a6c2e5c2cc50dc5a05bb58f5f087"
+    },
+    {
+     "asset": "assets/media/e67390cf1c9593e0039dac75.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "e67390cf1c9593e0039dac75fe05e1da321672ab189b0dde99b80fe193ab3070"
+    },
+    {
+     "asset": "assets/media/cc84d63cc90d7bdabdef743a.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "cc84d63cc90d7bdabdef743a9697474ecd2ec42dd8c5346d2401a713f7588cac"
+    },
+    {
+     "asset": "assets/media/a612a94fc7babbf92a234c0d.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "a612a94fc7babbf92a234c0d3f46eb2afbe05953778f131e21bb4154173a885a"
+    },
+    {
+     "asset": "assets/media/3d2a6c48dcc3b05fa86be3ae.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "3d2a6c48dcc3b05fa86be3ae5c5d7763c8c706cff75ba346670c062515cdd35f"
+    },
+    {
+     "asset": "assets/media/30c74dc035e3976203085769.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "30c74dc035e397620308576947738bb011924a572ecef7008af14c4fc3497adb"
+    },
+    {
+     "asset": "assets/media/cc13efa04d4fe97a66e1089d.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "cc13efa04d4fe97a66e1089d46038fcc5a84332780a0827854cd0dd685f8fa72"
+    }
+   ],
+   "ticket": {
+    "asset": "assets/media/b518188b66cddf31ef05ca3a.webp",
+    "uriPrefix": "data:image/webp;base64,",
+    "sha256": "b518188b66cddf31ef05ca3a4319619b583b0b60ffce7afb573402267ad50161"
+   }
+  },
+  "maanshan": {
+   "name": "马鞍山",
+   "photos": [
+    {
+     "asset": "assets/media/5885c7787d08e65b2b01affb.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "5885c7787d08e65b2b01affba61e0a1f2c2eb5d45c5a04b11eca2765d4e3d948"
+    },
+    {
+     "asset": "assets/media/85da8c5bbafcf6899b649ee6.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "85da8c5bbafcf6899b649ee61e752da76cc73ac0fdf190990c8b87189a2d1925"
+    },
+    {
+     "asset": "assets/media/7af1787da87d5bc3bcbdd952.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "7af1787da87d5bc3bcbdd9529b7617c8cb065812bfb5ab4d9252649f1660a0ce"
+    },
+    {
+     "asset": "assets/media/79f075d47cebc7980e2ccc13.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "79f075d47cebc7980e2ccc133b49a0d272a45a351560e869fcc2b6628c7b123a"
+    },
+    {
+     "asset": "assets/media/c1b176697eec1bcbcbad44f2.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "c1b176697eec1bcbcbad44f2357a740d120d83bd6a798d2cedf7ddc9c3bbc710"
+    },
+    {
+     "asset": "assets/media/b66407427d63aeafac044111.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "b66407427d63aeafac04411106a1e425aa765ef46741c73e9046ca1f77065d32"
+    },
+    {
+     "asset": "assets/media/49c2c00ddb5cf35743ddbb4e.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "49c2c00ddb5cf35743ddbb4efb338a72b90dd3dae8619f15142bfc9381c40ca9"
+    },
+    {
+     "asset": "assets/media/f7ae2fd646d9cce6534824f4.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "f7ae2fd646d9cce6534824f46d50149a6917c5dc0cb2a8feb8d4b0767e17d664"
+    },
+    {
+     "asset": "assets/media/79738922d14adbbea99e5364.webp",
+     "uriPrefix": "data:image/webp;base64,",
+     "sha256": "79738922d14adbbea99e53643e202f0d226656b8c3d8134b26e1859fc35e0e2d"
+    }
+   ],
+   "ticket": {
+    "asset": "assets/media/62c4fc56d170e6b4a6e32895.webp",
+    "uriPrefix": "data:image/webp;base64,",
+    "sha256": "62c4fc56d170e6b4a6e32895c07fbc39b56e8831ab76bafd229337da19f8ea1a"
+   }
+  }
+ },
+ "posters": [
+  {
+   "name": "温州",
+   "src": {
+    "asset": "assets/media/b2ccf295dec3570f0365e554.webp",
+    "uriPrefix": "data:image/webp;base64,",
+    "sha256": "b2ccf295dec3570f0365e5546cf6e70ca4ac32551aa0aafa13cae87dfa9ba763"
+   },
+   "ratio": 0.75
+  },
+  {
+   "name": "呼伦贝尔",
+   "src": {
+    "asset": "assets/media/940b5daf79f9d4ae7b3c34f6.webp",
+    "uriPrefix": "data:image/webp;base64,",
+    "sha256": "940b5daf79f9d4ae7b3c34f6dc7aa88cd67f237e5a5ab3754992118106bbbb22"
+   },
+   "ratio": 0.75
+  },
+  {
+   "name": "马鞍山",
+   "src": {
+    "asset": "assets/media/5d66ad0c8a576068a987b117.webp",
+    "uriPrefix": "data:image/webp;base64,",
+    "sha256": "5d66ad0c8a576068a987b117698f0486597afb0d05bb16f6d0017c56eda31f43"
+   },
+   "ratio": 0.75
+  },
+  {
+   "name": "茶卡盐湖",
+   "src": {
+    "asset": "assets/media/4fc437a8812cf10cb867075e.webp",
+    "uriPrefix": "data:image/webp;base64,",
+    "sha256": "4fc437a8812cf10cb867075e1409d75f2ccc21171c935c4db458c6fb1562459c"
+   },
+   "ratio": 0.75
+  },
+  {
+   "name": "西安",
+   "src": {
+    "asset": "assets/media/e121cad823847ecf5248af2f.webp",
+    "uriPrefix": "data:image/webp;base64,",
+    "sha256": "e121cad823847ecf5248af2f663826a3c9261ee6dccc0fdc048ec2ae91e7fde4"
+   },
+   "ratio": 0.75
+  },
+  {
+   "name": "南京",
+   "src": {
+    "asset": "assets/media/1a70b2c9c7ef93b9a57fcd4f.webp",
+    "uriPrefix": "data:image/webp;base64,",
+    "sha256": "1a70b2c9c7ef93b9a57fcd4f5e909a9b1c01f66b7e2b43a002cab92e69503323"
+   },
+   "ratio": 0.75
+  },
+  {
+   "name": "重庆",
+   "src": {
+    "asset": "assets/media/0f727171c9d99944f28e095f.webp",
+    "uriPrefix": "data:image/webp;base64,",
+    "sha256": "0f727171c9d99944f28e095f47d5c0a8acd7b7e8352085c2bd579551443fcba6"
+   },
+   "ratio": 0.75
+  },
+  {
+   "name": "无锡",
+   "src": {
+    "asset": "assets/media/62709fd74388f99f5860ced9.webp",
+    "uriPrefix": "data:image/webp;base64,",
+    "sha256": "62709fd74388f99f5860ced93cb40aad49715c81b666185a55e23ee9cc49483c"
+   },
+   "ratio": 0.75
+  },
+  {
+   "name": "哈尔滨",
+   "src": {
+    "asset": "assets/media/455905f900e343e8c197a138.webp",
+    "uriPrefix": "data:image/webp;base64,",
+    "sha256": "455905f900e343e8c197a1385c749a42cb37b9ce8470284f4509e33dd476d1c2"
+   },
+   "ratio": 0.75
+  },
+  {
+   "name": "野柳",
+   "src": {
+    "asset": "assets/media/4e61d744d2762a46286c7f8c.webp",
+    "uriPrefix": "data:image/webp;base64,",
+    "sha256": "4e61d744d2762a46286c7f8cc60ecbc0c8529ddb051d9b8f5368db1f4b55a089"
+   },
+   "ratio": 0.75
+  }
+ ],
+ "checksums": {
+  "albums.json": "370a435cee46caa25a8cbd2a610254120491c3343035cb181d3851d9a33c86bc",
+  "posters.json": "758570188395533736acfdf1b67b10bd45928c85a279521e5f64ad47b29c30b7"
+ },
+ "three": {
+  "scene": "assets/views/vesper-1b765a5116981a9734281535.txt",
+  "sha256": "170c6789f43217c96b3170f4b42fafe135de7f7cd48497a4218f9757ee1d49fa"
+ },
+ "localMusic": {
+  "asset": "assets/audio/home-nocturne.mp3",
+  "sha256": "84d3ba61275acc83d762f488c341fe70cbf3f18284c8b28a90ddbd76e4305906"
+ },
+ "shareCover": {
+  "asset": "social/river.jpg",
+  "sha256": "37782d30e9c5ea5753160a0d1d685e6a0c36998e2e9e4e386a9a58314ff6c1d8"
+ }
+}
