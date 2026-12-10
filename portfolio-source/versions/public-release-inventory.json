@@ -6,7 +6,10 @@
       "route": "/versions/classic/",
       "sourceCommit": "11888271b1cfb2ef9effe6fde2b495bc971852b4",
       "sourceDate": "2026-09-27",
-      "publishedIndexSha256": "14054e72a81431bec0bd1f66677cf5feac4c575edd52c53299978373db4fea0c"
+      "zipIndexSha256": "14054e72a81431bec0bd1f66677cf5feac4c575edd52c53299978373db4fea0c",
+      "publicNavigationAdapter": "portfolio-source/versions/classic-static-navigation.js",
+      "adaptedStaticHtmlPages": 19,
+      "publishedIndexSha256": "7c578392d0732ac73a36572644abe26e7bfed0c9b62548f79ec8daef5fd6651a"
     },
     "V2": {
       "route": "/versions/sculpture/",
@@ -57,7 +60,7 @@
     "overlayFiles": 204,
     "compressedPieces": 18,
     "totalCompressedBytes": 4563217,
-    "runtimeManifestSha256": "112de29e42f6bb20766faa16ee6a369221e2323af91dd1a45c7b35cc4e5c3b11",
+    "runtimeManifestSha256": "f69dcf3caf6ecb40abc83ebabdc8845980b7f3dbade9d5db57b0d2adc7af1644",
     "routeManifestSha256": "062033ec7794071177de51be27d0aa70bea35caaecd43be73b11ee2e746acf5b",
     "staticZipSha256": "ef8c316e4cad1c307d515651952d0c788c2a026bd70b958be7b55808e5ba53a2",
     "unexpectedFileTypes": [],

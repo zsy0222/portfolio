@@ -45,9 +45,18 @@ function buildPiece([k,a,b,c]) {
     const source=join(a.startsWith('@public/')?pub:base,ref);need(lstatSync(source).isFile(),'baseline asset must be a file');
     const v=check(readFileSync(source),b,c);return k==='base'?v:Buffer.from(v.toString('base64'))
 }
+const classicNavigation=readFileSync(join(root,'portfolio-source/versions/classic-static-navigation.js'),'utf8');
+function adaptClassic(m,v){
+    if(!m.classicHtml)return v;
+    need(m.path.startsWith('versions/classic/')&&m.path.endsWith('/index.html'),'unexpected classic archive adapter');
+    check(v,m.classicHtml.bytes,m.classicHtml.sha256);
+    const original=v.toString('utf8');
+    need(original.split('<head>').length===2,'unexpected archived HTML head');
+    return Buffer.from(original.replace('<head>',()=>'<head><script id="classic-static-navigation">'+classicNavigation+'</script>'));
+}
 mkdirSync(parent,{recursive:true});const tmp=mkdtempSync(join(parent,'.portfolio-')),old=join(tmp,'previous'),next=join(tmp,'next');mkdirSync(next);
 try{
-    for(const m of manifest.files){const v=check(Buffer.concat(m.pieces.map(buildPiece)),m.bytes,m.sha256);const p=join(next,m.path);mkdirSync(dirname(p),{recursive:true});writeFileSync(p,v,{flag:'wx'})}
+    for(const m of manifest.files){const v=check(adaptClassic(m,Buffer.concat(m.pieces.map(buildPiece))),m.bytes,m.sha256);const p=join(next,m.path);mkdirSync(dirname(p),{recursive:true});writeFileSync(p,v,{flag:'wx'})}
     verify(next);
     if(existsSync(dest))renameSync(dest,old);
     try{renameSync(next,dest)}catch(e){if(existsSync(old))renameSync(old,dest);throw e}

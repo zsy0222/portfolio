@@ -38,6 +38,8 @@ def pack(public,base,out):
     with tempfile.TemporaryDirectory() as td:
         subprocess.run(['node',str(P/'scripts/build-portfolio-entrypoints.mjs'),td],check=True)
         entrypoints={p.relative_to(td).as_posix():('home' if p.name=='index.html' else 'gallery',p.read_bytes()) for p in Path(td).rglob('*') if p.is_file()}
+    nav_source=(P/'portfolio-source/versions/classic-static-navigation.js').read_bytes()
+    nav=b'<head><script id="classic-static-navigation">'+nav_source+b'</script>'
     fs=sorted(set(paths)|set(entrypoints))
     for name in fs:
         raw=entrypoints[name][1] if name in entrypoints else paths[name].read_bytes();sha=digest(raw)
@@ -58,7 +60,12 @@ def pack(public,base,out):
                     rest.extend(raw[pos:m.start()]);pieces+=chunks_for(rest);rest.clear()
                     pieces.append(['b64',*refs[h],h]);pos=m.end()
             rest.extend(raw[pos:]);pieces+=chunks_for(rest)
-        files.append(dict(path=name,bytes=len(raw),sha256=sha,pieces=pieces))
+        entry=dict(path=name,bytes=len(raw),sha256=sha,pieces=pieces)
+        if name.startswith('versions/classic/') and name.endswith('/index.html'):
+            if raw.count(b'<head>')!=1:raise ValueError('Unknown classic HTML head: '+name)
+            entry['classicHtml']={'bytes':len(raw),'sha256':sha}
+            adapted=raw.replace(b'<head>',nav,1);entry['bytes']=len(adapted);entry['sha256']=digest(adapted)
+        files.append(entry)
         if name.endswith('/index.html') or name=='index.html':
             alias='/'+name.removesuffix('index.html').rstrip('/');routes.append({'source':alias,'destination':'/editions/portfolio/'+name})
         if not name.startswith('versions/'):
