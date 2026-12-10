@@ -51,8 +51,8 @@
   },
   {
    "path": "index.html",
-   "bytes": 1685973,
-   "sha256": "abb2c293be5c3d4f208f25542b0b88759782ca4a91c5833553646840785f8a08",
+   "bytes": 1670114,
+   "sha256": "03887c989c309b647b92a19895a429b94df983c28e8422488b7f9f9c326fc410",
    "pieces": [
     [
      "entrypoint",

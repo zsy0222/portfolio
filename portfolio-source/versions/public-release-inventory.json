@@ -21,8 +21,8 @@
       "route": "/",
       "source": "Chenmu-Portfolio-本地星河配乐版.zip",
       "sourceZipSha256": "77834636bedd07b947f2bd33b251aa2e38719155d542a7302ec3ba66967bc20d",
-      "publishedIndexSha256": "abb2c293be5c3d4f208f25542b0b88759782ca4a91c5833553646840785f8a08",
-      "zipIndexSha256": "c0073998238ef94c961437ff258394434005c7ecfec98f589329057537e2d291"
+      "publishedIndexSha256": "03887c989c309b647b92a19895a429b94df983c28e8422488b7f9f9c326fc410",
+      "zipIndexSha256": "5fa620a133505d23cbaaae4094e981abcd5ba0c0cdfcd82250bec221228379a1"
     }
   },
   "media": {
@@ -65,9 +65,9 @@
     "overlayFiles": 204,
     "compressedPieces": 18,
     "totalCompressedBytes": 4563217,
-    "runtimeManifestSha256": "81b328b6f393f78f3c3ebda878300a08026ad22150903cf29bf3cddcf69869bf",
+    "runtimeManifestSha256": "ed3ef4b2aa3124d0522a86418d8630a1311b642a054334dc92a74e0d0856de57",
     "routeManifestSha256": "623d11f2d67bf93a96f50387aae01628a09c0a450c7b1f620b571904c5b36290",
-    "staticZipSha256": "705192e6ab45079e3ece29f3d985ce9a32a7a45a7ae4ca61a237c23fbec90d17",
+    "staticZipSha256": "b9f1c6bc62619d420569aeb7564205836c75812e2fde1eb4246860979a18bdd8",
     "unexpectedFileTypes": [],
     "symlinks": [],
     "databaseOrCredentialFiles": [],
@@ -77,8 +77,8 @@
   "downloadPackage": {
     "scope": "Download ZIP only",
     "filename": "Chenmu-Portfolio-Card-Full-20261210.zip",
-    "bytes": 274708175,
-    "sha256": "705192e6ab45079e3ece29f3d985ce9a32a7a45a7ae4ca61a237c23fbec90d17",
+    "bytes": 274705062,
+    "sha256": "b9f1c6bc62619d420569aeb7564205836c75812e2fde1eb4246860979a18bdd8",
     "websiteFiles": 837,
     "offlineCardStudio": {
       "path": "personal/public/projects/songyue-card-studio.html",
@@ -95,7 +95,7 @@
       "path": "index.html",
       "fromPublishedStarlit": "index.html",
       "sourceSha256": "556fc01b5588f89ceba57002890d61a9218a555d9f58617f1ca9f98dfad49e66",
-      "sha256": "abb2c293be5c3d4f208f25542b0b88759782ca4a91c5833553646840785f8a08",
+      "sha256": "03887c989c309b647b92a19895a429b94df983c28e8422488b7f9f9c326fc410",
       "gzipPieces": [],
       "textInputs": [
         "portfolio-source/starlit/sound/entry.html",
