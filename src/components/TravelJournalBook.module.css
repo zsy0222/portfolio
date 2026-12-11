@@ -1,0 +1,273 @@
+.page {
+  --plum: #1b111f; --paper: #f1e5d1; --paper-ink: #30253a; --signal: #c44b38;
+  position: relative; isolation: isolate; min-height: 100vh; overflow: hidden; padding: 0 0 48px;
+  color: #f5ecdf;
+  background: radial-gradient(ellipse at 13% 25%, rgba(116,67,103,.24), transparent 40%),
+    radial-gradient(ellipse at 80% 78%, rgba(93,48,83,.18), transparent 36%),
+    linear-gradient(135deg,#1b111f 0%,#211427 48%,#170f1b 100%);
+}
+.page::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: .18;
+  background: url("/images/travel/paper-grain.webp") center / 512px; mix-blend-mode: soft-light;
+}
+.page :is(button,a):focus-visible { outline: 2px solid #e1b9a1; outline-offset: 4px; }
+:global(body:has(.travel-journal-page)) { background: #1b111f !important; color: #f5ecdf; }
+:global(body:has(.travel-journal-page) .site-shell) { max-width: 1920px; background: #1b111f; }
+:global(body:has(.travel-journal-page) .studio-header) {
+  height: 76px; padding-inline: clamp(24px,3.3vw,56px); border-bottom: 1px solid rgba(237,220,204,.24);
+  background: rgba(27,17,31,.96); color: #f5ecdf;
+}
+:global(body:has(.travel-journal-page) .studio-brand) { gap: 0; color: #f5ecdf; }
+:global(body:has(.travel-journal-page) .studio-brand .brand-mark) { display: none; }
+:global(body:has(.travel-journal-page) .studio-brand .brand-name) { font-size: 0; font-weight: 400; letter-spacing: 0; }
+:global(body:has(.travel-journal-page) .studio-brand .brand-name::before) {
+  content: "Chenmu"; font: italic 31px/1 Georgia,"Times New Roman",serif; letter-spacing: -.04em;
+}
+:global(body:has(.travel-journal-page) .studio-brand .brand-name small) { display: none; }
+:global(body:has(.travel-journal-page) .desktop-navigation a) { color: #d4c8d4; font-size: 14px; }
+:global(body:has(.travel-journal-page) .desktop-navigation a[aria-current="page"]) { color: #fff6e9; }
+:global(body:has(.travel-journal-page) .theme-toggle) { color: #f5ecdf; }
+:global(body:has(.travel-journal-page) .menu-toggle span) { background: #f5ecdf; }
+:global(body:has(.travel-journal-page) .navigation-dialog) { background: #24172a; color: #f5ecdf; border-color: #59465a; }
+:global(body:has(.travel-journal-page) .navigation-dialog-foot) { display: none; }
+
+.pageMeta {
+  display: flex; align-items: center; justify-content: space-between; gap: 20px;
+  padding: 17px clamp(24px,3.3vw,56px) 0; color: rgba(232,217,218,.58);
+  font: 9px/1.4 "DM Sans",Arial,sans-serif; letter-spacing: .16em; text-transform: uppercase;
+}
+.pageMeta > span { display: flex; align-items: center; gap: 10px; }
+.pageMeta i,.chapterCounter i,.indexFoot i,.lightboxTop i { display: inline-block; width: 3px; height: 3px; border-radius: 50%; background: var(--signal); }
+.backLink { display: inline-flex; align-items: center; gap: 10px; color: #e7d9d9; text-decoration: none; transition: color .2s ease; }
+.backLink:hover { color: #fff; }
+.backLink span { color: #d55c48; font-size: 17px; }
+
+.mainLayout {
+  display: grid; grid-template-columns: minmax(0,1fr) clamp(220px,19vw,300px);
+  gap: clamp(22px,2.7vw,46px); align-items: stretch;
+  padding: 26px clamp(24px,3.3vw,56px) 0;
+}
+.bookColumn { min-width: 0; }
+.bookFrame {
+  position: relative; isolation: isolate; padding: clamp(9px,1.1vw,16px);
+  border: 1px solid rgba(224,190,165,.23);
+  background: linear-gradient(135deg,#3b2738 0%,#2b1a2c 45%,#382239 100%);
+  box-shadow: 0 35px 85px rgba(0,0,0,.48),0 8px 20px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,240,220,.1);
+}
+.bookFrame::before { content: ""; position: absolute; inset: -2px; z-index: -1; background: radial-gradient(ellipse at 50% 50%,rgba(255,223,188,.12),transparent 68%); filter: blur(18px); }
+.bookSpread {
+  position: relative; display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+  min-height: clamp(570px,67vh,720px); perspective: 1800px; transform-style: preserve-3d;
+  box-shadow: 0 12px 28px rgba(0,0,0,.34);
+}
+.pageLeaf {
+  position: relative; display: flex; min-width: 0; flex-direction: column; overflow: hidden;
+  padding: clamp(23px,2.6vw,40px) clamp(23px,2.7vw,42px) 19px; color: var(--paper-ink);
+  background: radial-gradient(ellipse at 16% 10%,rgba(255,255,255,.7),transparent 45%),
+    linear-gradient(105deg,#e8d9c3 0%,#f4e8d5 16%,#f5ead9 78%,#e8d8c1 100%);
+}
+.pageLeaf::before {
+  content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: .32;
+  background: url("/images/travel/paper-grain.webp") center / 512px; mix-blend-mode: multiply;
+}
+.pageLeaf > * { position: relative; z-index: 1; }
+.leftPage { box-shadow: inset -18px 0 28px -25px rgba(45,25,37,.75),1px 0 0 rgba(255,255,255,.42); }
+.rightPage { box-shadow: inset 18px 0 28px -25px rgba(45,25,37,.6); }
+.rightPage::after {
+  content: ""; position: absolute; z-index: 2; top: -2px; right: -2px; width: 31%; height: 34%;
+  pointer-events: none; opacity: .66;
+  background: linear-gradient(135deg,rgba(255,255,255,.8),rgba(209,194,179,.45) 48%,rgba(255,255,255,.05) 72%);
+  clip-path: polygon(35% 0,100% 0,100% 100%,72% 74%,54% 45%);
+  filter: drop-shadow(-7px 9px 7px rgba(54,35,48,.16));
+}
+.paperTopline {
+  display: flex; justify-content: space-between; align-items: center; gap: 14px;
+  padding-bottom: 9px; border-bottom: 1px solid rgba(68,52,70,.34);
+  color: #61566a; font: 8px/1.3 Georgia,serif; letter-spacing: .22em;
+}
+.chapterTitle { display: flex; align-items: center; gap: clamp(12px,1.4vw,22px); margin: clamp(22px,2.5vw,38px) 0 13px; }
+.chapterNumber { flex: 0 0 auto; color: #253a5a; font: italic clamp(58px,6vw,88px)/.88 Georgia,"Times New Roman",serif; letter-spacing: -.08em; }
+.chapterTitleText { display: flex; min-width: 0; flex-direction: column; gap: 4px; padding-left: clamp(12px,1.4vw,22px); border-left: 1px solid rgba(46,57,81,.48); }
+.chapterTitleText strong { color: #2d3851; font: 600 clamp(22px,2.25vw,34px)/1.25 "Noto Serif SC","Songti SC",serif; letter-spacing: .03em; }
+.chapterTitleText em { color: #34415e; font: italic clamp(16px,1.6vw,23px)/1.2 Georgia,serif; letter-spacing: .04em; }
+.redRule { display: block; width: 37px; height: 3px; margin: 5px 0 13px; background: var(--signal); }
+.chapterLead { margin: 0 0 14px; color: #41354a; font: 500 clamp(12px,1vw,14px)/1.85 "Noto Serif SC","Songti SC",serif; letter-spacing: .015em; }
+.photoStage {
+  position: relative; min-height: 190px; flex: 1 1 auto; margin-top: 3px; padding: 7px;
+  background: rgba(255,249,236,.8); box-shadow: 0 10px 24px rgba(49,37,48,.2),0 1px 2px rgba(49,37,48,.2);
+  transform: rotate(-.45deg);
+}
+.mainPhotoButton { position: relative; display: block; width: 100%; height: 100%; min-height: 190px; overflow: hidden; padding: 0; border: 0; background: #d8c7b3; cursor: zoom-in; }
+.mainPhoto { object-fit: cover; filter: saturate(.88) contrast(.97) sepia(.07); transition: transform .75s cubic-bezier(.2,.7,.2,1),filter .5s ease; }
+.mainPhotoButton:hover .mainPhoto { transform: scale(1.035); filter: saturate(1) contrast(1); }
+.photoExpand {
+  position: absolute; right: 10px; bottom: 10px; padding: 6px 8px; color: #f8efe1;
+  background: rgba(35,27,43,.72); font: 7px/1 "DM Sans",sans-serif; letter-spacing: .16em;
+  opacity: 0; transition: opacity .2s ease;
+}
+.mainPhotoButton:hover .photoExpand,.mainPhotoButton:focus-visible .photoExpand { opacity: 1; }
+.photoPlaceholder {
+  display: grid; min-height: 220px; height: 100%; place-items: center; color: #8c7d83;
+  background: repeating-linear-gradient(135deg,#eadcc9 0 8px,#f1e7d8 8px 16px);
+  font: 9px Georgia,serif; letter-spacing: .18em;
+}
+.postmark {
+  position: absolute; top: 18px; right: 18px; display: flex; width: 76px; height: 76px;
+  flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+  border: 1px solid rgba(46,67,96,.62); border-radius: 50%; color: rgba(46,67,96,.8);
+  background: rgba(245,233,213,.45); font: 6px Georgia,serif; letter-spacing: .14em;
+  transform: rotate(-13deg); pointer-events: none;
+}
+.postmark b { font-size: 22px; line-height: 1; font-weight: 400; }
+.photoIndex { position: absolute; right: 13px; top: 13px; color: #f5e9d7; text-shadow: 0 1px 5px rgba(0,0,0,.7); font: 8px Georgia,serif; letter-spacing: .12em; }
+.photoRail { display: flex; align-items: stretch; gap: 8px; margin-top: 14px; height: 57px; }
+.photoThumb {
+  position: relative; width: 57px; flex: 0 0 57px; overflow: hidden; padding: 3px;
+  border: 1px solid rgba(75,60,70,.22); background: rgba(255,255,255,.48); cursor: pointer;
+  opacity: .72; transition: opacity .2s ease,transform .25s ease,border-color .2s ease;
+}
+.photoThumbActive { opacity: 1; border-color: var(--signal); transform: translateY(-3px); }
+.thumbImage { object-fit: cover; }
+.photoCountButton {
+  display: flex; min-width: 48px; flex: 1; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+  border: 1px solid rgba(75,60,70,.2); color: #64556b; background: rgba(255,255,255,.3); cursor: pointer;
+}
+.photoCountButton span { color: #3c3851; font: italic 16px Georgia,serif; }
+.photoCountButton small { font: 6px "DM Sans",sans-serif; letter-spacing: .16em; }
+.pageFooter { display: flex; justify-content: space-between; gap: 10px; margin-top: 13px; color: #867783; font: 7px "DM Sans",sans-serif; letter-spacing: .12em; }
+.spine {
+  position: absolute; z-index: 3; top: 0; bottom: 0; left: 50%; width: 17px; transform: translateX(-50%);
+  background: linear-gradient(90deg,rgba(58,34,39,.08),rgba(128,67,56,.28) 32%,rgba(72,40,47,.2) 55%,rgba(255,245,222,.2));
+  box-shadow: -5px 0 9px rgba(52,33,42,.12),5px 0 9px rgba(52,33,42,.13); pointer-events: none;
+}
+.spine span { position: absolute; left: 50%; width: 8px; height: 5px; border-radius: 3px; background: #a34d3f; box-shadow: 0 1px 2px rgba(32,15,23,.5); transform: translateX(-50%); }
+.spine span:nth-child(1) { top: 15%; }.spine span:nth-child(2) { top: 38%; }.spine span:nth-child(3) { top: 62%; }.spine span:nth-child(4) { top: 85%; }
+
+.notesHeading { padding: 26px 0 16px; border-bottom: 1px solid rgba(68,52,70,.25); }
+.notesKicker { color: #9a4b42; font: 7px "DM Sans",sans-serif; letter-spacing: .2em; }
+.notesHeading h2 { margin: 9px 0 2px; color: #2e3852; font: 600 clamp(24px,2.5vw,36px)/1.25 "Noto Serif SC","Songti SC",serif; }
+.notesHeading em { color: #4d5368; font: italic 17px Georgia,serif; }
+.notesBody {
+  flex: 1 1 auto; min-height: 0; overflow: auto; padding: 17px 5px 20px 0;
+  scrollbar-width: thin; scrollbar-color: rgba(111,83,93,.42) transparent; color: #443a4c;
+}
+.notesBody h3 { margin: 12px 0 9px; color: #2d3b59; font: 600 16px/1.45 "Noto Serif SC","Songti SC",serif; break-after: avoid; }
+.notesBody h3:first-child { margin-top: 0; }
+.notesBody h4 { margin: 14px 0 5px; color: #8f483e; font: 600 12px/1.5 "Noto Serif SC","Songti SC",serif; break-after: avoid; }
+.notesBody p { margin: 0 0 10px; color: #4e4352; font: 400 clamp(11px,.9vw,13px)/1.85 "Noto Serif SC","Songti SC",serif; letter-spacing: .01em; overflow-wrap: anywhere; }
+.notesBody strong { color: #2d3b59; font-weight: 700; }
+.timelineRow { display: grid; grid-template-columns: 54px 1fr; gap: 10px; padding: 5px 0; border-bottom: 1px solid rgba(82,65,77,.12); color: #4e4352; font: 11px/1.5 "Noto Serif SC","Songti SC",serif; }
+.timelineRow time { color: #9b5147; font: italic 12px Georgia,serif; }
+.readingFooter { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 12px; border-top: 1px solid rgba(68,52,70,.25); color: #8b7b84; font: 7px "DM Sans",sans-serif; letter-spacing: .15em; }
+.readingFooter button { padding: 4px 0; color: #9c4a3e; background: transparent; font: 8px "DM Sans",sans-serif; letter-spacing: .12em; cursor: pointer; }
+.readingFooter button:disabled { opacity: .5; cursor: wait; }
+.readingFooter button span { margin-left: 5px; font-size: 13px; }
+
+.turnLeaf {
+  position: absolute; z-index: 5; top: 0; bottom: 0; width: 50%;
+  background: linear-gradient(100deg,rgba(255,255,255,.34),transparent 17%,transparent 82%,rgba(67,43,52,.18)),
+    url("/images/travel/paper-grain.webp") center / 512px,linear-gradient(110deg,#e9d9c2,#f6ead8 52%,#e6d5bd);
+  box-shadow: 0 0 25px rgba(37,22,35,.25); backface-visibility: hidden; transform-style: preserve-3d; pointer-events: none;
+}
+.turnNext { left: 50%; transform-origin: left center; animation: turn-forward 680ms cubic-bezier(.55,.04,.25,1) forwards; }
+.turnPrevious { left: 0; transform-origin: right center; animation: turn-back 680ms cubic-bezier(.55,.04,.25,1) forwards; }
+@keyframes turn-forward { 0% { transform: rotateY(0); } 48% { box-shadow: -18px 0 34px rgba(38,23,34,.32); } 100% { transform: rotateY(-180deg); } }
+@keyframes turn-back { 0% { transform: rotateY(0); } 48% { box-shadow: 18px 0 34px rgba(38,23,34,.32); } 100% { transform: rotateY(180deg); } }
+
+.bookControls { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 16px 3px 0; color: #d7c6d1; }
+.bookControls button { display: inline-flex; align-items: center; gap: 11px; padding: 6px 0; color: #e7d9d9; background: transparent; font: 8px "DM Sans",sans-serif; letter-spacing: .15em; cursor: pointer; transition: color .2s ease; }
+.bookControls button:hover { color: #fff; }.bookControls button:disabled { opacity: .4; cursor: wait; }
+.bookControls button span { color: #d75a46; font: 19px Georgia,serif; }
+.chapterCounter { display: flex; align-items: center; gap: 11px; color: #f2e6dc; font: italic 17px Georgia,serif; letter-spacing: .08em; }
+
+.indexPanel { display: flex; min-width: 0; flex-direction: column; padding: 10px 0 0; }
+.indexIntro { padding: 12px 0 21px; border-bottom: 1px solid rgba(229,207,206,.35); }
+.indexEyebrow { color: #c86a59; font: 8px "DM Sans",sans-serif; letter-spacing: .2em; }
+.indexIntro h1 { margin: 16px 0 0; color: #f7eee2; font: 500 clamp(38px,4vw,55px)/1.2 "Noto Serif SC","Songti SC",serif; letter-spacing: .06em; }
+.indexEnglish { margin-top: 1px; color: #e8d8dc; font: italic 22px Georgia,serif; }
+.indexRule { display: block; width: 39px; height: 3px; margin: 18px 0; background: #c94e3d; }
+.indexDescription { color: #d6c5d1; font: 12px/1.9 "Noto Serif SC","Songti SC",serif; }
+.chapterIndex { padding-top: 11px; }
+.chapterLink {
+  position: relative; display: grid; width: 100%; grid-template-columns: 34px minmax(0,1fr) 16px; align-items: center;
+  gap: 8px; min-height: 40px; padding: 6px 8px 6px 12px; border-bottom: 1px solid rgba(229,207,206,.25);
+  color: #e0d4d9; background: transparent; text-align: left; cursor: pointer;
+  transition: color .2s ease,padding .25s ease,background .2s ease;
+}
+.chapterLink::before { content: ""; position: absolute; top: 7px; bottom: 7px; left: 0; width: 2px; background: #d44d3d; transform: scaleY(0); transform-origin: center; transition: transform .25s ease; }
+.chapterLink:hover { color: #fff; padding-left: 16px; }
+.chapterLinkActive { color: #fff3e7; }.chapterLinkActive::before { transform: scaleY(1); }
+.chapterLinkNumber { color: #c96a59; font: italic 14px Georgia,serif; }
+.chapterLinkTitle { overflow: hidden; font: 12px "Noto Serif SC","Songti SC",serif; text-overflow: ellipsis; white-space: nowrap; }
+.chapterLinkArrow { color: #d95d49; opacity: 0; font: 12px Georgia,serif; transition: opacity .2s ease; }
+.chapterLink:hover .chapterLinkArrow,.chapterLinkActive .chapterLinkArrow { opacity: 1; }
+.indexFoot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: auto; padding-top: 20px; color: rgba(226,211,216,.62); font: 8px "DM Sans",sans-serif; letter-spacing: .16em; }
+.indexFoot strong { display: flex; align-items: center; gap: 10px; color: #f1e5e0; font: italic 17px Georgia,serif; letter-spacing: .08em; }
+
+.moreJourneys {
+  display: grid; grid-template-columns: 190px minmax(0,1fr) 28px; align-items: center; gap: 26px;
+  margin: 34px clamp(24px,3.3vw,56px) 0; padding: 22px 0 0; border-top: 1px solid rgba(229,207,206,.35);
+}
+.moreTitle { display: flex; flex-direction: column; gap: 2px; padding-right: 22px; border-right: 1px solid rgba(229,207,206,.35); }
+.moreTitle h2 { color: #f2e6dc; font: 500 27px/1.35 "Noto Serif SC","Songti SC",serif; letter-spacing: .06em; }
+.moreTitle em { color: #d4c2d0; font: italic 15px Georgia,serif; }
+.moreRail { display: flex; min-width: 0; gap: clamp(12px,1.5vw,23px); overflow-x: auto; padding: 3px 2px 10px; scrollbar-width: thin; scrollbar-color: rgba(223,185,176,.4) transparent; }
+.journeyCard { display: flex; min-width: clamp(112px,10vw,160px); flex: 0 0 clamp(112px,10vw,160px); flex-direction: column; align-items: stretch; gap: 4px; padding: 0; color: #f0e3db; background: transparent; text-align: left; cursor: pointer; opacity: .74; transition: opacity .25s ease,transform .25s ease; }
+.journeyCard:hover,.journeyCardActive { opacity: 1; transform: translateY(-3px); }
+.journeyImage { position: relative; display: block; aspect-ratio: 1.8; overflow: hidden; border: 1px solid rgba(237,220,204,.34); background: #3a2b3b; box-shadow: 0 4px 12px rgba(0,0,0,.25); }
+.journeyImageAsset { object-fit: cover; filter: saturate(.8) contrast(.98); transition: transform .45s ease,filter .3s ease; }
+.journeyCard:hover .journeyImageAsset { transform: scale(1.05); filter: saturate(1); }
+.journeyLabel { margin-top: 3px; font: 12px "Noto Serif SC","Songti SC",serif; }
+.journeyCard em { color: #bcaab9; font: italic 10px Georgia,serif; }
+.moreArrow { justify-self: end; color: #d85b46; font: 24px Georgia,serif; }
+
+.lightbox { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; color: #f5ecdf; background: rgba(19,12,22,.97); }
+.lightbox::backdrop { background: rgba(19,12,22,.92); backdrop-filter: blur(10px); }
+.lightbox[open] { display: grid; place-items: center; animation: lightbox-in .25s ease both; }
+@keyframes lightbox-in { from { opacity: 0; } to { opacity: 1; } }
+.lightboxContent { display: flex; width: min(94vw,1500px); height: min(92dvh,1000px); flex-direction: column; }
+.lightboxTop,.lightboxControls { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 48px; color: #d8c7d2; font: 9px "DM Sans",sans-serif; letter-spacing: .13em; }
+.lightboxTop span { display: flex; align-items: center; gap: 10px; }
+.lightboxTop button,.lightboxControls button { color: #f5ecdf; background: transparent; font: 9px "DM Sans",sans-serif; letter-spacing: .13em; cursor: pointer; }
+.lightboxImage { position: relative; flex: 1; min-height: 0; margin: 12px 0; }.lightboxAsset { object-fit: contain; }
+.lightboxControls { border-top: 1px solid rgba(229,207,206,.22); }.lightboxControls span { color: #a996a8; }
+
+@media (max-width: 1100px) {
+  .mainLayout { grid-template-columns: minmax(0,1fr); }
+  .indexPanel { display: grid; grid-template-columns: minmax(190px,.7fr) minmax(0,1.3fr); align-items: end; gap: 20px 30px; }
+  .indexIntro { border-bottom: 0; padding-bottom: 0; }.indexIntro h1 { font-size: 38px; }
+  .chapterIndex { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 0 14px; }
+  .indexFoot { display: none; }.moreJourneys { margin-top: 26px; }
+}
+@media (max-width: 760px) {
+  .page { padding-bottom: 28px; }
+  .pageMeta { padding: 14px 20px 0; font-size: 7px; letter-spacing: .1em; }.pageMeta > span { gap: 6px; }
+  .mainLayout { padding: 18px 14px 0; gap: 24px; }.bookFrame { padding: 7px; }
+  .bookSpread { display: flex; flex-direction: column; min-height: 0; }
+  .pageLeaf { padding: 22px 20px 16px; }
+  .leftPage { min-height: 610px; box-shadow: inset 0 -14px 24px -24px rgba(45,25,37,.7); }
+  .rightPage { min-height: 560px; }.spine { display: none; }
+  .chapterNumber { font-size: 58px; }.chapterTitle { margin-top: 21px; }
+  .chapterTitleText strong { font-size: 23px; }.chapterTitleText em { font-size: 16px; }
+  .chapterLead { font-size: 12px; }.photoStage { min-height: 230px; }.mainPhotoButton { min-height: 230px; }
+  .postmark { width: 62px; height: 62px; }.photoRail { height: 52px; }.photoThumb { width: 52px; flex-basis: 52px; }
+  .rightPage::after { width: 25%; height: 22%; }.notesHeading { padding-top: 16px; }.notesHeading h2 { font-size: 27px; }
+  .notesBody p { font-size: 12px; }.notesBody { max-height: 390px; }.turnLeaf { display: none; }
+  .indexPanel { display: block; padding: 8px 6px 0; }.indexIntro { padding: 0 0 16px; border-bottom: 1px solid rgba(229,207,206,.25); }
+  .indexIntro h1 { margin-top: 7px; font-size: 34px; }.indexRule { margin: 11px 0; }.indexDescription br { display: none; }
+  .chapterIndex { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0 12px; padding-top: 8px; }
+  .chapterLink { min-height: 38px; padding-inline: 7px; grid-template-columns: 27px minmax(0,1fr) 12px; }.chapterLinkTitle { font-size: 11px; }
+  .moreJourneys { display: block; margin: 24px 18px 0; padding-top: 17px; }
+  .moreTitle { flex-direction: row; align-items: baseline; gap: 12px; padding: 0 0 12px; border: 0; }
+  .moreTitle h2 { font-size: 22px; }.moreTitle em { font-size: 13px; }.moreRail { gap: 12px; }
+  .journeyCard { min-width: 112px; flex-basis: 112px; }.moreArrow { display: none; }
+  .lightboxContent { width: 94vw; height: 90dvh; }.lightboxControls span { display: none; }
+}
+@media (max-width: 390px) {
+  .pageMeta > span { font-size: 6px; }.pageMeta { padding-inline: 15px; }
+  .chapterTitleText strong { font-size: 20px; }.photoStage { min-height: 190px; }.mainPhotoButton { min-height: 190px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .turnLeaf { animation: none !important; }
+  .mainPhoto,.photoThumb,.journeyCard,.journeyImageAsset,.chapterLink { transition: none !important; }
+}
